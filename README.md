@@ -1,66 +1,97 @@
 # PharmSafe
 
-PharmSafe는 약국 현장에서 임부 의약품 상담 시 빠르게 참고할 수 있도록 만든 약물 안전성 lookup MVP입니다.
+**A pharmacist-facing medication safety reference for pregnancy counselling.**
 
-현재 공개 버전은 2025년 식품의약품안전처(MFDS) 전문가용 참고자료를 바탕으로, 임부 약물 정보를 검색 가능한 카드와 증상/질환 중심 탐색 UI로 재구성합니다. 이 도구는 약사의 전문적 판단을 보조하기 위한 참고 자료이며, 진단, 처방, 공식 의약품 정보 데이터베이스를 대체하지 않습니다.
+PharmSafe is a web application that translates pharmaceutical reference material into searchable, structured medication cards for community pharmacy workflows. It addresses the practical challenge of finding relevant medication safety information during time-constrained consultations.
 
-Live app: https://pharmsafe.vercel.app
+[Live application](https://pharmsafe.vercel.app) · [Clinical reference notes](references/) · [Data validation](scripts/validate-data.ts)
 
-## Demo
+> **Development-stage reference tool:** The clinical dataset is incomplete and has not been fully reconciled against regulatory labelling. PharmSafe is not a validated clinical decision support system and must not replace authoritative references or professional judgement.
 
-![PharmSafe main screen](docs/screenshot-main.png)
+## Product
 
-![PharmSafe pregnancy map view](docs/screenshot-map.png)
+The current public MVP focuses on pregnancy. It provides:
 
-## Product Positioning
+- Keyword and category-based medication search.
+- Structured medication cards with concise counselling notes.
+- Symptom- and condition-oriented navigation.
+- Safety categories for initial information retrieval, not prescribing decisions.
+- Explicit warnings when a record lacks a verified source citation.
 
-- Pharmacist-facing medication safety lookup MVP
-- Optimized for quick counselling in community pharmacy workflows
-- Focused on pregnancy counselling in the current public release
-- Lactation-specific content is being reviewed before full release
+The interface is in Korean and is designed for pharmacists practising in South Korea. Lactation content remains an unreleased draft.
 
-## Current Scope
+![Medication lookup interface](docs/screenshot-main.png)
 
-Implemented:
-- Pregnancy medication safety lookup
-- Category and keyword-based search
-- Searchable drug cards with short counselling notes
-- Pregnancy symptom/category map view
-- MFDS 2025-based summary guidance
+![Pregnancy symptom and category map](docs/screenshot-map.png)
 
-In progress:
-- Lactation-specific public release
-- Source-level citation fields by record
-- More explicit update/version tracking for clinical content
+## Architecture
 
-## Clinical Positioning
+PharmSafe is a client-side, structured-data application rather than an LLM-powered system. Clinical content is maintained separately from presentation logic.
 
-PharmSafe는 임부 의약품 안전성 정보를 `우선 고려 / 신중 사용 / 회피 권고` 형태로 빠르게 탐색할 수 있게 정리한 참고 도구입니다. 실제 상담에서는 임신 주수, 수유 여부, 용량, 투여 기간, 투여 경로, 기저질환, 병용약물을 함께 고려해야 하므로 본 앱의 라벨만으로 최종 의사결정을 내려서는 안 됩니다.
+```mermaid
+flowchart TD
+    A[MFDS reference material] --> B[Manual evidence extraction and structuring]
+    B --> C[TypeScript medication records]
+    D[Category taxonomy] --> E[React search and navigation]
+    C --> E
+    E --> F[Medication cards and source warnings]
+    C --> G[Data integrity checks]
+    G --> H[CI: typecheck, validation, build]
+```
 
-## Source Method
+The current architecture prioritises transparent content, straightforward deployment and reproducible structural checks. It does not require an inference service or a patient-record database.
 
-- Primary reference: MFDS, `임부에 대한 의약품 적정사용 정보집 (전문가용)`, 2025
-- Drug cards were manually reorganized into structured counselling summaries
-- The repository does not claim to reproduce the full source document as an official database
+**Stack:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React, Motion and Vercel Analytics.
 
-원문 파일과 작업 메모는 [`references/`](references) 및 [`scripts/`](scripts) 아래로 정리했습니다.
+## Clinical evidence and data model
 
-## Privacy and Analytics
+The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), *임부에 대한 의약품 적정사용 정보집 (전문가용)*, 2025 (expert reference on appropriate medication use during pregnancy).
 
-- This app does not collect personal health information
-- Vercel Analytics is used only for aggregate traffic monitoring such as page views and general usage trends
+Medication cards are manually reorganised summaries, not an official reproduction of the source database.
 
-## Tech Stack
+| Field | Purpose |
+| --- | --- |
+| `id` | Unique record identifier |
+| `name` | Medication or ingredient name |
+| `category` | Navigation and classification |
+| `pregnancySafety` | Application-specific safety category |
+| `pregnancyNote` | Counselling summary |
+| `source` | Source attribution, where available |
+| `indication`, `formulation`, `doseNote` | Context for differentiating medication records |
+| `permitLabel` | Regulatory labelling, distinct from the application safety category |
 
-- React 19
-- TypeScript
-- Vite 8
-- Tailwind CSS 4
-- Lucide React
-- Motion
-- Vercel Analytics
+The context and regulatory labelling fields are not comprehensively populated. Pregnancy stage, indication, dose, duration, route, comorbidities and concomitant medication must be considered independently.
 
-## Local Development
+## Engineering and validation
+
+The GitHub Actions workflow runs TypeScript checking, data integrity tests and the application build. The validation script checks:
+
+- Unique record identifiers and required fields.
+- Valid safety category values and reachable UI categories.
+- Conflicting labels for identical medication names without distinguishing clinical context.
+- Accidental imports of the unreleased lactation dataset.
+
+Source-citation coverage is reported as a warning metric. These checks establish structural integrity, not clinical accuracy.
+
+## Known limitations and clinical review priorities
+
+The existing repository audit documented the following findings. These figures are historical audit results, not a new independent clinical validation.
+
+| Audit finding | Outstanding work |
+| --- | --- |
+| Source citations present for 64 of 236 records (27%) | Verify and extend record-level source attribution |
+| 9 records reference ingredients not found in the cited MFDS document | Identify appropriate sources or remove unsupported records |
+| 46 of 132 comparable records differ from domestic permit labels | Review indication, formulation, dose and regulatory context individually |
+
+A difference between a clinical recommendation and a regulatory label does not necessarily indicate an error. The two concepts are deliberately represented separately. However, unresolved differences must not be treated as verified recommendations.
+
+Records lacking source attribution display an explicit warning. Lactation data is not imported by the application and is not part of the current public release.
+
+Further work includes clinical review, source versioning, more complete contextual fields and verification of source redistribution permissions.
+
+## Local development
+
+Use Node.js 22, consistent with the CI environment.
 
 ```bash
 git clone https://github.com/goneyak/pharmsafe.git
@@ -69,58 +100,37 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open http://localhost:3000.
 
-## Project Structure
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+## Repository structure
 
 ```text
 pharmsafe/
-├── .github/workflows/ # CI - typecheck, data validation, build
-├── docs/              # screenshots and visual assets
-├── references/        # source-reference notes
-├── scripts/
-│   ├── validate-data.ts   # data integrity check (npm test)
-│   └── ...                # one-off data transformation scripts
+├── .github/workflows/         # CI configuration
+├── docs/                      # Screenshots and visual assets
+├── references/                # Clinical source notes and materials
+├── scripts/                   # Validation and data transformation
+│   └── validate-data.ts
 ├── src/
 │   ├── data/
-│   │   ├── medications.ts             # 의약품 데이터 정본
-│   │   ├── medications.lactation.ts   # 수유부 초안 - 앱에서 import 하지 않는다
-│   │   └── categories.ts              # 카테고리 분류 체계
-│   └── App.tsx        # UI
-├── LICENSE
+│   │   ├── medications.ts     # Pregnancy medication records
+│   │   ├── medications.lactation.ts # Unreleased draft
+│   │   └── categories.ts      # Navigation taxonomy
+│   └── App.tsx                # Application UI
 ├── package.json
-└── README.md
+└── LICENSE
 ```
 
-## Data Integrity
+## Privacy
 
-`npm test` (`scripts/validate-data.ts`) runs in CI and fails the build on:
-
-- duplicate record ids
-- missing required fields
-- invalid safety enum values
-- records whose category is unreachable from the UI
-- the same ingredient carrying different safety labels without `indication` / `formulation` / `doseNote` to distinguish them
-- `App.tsx` importing the unreleased lactation draft
-
-It also reports source-citation coverage on every run.
-
-## Known Limitations
-
-- **Source citations cover 64/236 records (27%).** Records without a `source` field render an explicit
-  "원문 출처 미확인" warning on the card. 9 records reference ingredients that do not appear anywhere in
-  the cited MFDS document at all and need to be re-sourced or removed.
-- **Safety labels have not been reconciled with the MFDS 국내 허가사항 field.** A cross-check found 46 of
-  132 comparable records where the app label differs from the permit label - most often because the source
-  splits its judgement by formulation or dose (e.g. cetirizine tablet vs oral solution, pyridoxine 50mg vs
-  300mg) while the record carries a single label. The `formulation`, `doseNote`, and `permitLabel` fields
-  exist for this but are not yet populated.
-- **`permitLabel` and `pregnancySafety` are deliberately separate.** Some drugs are contraindicated on the
-  Korean permit label yet recommended first-line clinically (e.g. nifedipine in pregnancy hypertension).
-  Pharmacists need to know when a recommendation is off-label; collapsing the two loses that.
-- Lactation content is not yet released. Its draft data lives in `src/data/medications.lactation.ts` and is
-  **not imported by the app**, so it is not shipped in the client bundle.
+The application is designed for reference lookup rather than patient-specific record collection. Vercel Analytics is used for aggregate traffic monitoring. No patient health information is required to use the lookup interface.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+Application code is licensed under the [MIT License](LICENSE). Third-party clinical reference materials remain subject to their respective rights and terms.
