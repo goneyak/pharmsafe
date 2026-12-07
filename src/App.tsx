@@ -53,30 +53,13 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MEDICATIONS } from './data/medications';
-import type { Medication, SafetyLevel } from './data/medications';
+import { MedicationCard } from './components/MedicationCard';
+import { CLINICAL_GUIDES } from './data/clinical-guides';
 import { CATEGORY_PARENTS, CATEGORY_LEAVES } from './data/categories';
 
 type Mode = 'landing' | 'pregnancy' | 'lactation';
 
-const CLINICAL_GUIDES: Record<string, string> = {
-  '소화기': '임산부 속쓰림은 흔하지만, 약물 선택에 유의해야 합니다. 특히 **현호색(Corydalis)** 성분은 자궁 수축 및 유산 위험이 있어 액상 소화제 구매 시 함유 여부를 반드시 확인해야 합니다. 생활 습관 교정과 안전한 제산제를 우선하십시오.',
-  '입덧': '입덧은 임부의 삶의 질을 저하시키는 흔한 증상으로, 독실아민+피리독신 복합제가 전 세계적으로 1차 선택제로 권고됩니다.',
-  '변비': '식이요법 후 효과 없을 시 팽창성 완하제(1차) → 삼투성(2차) 순으로 사용합니다. 마그네슘 제제는 1차적 사용을 피하며, 자극성 완하제와 프루칼로프라이드는 임신 중 권장되지 않습니다.',
-  '설사': '임신 중 급성 설사는 약물 복용보다 수분과 전해질 보충이 최우선입니다. 증상이 심해 꼭 필요한 경우에만 로페라마이드 성분을 단기간 제한적으로 사용하며, 임신 초기에는 각별한 주의가 필요합니다.',
-  '소화불량': '위장관 조절제는 임신 중 데이터가 부족하므로 식이 조절을 우선하고, 약물 사용 시 태아 유익성을 판단해야 합니다.',
-  '속쓰림': '임신 후기 자궁 압박으로 흔히 발생합니다. 제산제나 위점막 보호제를 우선하며, H2 차단제(파모티딘 등)나 PPI(오메프라졸)는 전문가와 상의하여 신중하게 투여를 고려할 수 있습니다.',
-  '통증/진통': '통증 관리는 산모의 스트레스 조절에 필수입니다. 아세트아미노펜이 가장 안전하며, NSAIDs는 임신 후반기(20주~) 태아 신독성 및 동맥관 수축 위험으로 피해야 합니다.',
-  '내분비': '당뇨 조절은 기형 예방의 핵심입니다(인슐린 가장 안전, 1차 선택). 이상지질혈증 약물(스타틴 등)은 태아 발달을 저해하므로 임신 중 투여 금지입니다. 갑상선 호르몬제(레보티록신)는 매우 안전하며 적극 투여해야 합니다. 비만의 경우 체중 감량이나 비만치료제(식욕억제제/GLP-1 등) 사용은 임신 중 절대 권장되지 않습니다',
-  '순환기': '고혈압에는 라베탈롤/니페디핀이 권장되며, ACEI/ARB와 와파린, 스타틴은 전 기간 절대 금기입니다. 고위험군 산모의 경우 저용량 아스피린(전자간증 예방) 사용을 확인하십시오.',
-  '감염/항생제': '임기 중 항생제 사용은 감염 관리의 실익이 큽니다. 페니실린/세팔로스포린계는 안전하게 사용 가능하나, 독시사이클린(치아 변색) 및 퀴놀론계(연골 형성 방해)는 절대 금기입니다. 활동성 결핵은 임신 중이라도 반드시 치료해야 하며(이소니아지드 시 Vit B6 병용 필수), 독감에는 타미플루를 증상 발현 48시간 내에 신속 투여하십시오. 질염 시에는 경구약보다 국소 제제가 선호되며, MMR, 수두 등의 생백신은 태아 감염 우려로 임신 중 절대 금기입니다.',
-  '피부계': '이소트레티노인, 아시트레틴과 같은 레티노이드계 약물은 중증 기형을 유발하므로 임신 중 절대 금불입니다(아시트레틴 투약 후엔 3년간 임신 금지). 건선과 아토피에는 보습제 및 협대역 자외선 B 광선 요법이 1차 선택지입니다.',
-  '호흡기': '감기에는 충분한 휴식과 수분 섭취가 1순위이며, 약물은 증상 완화를 위해 제한적으로 사용합니다. 특히 천식은 산모와 태아 건강을 위해 기존 흡입제(ICS)를 반드시 유지하고 전문 상담을 지속해야 합니다.',
-  '알레르기': '알레르기 비염에는 **세티리진/로라타딘**과 **부데소나이드(코 스프레이)**가 1차 선택지입니다. 슈도에페드린, 페닐에프린 성분의 먹는 코막힘 약은 피해야 하며, 임신 중 새로운 면역요법 시작은 금지됩니다.',
-  '신경/정신': '뇌전증 유지는 필수적이나 발프로에이트는 피하고, 불안·수면장애 약제는 후순위, 편두통엔 아세트아미노펜이 안전합니다. 흡연(간접포함)과 음주는 태아 기형 및 FASD 유발의 치명적 원인이므로 행동 기법을 통한 즉각 중단이 필수이며, 금연 약물(니코틴 대체, 바레니클린 등)조차 통제된 안전성이 부족하여 강력히 피해야 합니다',
-  '비뇨생식기': '무증상 세균뇨 방지는 필수(페니실린/세팔로스포린 선호, 퀴놀론 금기). 질염 시 클로트리마졸 권장 및 플루코나졸 경구 유산 위험으로 금기. 초기 복합 피임약 복용은 너무 걱정하지 않으셔도 되지만, 클로미펜/레트로졸 같은 난임 치료제는 즉시 끊어야 합니다. 조기 진통 억제제(리토드린 주사, 니페디핀 등)와 탈모약/호르몬제(치명적 접촉 주의) 가이드를 철저히 확인하십시오',
-  '기타/종양': '임신 중 종양학적 응급 제외, 수술은 2삼분기 권장, 방사선은 출산 후로 연기(복부/골반 금기). 항암 화학 요법은 1삼분기 절대 피하고 2,3삼분기에만 일반인 용량으로 진행(35주 후 중단). 표적/호르몬/면역 요법은 모두 금기입니다. 항구토는 메토클로프라마이드 우선, 항구토용 덱사메타손은 절대 피하고 메틸프레드니솔론/프레드니솔론으로 대체하십시오',
-  '면역/염증': '면역 질환 산모는 기저 질환의 안정적 관리가 태아를 위해 더 중요할 수 있습니다. 5-ASA는 엽산과 함께 비교적 안전하게 사용하며, 스테로이드는 최소 용량을 유지합니다. 특히 생물학적 제제 투여 산모의 아기는 출생 후 6개월간 생백신(BCG 등) 접종이 금지되므로 투약 이력 확인이 필수적입니다.',
-};
+
 
 const CustomIcons = {
   Stomach: ({ size = 24, className, ...props }: any) => (
@@ -247,29 +230,6 @@ export default function App() {
 
   const filteredMedications = useMemo(() => searchMedications(MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
 
-  const getSafetyColor = (level: SafetyLevel) => {
-    switch (level) {
-      case 'safe': return 'text-emerald-600 bg-emerald-50 border-emerald-100';
-      case 'caution': return 'text-amber-600 bg-amber-50 border-amber-100';
-      case 'avoid': return 'text-rose-600 bg-rose-50 border-rose-100';
-    }
-  };
-
-  const getSafetyIcon = (level: SafetyLevel) => {
-    switch (level) {
-      case 'safe': return <CheckCircle2 className="w-4 h-4" />;
-      case 'caution': return <AlertTriangle className="w-4 h-4" />;
-      case 'avoid': return <XCircle className="w-4 h-4" />;
-    }
-  };
-
-  const getSafetyLabel = (level: SafetyLevel) => {
-    switch (level) {
-      case 'safe': return '우선 고려';
-      case 'caution': return '신중 사용';
-      case 'avoid': return '회피 권고';
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 overflow-x-hidden">
@@ -699,104 +659,7 @@ export default function App() {
                     </motion.div>
                   )}
                   <AnimatePresence mode="popLayout">
-                    {filteredMedications.map((med) => {
-                      // 수유부 모드는 Coming Soon 화면으로 분기되어 이 목록에 도달하지 않는다.
-                      // 미출시 수유부 데이터를 번들에 싣지 않기 위해 임부 값만 참조한다.
-                      const safety = med.pregnancySafety;
-                      const note = med.pregnancyNote;
-                      
-                      return (
-                        <motion.div
-                          key={med.id}
-                          layout
-                          initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                          animate={{ opacity: 1, scale: 1, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.95 }}
-                          className="bg-white rounded-[2rem] border border-slate-100 shadow-lg shadow-slate-200/20 overflow-hidden hover:shadow-xl hover:shadow-blue-500/5 transition-all group"
-                        >
-                          <div className="p-5 sm:p-6">
-                            <div className="flex flex-col gap-4">
-                              <div className="flex items-center justify-between gap-4">
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="text-[9px] font-black uppercase tracking-[0.1em] text-blue-600 bg-blue-50 px-2 py-1 rounded-lg border border-blue-100 shadow-sm">
-                                    {med.category}
-                                  </span>
-                                  {med.indication && (
-                                    <span className="text-[9px] font-black tracking-[0.05em] text-slate-500 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200">
-                                      {med.indication}
-                                    </span>
-                                  )}
-                                  {med.formulation && (
-                                    <span className="text-[9px] font-black tracking-[0.05em] text-slate-500 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200">
-                                      {med.formulation}
-                                    </span>
-                                  )}
-                                </div>
-                                <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[9px] font-black tracking-widest ${getSafetyColor(safety)} uppercase shadow-sm`}>
-                                  {getSafetyIcon(safety)}
-                                  {getSafetyLabel(safety)}
-                                </div>
-                              </div>
-                              
-                              <div>
-                                {(() => {
-                                  const match = med.name.match(/^([^(]+)(?:\s*\(([^)]+)\))?$/);
-                                  const koName = match ? match[1].trim() : med.name;
-                                  const subName = match ? match[2] : null;
-                                  const isEnglish = subName && /^[A-Za-z0-9\s\-+/.]+$/.test(subName);
-
-                                  return (
-                                    <>
-                                      <h4 className="text-lg font-black text-slate-900 group-hover:text-blue-600 transition-colors tracking-tight leading-tight">
-                                        {koName}
-                                      </h4>
-                                      {subName && isEnglish ? (
-                                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-2 mt-0.5">
-                                          {subName}
-                                        </p>
-                                      ) : subName ? (
-                                        <p className="text-[12px] font-bold text-slate-500 mb-2 mt-0.5">
-                                          ({subName})
-                                        </p>
-                                      ) : <div className="mb-2" />}
-                                    </>
-                                  );
-                                })()}
-                                {med.brands && (
-                                  <div className="flex items-center gap-2">
-                                    <div className="p-1 bg-slate-50 rounded-md">
-                                      <Pill size={10} className="text-slate-400" />
-                                    </div>
-                                    <p className="text-[11px] text-slate-400 font-bold tracking-tight">
-                                      대표: <span className="text-slate-600">{med.brands}</span>
-                                    </p>
-                                  </div>
-                                )}
-                              </div>
-
-                              <div className="relative bg-slate-50/80 rounded-2xl p-4 border border-slate-100 flex gap-3 overflow-hidden">
-                                <div className="absolute top-0 left-0 w-1 h-full bg-blue-400/20" />
-                                <Info className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-                                <p className="text-[13px] font-bold text-slate-600 leading-relaxed italic pr-1">
-                                  "{note}"
-                                </p>
-                              </div>
-
-                              {med.source?.page ? (
-                                <p className="text-[10px] text-slate-400 font-bold tracking-tight">
-                                  출처: {med.source.document} p.{med.source.page}
-                                  {med.source.part ? ` · ${med.source.part}` : ''}
-                                </p>
-                              ) : (
-                                <p className="text-[10px] text-amber-600 font-bold tracking-tight">
-                                  ⚠️ 원문 출처 미확인 — 별도 확인 후 사용하십시오
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
+                    {filteredMedications.map(med => <MedicationCard key={med.id} med={med} />)}
                   </AnimatePresence>
                 </div>
 
