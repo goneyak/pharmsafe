@@ -53,8 +53,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MEDICATIONS } from './data/medications';
-import { MedicationCard } from './components/MedicationCard';
-import { CLINICAL_GUIDES } from './data/clinical-guides';
+import { MedicationSearch } from './components/MedicationSearch';
+import { MedicationList } from './components/MedicationList';
 import { CATEGORY_PARENTS, CATEGORY_LEAVES } from './data/categories';
 
 type Mode = 'landing' | 'pregnancy' | 'lactation';
@@ -587,102 +587,9 @@ export default function App() {
               </section>
               )}
 
-              {/* Search Section */}
-              <section className="space-y-6">
-                <div className="bg-blue-50 border border-blue-100 p-6 rounded-3xl flex items-start gap-4">
-                  <div className="p-2 bg-blue-600 rounded-xl text-white">
-                    <Info size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-black text-blue-900 text-lg mb-1 tracking-tight">상담 팁 (Counseling Tip)</h4>
-                    <p className="text-blue-700 text-sm font-medium leading-relaxed">
-                      "임신 중에는 같은 증상이라도 <b>단일성분 제품</b>을 우선 고르고, 종합감기약처럼 여러 성분이 섞인 복합제는 피하는 쪽이 안전합니다. 우선 권장되는 단일 성분을 확인하세요."
-                    </p>
-                  </div>
-                </div>
+              <MedicationSearch searchQuery={searchQuery} selectedCategory={selectedCategory} categories={CATEGORIES} onSearchChange={setSearchQuery} onCategoryChange={setSelectedCategory} />
 
-                <div className="relative group">
-                  <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" size={24} />
-                  <input
-                    type="text"
-                    placeholder="성분명 또는 제품명을 입력하여 검색..."
-                    className="w-full pl-16 pr-6 py-6 bg-white border border-slate-200 rounded-[2.5rem] shadow-xl shadow-slate-200/40 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all text-xl font-medium"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                </div>
-
-                <div className="flex flex-wrap gap-2 items-center justify-center sm:justify-start">
-                  {CATEGORIES.map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setSelectedCategory(cat)}
-                      className={`whitespace-nowrap px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 ${
-                        selectedCategory === cat
-                          ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/30 -translate-y-0.5'
-                          : 'bg-white text-slate-400 border border-slate-100 hover:border-blue-100 hover:text-blue-500 shadow-sm'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </section>
-
-              {/* List Section */}
-              <section className="space-y-6">
-                <div className="flex items-center gap-3 px-2">
-                  <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
-                  <span className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">{filteredMedications.length} Medications Found</span>
-                  <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {selectedCategory !== '전체' && CLINICAL_GUIDES[selectedCategory] && (
-                    <motion.div 
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      className="md:col-span-2 lg:col-span-3 xl:col-span-4 bg-slate-900 rounded-3xl p-5 mb-2 relative overflow-hidden"
-                    >
-                      <div className="absolute top-0 right-0 p-4 opacity-10">
-                        <Info size={80} />
-                      </div>
-                      <div className="flex gap-3">
-                        <div className="w-1 h-auto bg-blue-500 rounded-full shrink-0" />
-                        <div>
-                          <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-1">Clinical Insight (MFDS 2025)</p>
-                          <p className="text-[13px] text-slate-200 font-bold leading-relaxed pr-8">
-                            {CLINICAL_GUIDES[selectedCategory]}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                  <AnimatePresence mode="popLayout">
-                    {filteredMedications.map(med => <MedicationCard key={med.id} med={med} />)}
-                  </AnimatePresence>
-                </div>
-
-                {filteredMedications.length === 0 && (
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="py-32 text-center"
-                  >
-                    <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Search className="text-slate-300" size={32} />
-                    </div>
-                    <p className="text-xl font-black text-slate-800 tracking-tight">검색 결과가 없습니다.</p>
-                    <p className="text-slate-400 font-medium mt-1">다른 키워드나 메뉴를 이용해 보세요.</p>
-                    <button 
-                      onClick={() => setSelectedCategory('전체')}
-                      className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-full text-xs font-bold uppercase tracking-widest"
-                    >
-                      카테고리 초기화
-                    </button>
-                  </motion.div>
-                )}
-              </section>
+              <MedicationList filteredMedications={filteredMedications} selectedCategory={selectedCategory} onResetCategory={() => setSelectedCategory('전체')} />
 
             </motion.div>
           )}
