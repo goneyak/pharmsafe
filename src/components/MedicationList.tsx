@@ -1,0 +1,69 @@
+import { Info, Search } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import type { Medication } from '../data/medications';
+import { CLINICAL_GUIDES } from '../data/clinical-guides';
+import { MedicationCard } from './MedicationCard';
+
+interface Props {
+  filteredMedications: readonly Medication[];
+  selectedCategory: string;
+  onResetCategory: () => void;
+}
+
+export function MedicationList({ filteredMedications, selectedCategory, onResetCategory }: Props) {
+  return (
+<section className="space-y-6">
+                <div className="flex items-center gap-3 px-2">
+                  <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
+                  <span className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">{filteredMedications.length} Medications Found</span>
+                  <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {selectedCategory !== '전체' && CLINICAL_GUIDES[selectedCategory] && (
+                    <motion.div 
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      className="md:col-span-2 lg:col-span-3 xl:col-span-4 bg-slate-900 rounded-3xl p-5 mb-2 relative overflow-hidden"
+                    >
+                      <div className="absolute top-0 right-0 p-4 opacity-10">
+                        <Info size={80} />
+                      </div>
+                      <div className="flex gap-3">
+                        <div className="w-1 h-auto bg-blue-500 rounded-full shrink-0" />
+                        <div>
+                          <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-1">Clinical Insight (MFDS 2025)</p>
+                          <p className="text-[13px] text-slate-200 font-bold leading-relaxed pr-8">
+                            {CLINICAL_GUIDES[selectedCategory]}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                  <AnimatePresence mode="popLayout">
+                    {filteredMedications.map(med => <MedicationCard key={med.id} med={med} />)}
+                  </AnimatePresence>
+                </div>
+
+                {filteredMedications.length === 0 && (
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="py-32 text-center"
+                  >
+                    <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <Search className="text-slate-300" size={32} />
+                    </div>
+                    <p className="text-xl font-black text-slate-800 tracking-tight">검색 결과가 없습니다.</p>
+                    <p className="text-slate-400 font-medium mt-1">다른 키워드나 메뉴를 이용해 보세요.</p>
+                    <button 
+                      onClick={onResetCategory}
+                      className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-full text-xs font-bold uppercase tracking-widest"
+                    >
+                      카테고리 초기화
+                    </button>
+                  </motion.div>
+                )}
+              </section>
+  );
+}
