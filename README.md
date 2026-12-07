@@ -36,7 +36,7 @@ flowchart TD
     C --> E
     E --> F[Medication cards and source warnings]
     C --> G[Data integrity checks]
-    G --> H[CI: typecheck, validation, build]
+    G --> H[CI: strict typecheck, validation, unit tests, build]
 ```
 
 The current architecture prioritises transparent content, straightforward deployment and reproducible structural checks. It does not require an inference service or a patient-record database.
@@ -64,7 +64,7 @@ The context and regulatory labelling fields are not comprehensively populated. P
 
 ## Engineering and validation
 
-The GitHub Actions workflow runs TypeScript checking, data integrity tests and the application build. The validation script checks:
+The GitHub Actions workflow runs strict TypeScript checking, data integrity checks, 27 unit tests (10 search and 17 validation tests), and the application build. The validation script checks:
 
 - Unique record identifiers and required fields.
 - Valid safety category values and reachable UI categories.
@@ -96,7 +96,7 @@ Use Node.js 22, consistent with the CI environment.
 ```bash
 git clone https://github.com/goneyak/pharmsafe.git
 cd pharmsafe
-npm install
+npm ci
 npm run dev
 ```
 
@@ -121,8 +121,12 @@ pharmsafe/
 │   ├── data/
 │   │   ├── medications.ts     # Pregnancy medication records
 │   │   ├── medications.lactation.ts # Unreleased draft
-│   │   └── categories.ts      # Navigation taxonomy
-│   └── App.tsx                # Application UI
+│   │   ├── categories.ts      # Navigation taxonomy
+│   │   └── clinical-guides.ts # Existing clinical guidance text
+│   ├── components/           # Page, search, map and medication card UI
+│   ├── domain/               # Search and validation functions
+│   └── App.tsx                # Application state and composition
+├── tests/                    # Search and validation regression tests
 ├── package.json
 └── LICENSE
 ```
