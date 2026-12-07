@@ -1,3 +1,4 @@
+import { searchMedications } from './domain/medication-search';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -244,21 +245,7 @@ export default function App() {
   const [expandedParent, setExpandedParent] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
 
-  const filteredMedications = useMemo(() => {
-    return MEDICATIONS.filter((m) => {
-      const matchesSearch =
-        m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (m.brands ?? '').toLowerCase().includes(searchQuery.toLowerCase());
-      
-      if (selectedCategory === '전체') return matchesSearch;
-
-      if (CATEGORY_PARENTS[selectedCategory]) {
-        return matchesSearch && CATEGORY_PARENTS[selectedCategory].includes(m.category);
-      }
-
-      return matchesSearch && m.category === selectedCategory;
-    });
-  }, [searchQuery, selectedCategory]);
+  const filteredMedications = useMemo(() => searchMedications(MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
 
   const getSafetyColor = (level: SafetyLevel) => {
     switch (level) {
