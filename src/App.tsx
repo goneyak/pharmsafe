@@ -19,7 +19,7 @@ import { CATEGORY_LEAVES } from './data/categories';
 
 type Mode = 'landing' | 'pregnancy' | 'lactation';
 
-const CATEGORIES = ['전체', ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES];
+const CATEGORIES = [...new Set(['전체', ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES])];
 
 export default function App() {
   const [mode, setMode] = useState<Mode>('landing');
@@ -69,7 +69,7 @@ export default function App() {
               exit={{ opacity: 0, x: -20 }}
               className="pt-10 space-y-12"
             >
-              {mode === 'pregnancy' && <SymptomMap selectedCategory={selectedCategory} expandedParent={expandedParent} viewMode={viewMode} setSelectedCategory={setSelectedCategory} setExpandedParent={setExpandedParent} setViewMode={setViewMode} />}
+              <SymptomMap selectedCategory={selectedCategory} expandedParent={expandedParent} viewMode={viewMode} setSelectedCategory={setSelectedCategory} setExpandedParent={setExpandedParent} setViewMode={setViewMode} />
 
               <MedicationSearch searchQuery={searchQuery} selectedCategory={selectedCategory} categories={CATEGORIES} onSearchChange={setSearchQuery} onCategoryChange={setSelectedCategory} />
 

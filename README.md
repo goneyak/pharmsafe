@@ -64,7 +64,7 @@ The context and regulatory labelling fields are not comprehensively populated. P
 
 ## Engineering and validation
 
-The GitHub Actions workflow runs strict TypeScript checking, data integrity checks, 27 unit tests (10 search and 17 validation tests), and the application build. The validation script checks:
+The GitHub Actions workflow runs strict TypeScript checking, data integrity checks, 32 unit tests (15 search and 17 validation tests), and the application build. The validation script checks:
 
 - Unique record identifiers and required fields.
 - Valid safety category values and reachable UI categories.
@@ -115,7 +115,7 @@ pharmsafe/
 ├── .github/workflows/         # CI configuration
 ├── docs/                      # Screenshots and visual assets
 ├── references/                # Clinical source notes and materials
-├── scripts/                   # Validation and data transformation
+├── scripts/                   # Data integrity validation
 │   └── validate-data.ts
 ├── src/
 │   ├── data/

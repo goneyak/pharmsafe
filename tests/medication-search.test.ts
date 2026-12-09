@@ -25,3 +25,9 @@ test('parent category includes child records', () => assert.deepEqual(ids('', pa
 test('query and category are combined', () => assert.deepEqual(ids('Beta', parent), []));
 test('unknown category does not match inherited object properties', () => assert.deepEqual(ids('', 'toString'), []));
 test('empty dataset returns no records', () => assert.deepEqual(searchMedications([], '', '전체'), []));
+
+test('leading and trailing whitespace is ignored', () => assert.deepEqual(ids('  Alpha  '), ['a']));
+test('whitespace-only query retains category filtering', () => assert.deepEqual(ids(' \t\n ', parent), ['a']));
+test('decomposed Korean input matches composed names', () => assert.deepEqual(ids('테스트'.normalize('NFD')), ['a']));
+test('repeated internal whitespace is normalized', () => assert.deepEqual(ids('테스트   Alpha'), ['a']));
+test('brand query uses the same normalization', () => assert.deepEqual(ids('  EXAMPLEbrand  '), ['b']));
