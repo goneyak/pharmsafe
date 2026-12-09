@@ -12,6 +12,12 @@ interface Props {
 }
 
 export function SymptomMap({ selectedCategory, expandedParent, viewMode, setSelectedCategory, setExpandedParent, setViewMode }: Props) {
+  function selectParent(id: string) {
+    const hasSubs = Boolean(SUB_NODES[id]);
+    setExpandedParent(hasSubs && expandedParent !== id ? id : null);
+    setSelectedCategory(id);
+  }
+
   return (
 <section className="relative w-full mb-10">
                   <div className="flex justify-end mb-4">
@@ -45,15 +51,7 @@ export function SymptomMap({ selectedCategory, expandedParent, viewMode, setSele
                           return (
                             <div key={node.id} className="flex flex-col">
                               <button
-                                onClick={() => {
-                                  if (hasSubs) {
-                                    setExpandedParent(isActive ? null : node.id);
-                                    setSelectedCategory(node.id);
-                                  } else {
-                                    setExpandedParent(null);
-                                    setSelectedCategory(node.id);
-                                  }
-                                }}
+                                onClick={() => selectParent(node.id)}
                                 className={`flex items-center gap-3 p-4 rounded-2xl border transition-all ${
                                   isActive
                                     ? 'bg-blue-50 border-blue-200 shadow-sm'
@@ -147,13 +145,7 @@ export function SymptomMap({ selectedCategory, expandedParent, viewMode, setSele
                           <motion.button
                             onClick={(e) => {
                               e.stopPropagation();
-                              if (hasSubs) {
-                                setExpandedParent(expandedParent === node.id ? null : node.id);
-                                setSelectedCategory(node.id);
-                              } else {
-                                setExpandedParent(null);
-                                setSelectedCategory(node.id);
-                              }
+                              selectParent(node.id);
                             }}
                             initial={{ opacity: 0 }}
                             animate={{ 
