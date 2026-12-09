@@ -49,7 +49,7 @@ flowchart TD
 
 ## Evidence model
 
-The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), *임부에 대한 의약품 적정사용 정보집 (전문가용)*, 2025 (expert reference on appropriate medication use during pregnancy).
+The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*임부에 대한 의약품 적정사용 정보집 (전문가용)*](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673), 2025 (expert reference on appropriate medication use during pregnancy).
 
 Medication cards are manually reorganised summaries, not an official reproduction of the source database.
 
@@ -118,7 +118,7 @@ npm run build
 pharmsafe/
 ├── .github/workflows/         # CI configuration
 ├── docs/                      # Screenshots and visual assets
-├── references/                # Clinical source notes and materials
+├── references/                # Clinical source notes and official links
 ├── scripts/                   # Data integrity validation
 │   └── validate-data.ts
 ├── src/
