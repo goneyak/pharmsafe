@@ -61,7 +61,7 @@ These checks do not prove that category navigation works in a browser, that cont
 
 ## Clinical evidence quality
 
-The primary reference is the MFDS 2025 expert guide on appropriate medication use during pregnancy. Clinical summaries and domestic regulatory labels are distinct concepts and must be reviewed separately.
+The primary reference is the [MFDS 2025 expert guide on appropriate medication use during pregnancy](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673). Clinical summaries and domestic regulatory labels are distinct concepts and must be reviewed separately.
 
 The historical audit reported 64/236 records with citations, 9 records requiring alternative sourcing or removal, and 46/132 comparable records with differences from domestic permit labels. These are outstanding review findings, not independently revalidated counts.
 
