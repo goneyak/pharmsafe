@@ -2,7 +2,7 @@
 
 **A pharmacist-facing medication safety reference for pregnancy counselling.**
 
-PharmSafe is a web application that translates pharmaceutical reference material into searchable, structured medication cards for community pharmacy workflows. It addresses the practical challenge of finding relevant medication safety information during time-constrained consultations.
+Pregnancy counselling often requires a pharmacist to locate an ingredient, interpret the reference guidance and distinguish it from the regulatory label within a short consultation. PharmSafe was built around that information-retrieval workflow: searchable medication cards and symptom-based navigation, with the underlying evidence kept separate from the interface.
 
 [Live application](https://pharmsafe.vercel.app) · [Clinical reference notes](references/) · [Data validation](scripts/validate-data.ts)
 
@@ -24,9 +24,15 @@ The interface is in Korean and is designed for pharmacists practising in South K
 
 ![Pregnancy symptom and category map](docs/screenshot-map.png)
 
-## Architecture
+## Product and engineering decisions
 
-PharmSafe is a client-side, structured-data application rather than an LLM-powered system. Clinical content is maintained separately from presentation logic.
+**Structured records instead of generated clinical text.** The application searches static TypeScript records; it does not generate recommendations with an LLM. This keeps each card inspectable and allows structural checks before deployment.
+
+**Separate regulatory labelling from counselling summaries.** A clinical summary and a domestic permit label answer different questions. They are stored separately, with optional fields for indication, formulation and dose. Missing context or source attribution remains a review issue rather than evidence of safety.
+
+**Keep the consultation workflow small.** Keyword search and a symptom/category map provide two ways to locate relevant cards, without requiring a patient profile or a patient-record database. The unreleased lactation dataset remains outside the current application.
+
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -39,11 +45,9 @@ flowchart TD
     G --> H[CI: strict typecheck, validation, unit tests, build]
 ```
 
-The current architecture prioritises transparent content, straightforward deployment and reproducible structural checks. It does not require an inference service or a patient-record database.
-
 **Stack:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React, Motion and Vercel Analytics.
 
-## Clinical evidence and data model
+## Evidence model
 
 The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), *임부에 대한 의약품 적정사용 정보집 (전문가용)*, 2025 (expert reference on appropriate medication use during pregnancy).
 
@@ -60,7 +64,7 @@ Medication cards are manually reorganised summaries, not an official reproductio
 | `indication`, `formulation`, `doseNote` | Context for differentiating medication records |
 | `permitLabel` | Regulatory labelling, distinct from the application safety category |
 
-The context and regulatory labelling fields are not comprehensively populated. Pregnancy stage, indication, dose, duration, route, comorbidities and concomitant medication must be considered independently.
+The context and regulatory labelling fields are not comprehensively populated. Pregnancy stage, indication, dose, duration, route, comorbidities and concomitant medication must be considered independently. See the [data dictionary and validation boundaries](docs/data-model.md).
 
 ## Engineering and validation
 
