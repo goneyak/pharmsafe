@@ -1,5 +1,18 @@
 # Maintenance scripts
 
-`validate-data.ts` is the supported structural validation entry point, run by `npm test`.
+[`validate-data.ts`](validate-data.ts) is the dataset validation entry point. Run commands from the repository root using Node.js 22.
 
-Historical one-off text-replacement scripts targeted the former monolithic App.tsx and are no longer applicable. They remain available in Git history, not in the active source tree. Clinical data and source references are maintained separately and are unchanged by this cleanup.
+```bash
+npm ci
+npm run lint
+npm test
+npm run build
+```
+
+`npm test` runs structural dataset validation followed by the search and validation unit tests. To run only the dataset checks:
+
+```bash
+npx tsx scripts/validate-data.ts
+```
+
+The validator reports source-page coverage and checks structural consistency, conflicting classifications and the lactation release boundary. Clinical evidence review is described in the [data model and quality controls](../docs/data-model.md).
