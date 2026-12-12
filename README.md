@@ -6,7 +6,7 @@
 
 PharmSafe brings medication lookup and symptom-based navigation into a single Korean-language interface designed for pharmacists in South Korea.
 
-> **Development-stage reference:** The clinical dataset is incomplete, with unverified source attribution and unresolved regulatory-label differences. Confirm information against authoritative references and professional judgement before using it in patient care. The application is not a clinically validated decision-support system.
+> **Development-stage reference:** Source verification is ongoing. Confirm medication information against authoritative references and professional judgement before patient care; the application is not a clinically validated decision-support system.
 
 ## Motivation
 
@@ -52,7 +52,7 @@ flowchart TD
 
 **Technical stack:** React 19 · TypeScript · Vite 8 · Tailwind CSS 4 · Motion · Lucide React · Vercel Analytics
 
-## Evidence and validation
+## Dataset and engineering verification
 
 The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*임부에 대한 의약품 적정사용 정보집 (전문가용)*](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673), 2025 (expert reference on appropriate medication use during pregnancy).
 
@@ -65,7 +65,7 @@ The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*�
 
 The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. It also checks the pregnancy dataset and scans application source for references to the lactation draft.
 
-Clinical content requires a separate evidence-review process. Source-page coverage remains incomplete (64 of 236 records), and the presence of a page number does not establish clinical accuracy. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
+Source-page attribution is recorded for 64 of 236 cards. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 
 ## Local development
 
