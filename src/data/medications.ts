@@ -18,11 +18,7 @@ export interface Medication {
   name: string;
   pregnancySafety: SafetyLevel;
   pregnancyNote: string;
-  /**
-   * 수유부 정보는 아직 공개 범위가 아니다 (근거 출처 정리·표현 강도 검토 미완).
-   * 실제 값은 `medications.lactation.ts` 에 있고, 이 앱은 그 파일을 import 하지 않는다 —
-   * import 하는 순간 미검증 임상 문구가 클라이언트 번들로 나간다.
-   */
+  /** 수유부 정보 자리. 현재 앱 범위 밖이라 비워 둔다. */
   lactationSafety?: SafetyLevel;
   lactationNote?: string;
   /** 대표 상품명. 비강 스프레이·생물학적 제제 등 일부 레코드에는 없다. */

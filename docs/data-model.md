@@ -7,7 +7,6 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 - [Pregnancy records and Medication interface](../src/data/medications.ts)
 - [Category taxonomy](../src/data/categories.ts)
 - [Category guidance](../src/data/clinical-guides.ts)
-- [Lactation draft](../src/data/medications.lactation.ts) — present in source control but outside the current application scope
 - [Structural validator](../src/domain/medication-validation.ts) and [validation entry point](../scripts/validate-data.ts)
 
 ## Data dictionary
@@ -118,6 +117,6 @@ Unresolved content should be withheld from clinical use or clearly marked as unv
 - Clinical release criteria distinct from structural CI.
 - Browser-level navigation and bundle-level release checks.
 
-## Reference material and redistribution
+## Reference material
 
-The official publication is linked in [references/README.md](../references/README.md). The source PDF is not bundled in the current checkout. Earlier Git objects or external copies may still contain it; removal from the current tree does not clear those copies or establish redistribution rights over clinical summaries. Source-use and redistribution permissions remain to be verified.
+The official publication is linked in [references/README.md](../references/README.md). The source PDF is not included in this repository; obtain it from the publisher.
