@@ -1869,10 +1869,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '12-n-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 진통제 및 근이완제', page: 105 },
     category: '해열진통제',
     name: '세레콕시브 / 에토리콕시브 / 폴마콕시브 (Celecoxib / Etoricoxib / Polmacoxib)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 피할 병용 금기. COX-2 선택적 억제제 계열로 배아-태아 독성 및 혈관 기형 유발 가능성이 보고되어 임신 중 사용 금기입니다.',
+    pregnancyNote: '❌ 임신 중에는 피합니다. 임부 사용 경험이 부족하고, 태아 신장 성숙에 영향을 줄 수 있으며 다른 소염진통제와 비슷한 부작용이 우려됩니다. 세레콕시브는 허가사항상 임부에게 투여하지 않으며, 복용 중 임신이 확인되면 투여를 중지합니다. 동물실험에서 기형 발생이 보고되었고, 2·3삼분기에는 태아 신장 기능 이상·양수과소증, 임신 말기에는 동맥관 조기 폐쇄 위험이 있습니다.',
     brands: '쎄레브렉스',
   },
 
