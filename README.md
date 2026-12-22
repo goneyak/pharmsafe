@@ -58,14 +58,14 @@ The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*ì
 
 | Engineering evidence | Current scope |
 | --- | --- |
-| Medication dataset | 240 information cards, rather than 236 unique ingredients |
+| Medication dataset | 259 information cards, rather than 259 unique ingredients |
 | Search tests | 15 unit tests |
 | Validation tests | 17 unit tests |
 | Continuous integration | TypeScript checking, dataset validation, unit tests and production build |
 
 The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. It also checks the pregnancy dataset and scans application source for references to the lactation draft.
 
-Source-page attribution is recorded for 122 of 240 cards. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
+Source-page attribution is recorded for 150 of 259 cards. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 
 ## Local development
 
