@@ -49,9 +49,9 @@ The reviewed pregnancy dataset contains 240 records.
 | Optional field | Records containing the field |
 | --- | ---: |
 | brands | 197 |
-| source (with page) | 95 |
-| indication | 12 |
-| formulation | 4 |
+| source (with page) | 122 |
+| indication | 13 |
+| formulation | 5 |
 | doseNote | 0 |
 | permitLabel | 0 |
 
@@ -84,7 +84,7 @@ These controls check software and record structure. They do not validate the cli
 
 The primary reference is the [MFDS 2025 expert guide on appropriate medication use during pregnancy](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673). Clinical summaries and domestic regulatory labels answer different questions and must be reviewed separately.
 
-The dataset validation output reports source-page metadata for 95 of 240 records (39.6%). Among the 145 records without source attribution, 29 use the `safe` category. This classification is not independently confirmed by the structural checks.
+The dataset validation output reports source-page metadata for 122 of 240 records (50.8%). Among the 118 records without source attribution, 25 use the `safe` category. This classification is not independently confirmed by the structural checks.
 
 The earlier clinical-data audit also identified:
 
