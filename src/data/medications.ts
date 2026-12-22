@@ -1607,8 +1607,8 @@ export const MEDICATIONS: Medication[] = [
     source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 46 },
     category: '항생제',
     name: '클래리스로마이신 (Clarithromycin)',
-    pregnancySafety: 'caution',
-    pregnancyNote: '허가사항상 임부에게 투여하지 않습니다. 태아 발달에 대한 위험을 배제할 수 없고, 1·2삼분기 노출에서 유산 위험 증가가 보고되었습니다. 1삼분기 이후 조기진통이나 조기양막파열에서 조산 예방에 도움이 될 수 있다는 근거가 일부 있어, 전문가 판단 하에만 제한적으로 고려합니다.',
+    pregnancySafety: 'avoid',
+    pregnancyNote: '❌ 허가사항상 임부에게 투여하지 않습니다. 태아 발달에 대한 위험을 배제할 수 없고, 1·2삼분기 노출에서 유산 위험 증가가 보고되었습니다. 1삼분기 이후 조기진통이나 조기양막파열에서 조산 예방에 도움이 될 수 있다는 근거가 일부 있어, 전문가 판단 하에만 제한적으로 고려합니다.',
     brands: '클래리시드',
   },
   {
