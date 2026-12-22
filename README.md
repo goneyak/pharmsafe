@@ -65,7 +65,7 @@ The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*ì
 
 The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. It also checks the pregnancy dataset and scans application source for references to the lactation draft.
 
-Source-page attribution is recorded for 81 of 240 cards. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
+Source-page attribution is recorded for 95 of 240 cards. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 
 ## Local development
 
