@@ -2003,7 +2003,7 @@ export const MEDICATIONS: Medication[] = [
     source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #83 Metoclopramide', page: 326 },
     category: '항구토제',
     name: '메토클로프라마이드 (Metoclopramide)',
-    pregnancySafety: 'safe',
+    pregnancySafety: 'caution',
     pregnancyNote: '대규모 임부 자료에서 최기형성이 나타나지 않아 임상적으로 필요하면 임신 중 사용할 수 있습니다. 허가사항상 임신 말기에는 신생아 추체외로증후군 위험 때문에 피하며, 투여했다면 신생아를 모니터링합니다. 임부의 급성 근긴장이상반응에도 주의합니다.',
     brands: '맥페란 정/주사',
   },
