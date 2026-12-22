@@ -891,11 +891,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-mg-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 신경계', page: 100 },
     category: '편두통',
-    name: '아스피린 / 나프록센 / 이부프로펜 / 디클로페낙 / 케토롤락 (Aspirin / Naproxen / Ibuprofen / Diclofenac / Ketorolac)',
+    name: '나프록센 / 이부프로펜 / 디클로페낙 / 케토롤락 (Naproxen / Ibuprofen / Diclofenac / Ketorolac)',
     pregnancySafety: 'caution',
-    pregnancyNote: '2차 제한적 치료. 임신 20주 이전에만 제한적으로 사용하며, 1삼분기 초반 유산 우려 및 3삼분기 동맥관 조기폐쇄 위험으로 인해 후기 사용은 절대 피해야 합니다.',
-    brands: '아스피린, 탁센, 부루펜, 디클로페낙',
+    pregnancyNote: '아세트아미노펜 다음의 2차 치료입니다. 임신 1삼분기 초반과 20주 이후에는 피하고, 그 사이 기간에만 최소 유효용량으로 단기간 고려합니다. 착상 시기에는 유산이 증가할 수 있고, 20주 이후에는 태아 신장 손상·양수과소증, 동맥관 조기 폐쇄 위험이 있습니다. 케토롤락 정제·주사제는 허가사항상 임부에게 투여하지 않습니다.',
+    brands: '탁센, 부루펜, 디클로페낙',
   },
   {
     id: '6-mg-4',
@@ -1783,12 +1784,13 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '11-1-3',
-    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #209 Aspirin', page: 611 },
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 69 },
     category: '통증/진통',
     name: '저용량 아스피린 (Low-dose Aspirin)',
     pregnancySafety: 'safe',
-    pregnancyNote: '항인지질항체 증후군 유산 예방 및 자간전증 예방을 위해 유익하게 사용됩니다.',
+    pregnancyNote: '1일 100mg 이하 저용량은 비교적 안전한 것으로 여겨집니다. 자간전증 고위험 임부의 발생 위험을 낮추고, 유산·사산 과거력이 있는 항인지질항체 증후군 임부에서는 헤파린과 병용해 유산·사산 예방에 도움이 됩니다. 진통 목적이 아니며 처방에 따라 복용합니다. 허가사항은 3삼분기 투여를 금하므로 지속·중단 시점은 처방의와 정합니다.',
     brands: '아스피린프로텍트정 100mg',
+    indication: '자간전증·항인지질항체 증후군의 유산 예방',
   },
 
   // [신중 투여 - 상담 필수]
@@ -1837,12 +1839,13 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '11-4-3',
-    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #209 Aspirin', page: 611 },
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #209 Aspirin', page: 612 },
     category: '통증/진통',
     name: '고용량 아스피린 (High-dose Aspirin)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '고용량 NSAIDs 작용으로 태아 심폐 및 신기능 독성 위험이 있어 임신 중 피해야 합니다.',
+    pregnancyNote: '❌ 해열·진통 목적으로는 피합니다. 허가사항상 1·2삼분기에는 반드시 필요한 경우가 아니면 투여하지 않으며, 투여하더라도 저용량으로 최소 기간만 사용합니다. 20주 이후에는 태아 신기능 이상·양수과소증 위험이 있고, 3삼분기에는 동맥관 조기 폐쇄·폐고혈압과 출혈 위험이 있어 투여하지 않습니다.',
     brands: '아스피린정 500mg',
+    indication: '해열·진통',
   },
   // --- 12. 통증/진통제 및 근이완제 (MFDS 2025) ---
   // [비마약성 진통제 (해열진통제 / NSAIDs)]
