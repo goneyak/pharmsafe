@@ -53,10 +53,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '1-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 진통제 및 근이완제', page: 106 },
     category: '통증/진통',
     name: '클로르조사존 / 메토카르바몰 (Chlorzoxazone / Methocarbamol)',
-    pregnancySafety: 'caution',
-    pregnancyNote: '근이완제. 태아 기형 가능성 데이터 부족. 유익성 상회 시 신중 투여.',
+    pregnancySafety: 'avoid',
+    pregnancyNote: '❌ 근이완제. 임신 중에는 사용을 피하는 것이 일반적입니다. 안전성이 확립되지 않아 치료상 유익성이 위해성보다 클 때만 전문가 판단으로 투여합니다. (원문은 메토카르바몰을 예로 들며, 클로르조사존은 직접 언급하지 않습니다.)',
     brands: '리렉사, 로바신 등',
   },
   {
@@ -80,11 +81,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '2-2',
-    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #23 Metformin', page: 204 },
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 내분비계', page: 77 },
     category: '당뇨병',
     name: '메트포르민 (Metformin)',
     pregnancySafety: 'caution',
-    pregnancyNote: '인슐린을 사용할 수 없는 경우에만 제한적으로 고려할 수 있으나, 태반을 통과하고 출생아 과체중 위험이 있어 우선 권장되지 않습니다.',
+    pregnancyNote: '태반부전, 자간전증, 자궁내 성장제한 위험이 있는 임부에게는 금기입니다. 그 외에는 인슐린을 사용할 수 없는 경우에만 제한적으로 고려할 수 있으나, 태반을 통과하고 출생아 과체중 위험이 있어 우선 권장되지 않습니다.',
     brands: '다이아벡스, 글루코파지',
   },
   {
@@ -228,11 +229,13 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '3-uti-5',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 47 },
     category: '요로감염',
     name: '아미노글리코사이드 계열 (Aminoglycosides)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 젠타마이신, 아미카신 등 장기간 노출 시 태아 이독성(청력 손상) 유발 가능성으로 금기입니다.',
+    pregnancyNote: '❌ 태아 청신경 손상(청력 상실) 우려가 있어 응급 상황이 아니면 사용하지 않습니다. 다른 항생제에 반응하지 않는 중증 감염, 장알균 심내막염·패혈증 등에서만 예외적으로 쓰며 혈중 농도를 반드시 모니터링합니다.',
     brands: '겐타마이신 주사제 등',
+    formulation: '전신 투여',
   },
   {
     id: '3-uti-6',
@@ -328,22 +331,35 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '3-inf-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 112 },
     category: '난임',
-    name: '자궁내막증/난임 관련 호르몬제 (Progestogens / 복합 경구피임제)',
+    name: '자궁내막증 치료용 호르몬제 (GnRH 작용제 / Progestogens / 복합 경구피임제)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 임신 확인 이후 난임 과정에서 투여되던 약물(안전 목적 외의 고용량 호르몬 요법)은 치료 중단을 통한 태아 독성 억제가 권고됩니다.',
+    pregnancyNote: '❌ 자궁내막증 관련 난임에서 임신율을 높일 목적으로는 사용하지 않도록 권고됩니다. 황체호르몬 부족으로 인한 유산·조산 치료에 쓰는 프로게스테론은 이 카드의 대상이 아니므로 임의로 중단하지 말고 처방의와 상의합니다.',
     brands: '비잔 정 등',
+    indication: '자궁내막증 관련 난임',
   },
 
   // [조산 (Premature birth)]
   {
     id: '3-pre-1',
-    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #51 Progesterone', page: 269 },
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 113 },
     category: '조산',
     name: '프로게스테론 (Progesterone)',
     pregnancySafety: 'safe',
-    pregnancyNote: '유산 및 조산 치료를 위해 보충 요법으로 자궁수축 억제 목적으로 안전하게 사용됩니다.',
-    brands: '유트로게스탄, 크리논 겔',
+    pregnancyNote: '황체호르몬 부족으로 인한 유산·조산 치료와 조산 예방 보충요법에 사용됩니다. 제품마다 허가된 적응증과 사용 시기가 다르므로(예: 질정은 임신 첫 3개월) 처방 목적과 기간을 확인합니다. 경구 캡슐은 별도 카드를 확인하세요.',
+    brands: '유트로게스탄질좌제, 크리논 겔',
+    formulation: '질정·질용 겔 등 질 투여',
+  },
+  {
+    id: '3-pre-1-oral',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #51 Progesterone', page: 271 },
+    category: '조산',
+    name: '프로게스테론 (Progesterone)',
+    formulation: '경구 캡슐',
+    pregnancySafety: 'avoid',
+    pregnancyNote: '❌ 경구 캡슐은 허가사항상 임부 또는 임신 가능성이 있는 여성에게 투여하지 않습니다(DUR 임부금기 1등급). 이미 처방받아 복용 중이라면 임의로 중단하지 말고 처방의에게 확인합니다.',
+    brands: '유트로게스탄연질캡슐',
   },
   {
     id: '3-pre-3',
@@ -402,10 +418,11 @@ export const MEDICATIONS: Medication[] = [
   // --- 5. 소화기계 약물 (MFDS 2025) ---
   {
     id: '5-1-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #60 Pyridoxine', page: 291 },
     category: '입덧',
     name: '피리독신 / 생강 (Pyridoxine, Vit B6 / Ginger)',
     pregnancySafety: 'safe',
-    pregnancyNote: '식이 및 보충제(초기 완화). 메스꺼움 감소에 효과적이며, 태아 발달 장애와 관련이 없는 것으로 확립된 안전한 성분입니다.',
+    pregnancyNote: '피리독신 300mg 고함량 정제는 임부에게 투여하지 않습니다. 저함량도 고용량으로 복용하지 않도록 용량을 확인합니다(신생아 비타민 B6 의존성 보고). 피리독신 보충제와 생강은 입덧 초기 완화에 사용할 수 있고, 생강은 현재까지 발달 장애와 관련이 없는 것으로 보고되었습니다.',
     brands: '단일제 및 건강기능식품',
   },
   {
@@ -583,11 +600,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-6',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 28 },
     category: '변비',
     name: '도큐세이트 나트륨 (Docusate Sodium)',
     pregnancySafety: 'caution',
-    pregnancyNote: '연화성 완하제. 단기 사용은 안전하나 장기 투여 시 태아 영향에 대한 연구가 충분하지 않아 다른 안전한 하제를 우선 고려합니다.',
-    brands: '둘코락스(복합 성분) 등',
+    pregnancyNote: '연화성 완하제. 단기 사용은 비교적 안전하나 장기 투여 시 안전성 연구가 제한적이어서 다른 하제를 우선 고려합니다. 비사코딜이 함께 든 복합제(예: 둘코락스에스)는 이 카드가 아니라 비사코딜 카드의 회피 권고를 따릅니다.',
   },
   {
     id: '5-7',
@@ -1439,11 +1456,13 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '9-13',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 47 },
     category: '항생제',
     name: '아미노글리코사이드 계열 (Gentamicin / Amikacin / Tobramycin / Neomycin)',
-    pregnancySafety: 'caution',
-    pregnancyNote: '태아 청신경 손상 우려로 신중해야 하나, 심내막염/패혈증 등 응급 시 혈중 농도 모니터링 하에 병용 가능합니다.',
+    pregnancySafety: 'avoid',
+    pregnancyNote: '❌ 태아 청신경 손상(청력 상실) 우려가 있어 응급 상황이 아니면 사용하지 않습니다. 다른 항생제에 반응하지 않는 중증 감염, 장알균 심내막염·패혈증 등에서만 예외적으로 쓰며 혈중 농도를 반드시 모니터링합니다. 안약·연고 등 국소제는 이 카드의 대상이 아닙니다.',
     brands: '겐타마이신 등',
+    formulation: '전신 투여',
   },
   {
     id: '9-14',
@@ -1567,11 +1586,21 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '10-16',
-    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #135 Epinephrine', page: 452 },
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #135 Epinephrine', page: 454 },
     category: '천식',
     name: '에피네프린 (Epinephrine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 일반적 사용 금기. 다만 아나필락시스나 치명적 천식 발작 등 응급 상황 시에는 실익이 커 즉각 투여해야 합니다.',
+    pregnancyNote: '❌ 태아의 산소결핍을 초래할 수 있어 응급이 아닌 상황에서는 투여하지 않는 것이 바람직합니다. 아나필락시스 등 생명을 위협하는 응급 상황에는 적용하지 않습니다.',
+    indication: '응급이 아닌 경우',
+  },
+  {
+    id: '10-16-anaphylaxis',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 36 },
+    category: '혈관부종',
+    name: '에피네프린 (Epinephrine)',
+    indication: '아나필락시스 응급',
+    pregnancySafety: 'safe',
+    pregnancyNote: '아나필락시스를 인지하면 임신 중이라도 지연 없이 즉시 투여합니다. 허벅지 중간 외측에 0.5mg을 근육주사하고, 호전이 없으면 5분마다 반복할 수 있습니다. 투여 후 바로 응급 진료를 받도록 합니다.',
     brands: '에피펜 등',
   },
 
@@ -1721,11 +1750,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '11-1-2',
-    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #139 Heparin', page: 460 },
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #139 Heparin', page: 462 },
     category: '항응고/혈전',
     name: '미분획화 헤파린 (UFH - Unfractionated heparin)',
     pregnancySafety: 'safe',
-    pregnancyNote: '태반 미통과 항응고제. 분만 임박 시 출혈 조절이 용이하여 전환 및 사용이 권장됩니다.',
+    pregnancyNote: '벤질알코올을 보존제로 함유한 제품은 임부에게 투여하지 않아야 하므로 첨가제를 먼저 확인합니다. 헤파린은 태반을 통과하지 않는 항응고제로, 분만이 임박하면 출혈 조절이 용이해 전환하여 사용할 수 있습니다.',
     brands: '헤파린 주사액',
   },
   {
@@ -1804,10 +1833,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '12-n-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 진통제 및 근이완제', page: 104 },
     category: '해열진통제',
     name: '이부프로펜 / 디클로페낙 / 나프록센 (Ibuprofen / Diclofenac / Naproxen)',
     pregnancySafety: 'caution',
-    pregnancyNote: '비선택적 NSAIDs. 20주 이전까지만 아주 제한적으로 주의 사용. 20주 이후부터는 태아 신부전, 양수소소증, 동맥관 조기 폐쇄 위험으로 절대 금기입니다.',
+    pregnancyNote: '임신 1삼분기 초반과 20주 이후에는 피합니다. 착상 시기에 복용하면 유산이 증가할 수 있고, 20주 이후에는 태아 신장 손상·양수과소증, 동맥관 조기 폐쇄 위험이 있습니다. 그 사이 기간에만 최소 유효용량으로 단기간 고려할 수 있습니다.',
     brands: '부루펜, 애드빌, 낙센',
   },
   {
@@ -1840,10 +1870,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '12-m-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 진통제 및 근이완제', page: 106 },
     category: '근이완제',
     name: '메토카르바몰 / 프리디놀 / 티자니딘 (Methocarbamol / Pridinol / Tizanidine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 권장 안 함. 위 약물과 동일하게 임신 중 태아 독성 연구 부족 및 산모 졸음 부작용으로 권고되지 않습니다.',
+    pregnancyNote: '❌ 임신 중에는 사용을 피하는 것이 일반적입니다. 안전성이 확립되지 않아 치료상 유익성이 위해성보다 클 때만 전문가 판단으로 투여하며, 졸음과 균형 저하로 인한 부상에 주의합니다.',
     brands: '근육이완 국소약제',
   },
   {
