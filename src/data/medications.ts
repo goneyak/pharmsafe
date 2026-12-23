@@ -225,7 +225,7 @@ export const MEDICATIONS: Medication[] = [
     name: '니트로푸란토인 (Nitrofurantoin)',
     pregnancySafety: 'avoid',
     pregnancyNote: '❌ 구개열 위험 증가가 보고되어 1삼분기에는 피하고, 신생아 용혈성 빈혈 위험이 있어 분만이 임박한 시점과 분만 시에는 사용하지 않습니다. 그 사이 기간에도 더 안전한 항생제가 없을 때만 제한적으로 고려합니다.',
-    brands: '마크로비드',
+    brands: '보령니트로푸란토인캡슐',
   },
   {
     id: '3-uti-4',
@@ -705,11 +705,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-10',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #98 Trimebutine', page: 350 },
     category: '소화불량',
-    name: '소화효소제 / 위장관조절제 (Digestive Enzymes / GI Regulators)',
+    name: '위장관조절제 - 트리메부틴 (Trimebutine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '트리메부틴 위장관 조절제는 임신 중 안전성 데이터 부족으로 신중 투여 권고.',
-    brands: '포리부틴 등',
+    pregnancyNote: '임부에 대한 안전성이 확립되지 않아 유익성이 위험성보다 클 때만 투여합니다. 서방정은 임신 후 첫 3개월 동안 투여를 피하는 것이 바람직합니다.',
+    brands: '포리부틴정, 포리부틴서방정, 포리부틴드라이시럽',
   },
 
   // --- 6. 신경·정신계 약물 (MFDS 2025) ---
@@ -752,11 +753,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-slp-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 92 },
     category: '수면장애',
     name: '플루라제팜 / 트리아졸람 / 플루니트라제팜 (Flurazepam / Triazolam / Flunitrazepam)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 피할 것. 벤조디아제핀 계열 수면제로 신생아 독성 및 위해성이 커 금기시합니다.',
-    brands: '할시온, 플루니트라제팜',
+    pregnancyNote: '❌ 벤조디아제핀 계열 수면제입니다. 전반적으로 선천 기형 위험과의 상관관계는 없다고 보고되었으나 특정 기형 위험의 증가 가능성을 배제할 수 없고, 임신 후반기 투여 시 신생아 호흡저하 우려가 있어 임신 중에는 피합니다. 플루니트라제팜은 허가사항상 임부에게 투여하지 않습니다. 복용 중이라면 임의로 중단하지 말고 처방의와 상의합니다.',
+    brands: '달마돔정, 졸민정, 라제팜정, 루나팜정',
   },
 
   // [우울장애 (Depressive disorder)]
@@ -810,7 +812,7 @@ export const MEDICATIONS: Medication[] = [
     category: '양극성장애',
     name: '리튬 (Lithium)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 위험성 높음 (3차 고려). 태아 심장기형(Ebstein 이상) 발생 위험이 커 투여 시 태아 심초음파 등 선별검사와 모체 피의 리튬 농도 추적이 필수적입니다.',
+    pregnancyNote: '❌ 태아 심장기형 발생 증가가 보고되었고, 허가사항상 임부에게 투여하지 않습니다. 임신 전부터 더 안전한 약으로 미리 교체하는 것이 권장됩니다. 불가피하게 투여한다면 선천 기형 선별검사와 태아 심초음파를 시행하고 혈중 농도를 주기적으로 측정합니다. 복용 중이라면 임의로 중단하지 말고 즉시 처방의와 상의합니다.',
     brands: '리단 정',
   },
   {
@@ -935,7 +937,7 @@ export const MEDICATIONS: Medication[] = [
     name: '발프로에이트 (Valproate)',
     pregnancySafety: 'avoid',
     pregnancyNote: '❌ 주요 선천 기형 관련성이 단독요법에서 7~10%로 가장 높고 발달장애와도 관련됩니다. 다른 치료가 실패했거나 불가능한 경우가 아니면 사용하지 않으며, 임신 가능성이 있는 여성은 임신예방프로그램 대상입니다. 갑자기 중단하면 임부와 태아에게 해로울 수 있습니다. 복용 중 임신을 확인했다면 임의로 바꾸거나 중단하지 말고 즉시 처방의와 상의합니다.',
-    brands: '데파킨, 올트릴',
+    brands: '데파킨, 오르필',
   },
   {
     id: '6-ep-5',
@@ -1088,10 +1090,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-2-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 72 },
     category: '부정맥/심부전',
     name: '디고신 (Digoxin)',
     pregnancySafety: 'safe',
-    pregnancyNote: '부정맥 치료제. 임신 중 가장 널리 사용된 항부정맥제 중 하나로 비교적 안전합니다.',
+    pregnancyNote: '전흥분이 없는 상심실성 빈맥 임부의 예방에 1차 치료제로 권장되는 약 중 하나입니다. 심방세동의 심박수 조절에는 2차 치료제로 권장됩니다.',
     brands: '디고신 정',
   },
 
@@ -1103,7 +1106,7 @@ export const MEDICATIONS: Medication[] = [
     name: '메토프롤롤 (Metoprolol)',
     pregnancySafety: 'caution',
     pregnancyNote: '베타 차단제입니다. 전흥분이 없는 상심실성 빈맥 임부의 예방에 1차 치료제로 권장되는 약 중 하나이며, 만성 고혈압에도 비교적 선호됩니다. 분만 전 복용 시 신생아 서맥 등을 모니터링합니다.',
-    brands: '에이록스, 베타록 정',
+    brands: '베타록정',
   },
   {
     id: '7-3-2',
@@ -1277,11 +1280,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '8-atopic-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 피부계', page: 86 },
     category: '아토피피부염',
     name: '피부 소독제 (Chlorhexidine / Octenidine / Sodium hypochlorite)',
     pregnancySafety: 'caution',
-    pregnancyNote: '2차 감염 예방 등 특수 상황에서 피부 소독을 위해 신중하게 고려할 수 있습니다.',
-    brands: '헥사메딘 액, 피부 소독용품',
+    pregnancyNote: '아토피피부염의 2차 감염 관리에 필요한 경우 사용할 수 있습니다. 다만 피부용 클로르헥시딘의 허가사항은 임부에게 투여하지 않도록 하므로, 의사·약사와 상의해 선택합니다. 차아염소산나트륨은 희석해서 사용합니다.',
+    brands: '피부 소독용 제품',
   },
   {
     id: '8-atopic-5',
@@ -1357,7 +1361,7 @@ export const MEDICATIONS: Medication[] = [
     category: '건선',
     name: '건선 생물학적 제제 (TNF-α / IL-17 / IL-23 / IL-12·23 Inhibitors)',
     pregnancySafety: 'caution',
-    pregnancyNote: '에타너셉트, 인플릭시맙, 아달리무맙, 골리무맙, 익세키주맙, 세쿠키누맙, 구셀쿠맙, 리산키주맙, 우스테키누맙이 해당합니다. 기존 치료에 반응하지 않는 중증 등 제한된 경우에만 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기에는 태반 통과가 늘어 신생아 면역반응에 영향을 줄 수 있으므로, 출생 후 6개월간 바이러스 생백신 접종이 제한됩니다.',
+    pregnancyNote: '에타너셉트, 인플릭시맙, 아달리무맙, 골리무맙, 익세키주맙, 세쿠키누맙, 구셀쿠맙, 리산키주맙, 우스테키누맙이 해당합니다. 기존 치료에 반응하지 않는 중증 등 제한된 경우에만 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기에는 태반 통과가 늘어 신생아 면역반응에 영향을 줄 수 있으므로, 출생 후 6개월간 바이러스 생백신 접종이 제한됩니다. 다만 국내 질병관리청은 BCG·로타바이러스 같은 생백신을 생후 12개월까지 접종하지 않도록 안내합니다.',
     brands: '휴미라, 코센틱스, 스텔라라, 트렘피어',
   },
   {
@@ -1811,11 +1815,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '10-14',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 호흡기계', page: 43 },
     category: '천식',
     name: '테오필린 (Theophylline)',
     pregnancySafety: 'caution',
-    pregnancyNote: '2차 선택제. 태반 통과로 신생아 구토/신경과민 유발 가능. 3분기 자궁 수축 억제 가능성으로 최소량만 사용.',
-    brands: '아스콘플 등',
+    pregnancyNote: '흡입 스테로이드나 류코트리엔 수용체 길항제보다 효과가 낮아 2차 치료제로 봅니다. 조절이 어려운 환자에게만 최소 유효 용량으로 사용합니다. 태반을 통과해 신생아 구토와 신경과민을 일으킬 수 있고, 고농도 동물실험에서 기형이 보고되었습니다. 3삼분기에는 자궁 수축을 억제할 가능성도 고려합니다.',
+    brands: '테올란비서방캡슐',
   },
 
   // [금기 및 제한 - 피해야 함]
@@ -1826,7 +1831,7 @@ export const MEDICATIONS: Medication[] = [
     name: '코데인 (Codeine)',
     pregnancySafety: 'avoid',
     pregnancyNote: '❌ 원칙적 사용 금지. 태반을 통과하며 태아 호흡 억제 우려. 마른기침에만 제한적 단기 사용 고려.',
-    brands: '코태원 등',
+    brands: '명문인산코데인정, 하나인산코데인정',
   },
   {
     id: '10-16',
@@ -2129,7 +2134,7 @@ export const MEDICATIONS: Medication[] = [
     name: '오피오이드 계열 약제 (Opioids)',
     pregnancySafety: 'caution',
     pregnancyNote: '급성 통증에 필요하면 가장 낮은 유효용량으로 가능한 짧은 기간만 사용합니다. 만성 통증에는 사용을 피하거나 최소화합니다. 신생아 금단 증상과 임부 중독을 유발할 수 있고, 일부 연구에서 태아 신경계 기형과의 관련 가능성이 보고되었습니다. 이미 복용 중이라면 임의로 줄이거나 끊지 말고 전문가와 감량을 상의합니다.',
-    brands: '트라마돌, 옥시코돈 패치',
+    brands: '트리돌(트라마돌), 옥시코돈 제제',
   },
 
   // [근이완제]
@@ -2266,8 +2271,8 @@ export const MEDICATIONS: Medication[] = [
     category: '안과/한방/기타',
     name: '티몰롤 (Timolol)',
     pregnancySafety: 'caution',
-    pregnancyNote: '안약이나 전신 흡수 시 태아 서맥이나 베타차단 부작용 가능성이 있으므로 비루관 압박을 권장합니다.',
-    brands: '티모프틱',
+    pregnancyNote: '녹내장 안약입니다. 허가사항상 임부 안전성이 확립되지 않아 유익성이 위험성보다 클 때만 투여합니다. 베타 차단제를 출산할 때까지 투여했을 때 신생아 서맥, 저혈압, 호흡곤란, 저혈당이 관찰되어, 출산 때까지 사용했다면 신생아를 주의 깊게 모니터링합니다. 점안 후 눈물주머니를 눌러 전신 흡수를 줄입니다.',
+    brands: '티모프틱점안액, 리스몬티지점안액',
   },
 
   // --- 16. 비만, 흡연, 음주 관리 (MFDS 2025) ---
@@ -2403,7 +2408,7 @@ export const MEDICATIONS: Medication[] = [
     category: '면역/염증',
     name: 'TNF-α 억제제 (Infliximab / Adalimumab / Etanercept / Golimumab)',
     pregnancySafety: 'caution',
-    pregnancyNote: '임신 중 활동성 염증성 장질환의 유지·관리에 필요한 환자에게 사용할 수 있습니다. 건선에서는 기존 치료에 반응하지 않는 중증 등 제한된 경우에 한해 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기부터 태반 전달이 증가하므로, 임신 중 투여했다면 출생 후 6개월 동안 신생아의 바이러스 생백신 접종이 제한됩니다.',
+    pregnancyNote: '임신 중 활동성 염증성 장질환의 유지·관리에 필요한 환자에게 사용할 수 있습니다. 건선에서는 기존 치료에 반응하지 않는 중증 등 제한된 경우에 한해 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기부터 태반 전달이 증가하므로, 임신 중 투여했다면 출생 후 6개월 동안 신생아의 바이러스 생백신 접종이 제한됩니다. 다만 국내 질병관리청은 BCG·로타바이러스 같은 생백신을 생후 12개월까지 접종하지 않도록 안내합니다.',
     brands: '레미케이드, 휴미라, 엔브렐, 심포니',
   },
   {
@@ -2412,7 +2417,7 @@ export const MEDICATIONS: Medication[] = [
     category: '면역/염증',
     name: 'IL 억제제 계열 (IL Inhibitors - Ixekizumab, Secukinumab, Guselkumab, Risankizumab, Ustekinumab)',
     pregnancySafety: 'caution',
-    pregnancyNote: '임신 노출 사례에서 선천 기형·조산·유산 위험이 일반 인구와 통계적으로 차이 나지 않았으나, 우스테키누맙 등 일부를 제외하면 사람 대상 자료가 제한적입니다. 기존 치료에 반응하지 않는 중증 등 제한된 경우에만 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기에는 태반 통과가 늘어 신생아 면역반응에 영향을 줄 수 있으므로, 출생 후 6개월간 바이러스 생백신 접종이 제한됩니다.',
+    pregnancyNote: '임신 노출 사례에서 선천 기형·조산·유산 위험이 일반 인구와 통계적으로 차이 나지 않았으나, 우스테키누맙 등 일부를 제외하면 사람 대상 자료가 제한적입니다. 기존 치료에 반응하지 않는 중증 등 제한된 경우에만 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기에는 태반 통과가 늘어 신생아 면역반응에 영향을 줄 수 있으므로, 출생 후 6개월간 바이러스 생백신 접종이 제한됩니다. 다만 국내 질병관리청은 BCG·로타바이러스 같은 생백신을 생후 12개월까지 접종하지 않도록 안내합니다.',
     brands: '스텔라라, 탈츠, 코센틱스, 트렘피어, 스카이리치',
   },
 
