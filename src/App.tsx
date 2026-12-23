@@ -12,6 +12,8 @@ import { LactationPage } from './components/LactationPage';
 import { motion, AnimatePresence } from 'motion/react';
 import { MEDICATIONS } from './data/medications';
 import { MedicationSearch } from './components/MedicationSearch';
+import { CategoryFilter } from './components/CategoryFilter';
+import { CounselingTip } from './components/CounselingTip';
 import { MedicationList } from './components/MedicationList';
 import { SymptomMap } from './components/SymptomMap';
 import { SYMPTOM_NODES } from './components/symptom-nodes';
@@ -29,6 +31,19 @@ export default function App() {
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
 
   const filteredMedications = useMemo(() => searchMedications(MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
+  const searching = searchQuery.trim() !== '';
+
+  function resetFilters() {
+    setSearchQuery('');
+    setSelectedCategory('전체');
+    setExpandedParent(null);
+  }
+
+  // 검색 중에는 결과를 먼저, 평소에는 증상 지도를 먼저 보여준다. key 로 순서만 바꾸고 상태는 유지한다.
+  const symptomMap = <SymptomMap key="map" selectedCategory={selectedCategory} expandedParent={expandedParent} viewMode={viewMode} setSelectedCategory={setSelectedCategory} setExpandedParent={setExpandedParent} setViewMode={setViewMode} />;
+  const tip = <CounselingTip key="tip" />;
+  const filter = <CategoryFilter key="filter" selectedCategory={selectedCategory} categories={CATEGORIES} searching={searching} onCategoryChange={setSelectedCategory} />;
+  const results = <MedicationList key="results" filteredMedications={filteredMedications} selectedCategory={selectedCategory} onReset={resetFilters} />;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 overflow-x-hidden">
@@ -67,14 +82,12 @@ export default function App() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
-              className="pt-10 space-y-12"
+              className="pt-6 space-y-8"
             >
-              <SymptomMap selectedCategory={selectedCategory} expandedParent={expandedParent} viewMode={viewMode} setSelectedCategory={setSelectedCategory} setExpandedParent={setExpandedParent} setViewMode={setViewMode} />
+              {/* 검색창은 항상 맨 위에 고정된 자리라, 아래 순서가 바뀌어도 입력 포커스가 유지된다. */}
+              <MedicationSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
-              <MedicationSearch searchQuery={searchQuery} selectedCategory={selectedCategory} categories={CATEGORIES} onSearchChange={setSearchQuery} onCategoryChange={setSelectedCategory} />
-
-              <MedicationList filteredMedications={filteredMedications} selectedCategory={selectedCategory} onResetCategory={() => setSelectedCategory('전체')} />
-
+              {searching ? [filter, results, symptomMap, tip] : [symptomMap, tip, filter, results]}
             </motion.div>
           )}
         </AnimatePresence>
