@@ -109,10 +109,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '2-5',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 내분비계', page: 77 },
     category: '당뇨병',
     name: 'SGLT-2 억제제 계열 (Gliflozins / Flozins)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 생식 및 신장 독성 우려가 있어 복용 중 피임이 필수이며 임신 전 반드시 중단해야 합니다.',
+    pregnancyNote: '❌ 임부 사용 자료가 제한적이고, 동물실험에서 신우와 세뇨관 확장 등 신장 독성 우려가 있습니다. 복용하는 동안 피임하고 임신 전에 중단해야 합니다. 복용 중 임신을 확인했다면 바로 처방의와 상의해 혈당 치료를 변경합니다.',
     brands: '포시가, 자디앙, 슈글렛',
   },
   {
@@ -155,10 +156,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '2-10',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 내분비계', page: 79 },
     category: '이상지질혈증',
     name: '기타 지질저하제 (Ezetimibe / Nicotinic acid / Acipimox)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 임부 안전성 데이터 부족 및 기형 발생 우려로 임신 중 투약을 금지합니다.',
+    pregnancyNote: '❌ 임부 안전성 자료가 없어 임신 중 처방하지 않습니다.',
     brands: '이지트롤, 니아스파',
   },
 
@@ -250,10 +252,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '3-uti-6',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 47 },
     category: '요로감염',
     name: '플루오로퀴놀론 계열 (Fluoroquinolones)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 레보플록사신, 시프로플록사신 등 동물실험 연골 형성 방해 관찰로 임신 중 사용하지 않습니다.',
+    pregnancyNote: '❌ 태아의 연골 손상 우려가 있어 일반적으로 임신 중에는 사용하지 않습니다. 1삼분기에 노출된 임부에서 주요 선천 기형이나 자연 유산 위험이 증가하지 않았다는 연구가 있으나, 사람에 대한 안전성은 확립되지 않았습니다.',
     brands: '크라비트, 씨프로바이',
   },
 
@@ -418,6 +421,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '3-pre-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 114 },
     category: '조산',
     name: '황산마그네슘 (Magnesium sulfate)',
     pregnancySafety: 'caution',
@@ -594,10 +598,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-2-7',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #96 Tegoprazan', page: 347 },
     category: '속쓰림',
     name: '테고프라잔 / 펙수프라잔 (Tegoprazan / Fexuprazan)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '최신 위산 분비 억제제. 임부에 대한 안전성 연구 데이터가 매우 부족하여 임신 중 사용을 권장하지 않습니다.',
+    pregnancyNote: '❌ 칼륨 경쟁적 산 억제제(P-CAB)입니다. 임신 중 사용에 대한 사람 대상 안전성 자료가 부족합니다. 테고프라잔은 허가사항상 임부에게 투여하지 않습니다.',
   },
   {
     id: '5-2-9',
@@ -677,18 +682,20 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-7',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 28 },
     category: '변비',
     name: '비사코딜 / 센나 (Bisacodyl / Senna)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '자극성 완하제 계열. 전해질 불균형 위험 및 센나(안트라퀴논 유도체)의 자궁수축 유발 가능성이 보고되어 있어 임신 중 사용을 피해야 합니다.',
+    pregnancyNote: '❌ 자극성 완하제입니다. 전해질 불균형 같은 부작용 위험이 커질 수 있어 임신 중에는 다른 종류의 완하제를 우선합니다. 센나는 기형 유발 물질이 아닌 것으로 밝혀졌으나, 자궁수축을 유발하는지에 논란이 있어 임신 중 복용을 피합니다.',
     brands: '둘코락스, 아락실 등',
   },
   {
     id: '5-8',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 28 },
     category: '변비',
     name: '프루칼로프라이드 (Prucalopride)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '세로토닌 수용체 작용제 계열. 최신 약물로 임부 안전성 데이터가 매우 부족하여 임신 중 투여가 금지됩니다.',
+    pregnancyNote: '❌ 장운동을 늘리는 세로토닌 5-HT4 수용체 작용제입니다. 임신 중 태아에게 미치는 영향이 잘 알려져 있지 않아 권장되지 않습니다.',
     brands: '레졸로 등',
   },
   {
@@ -743,6 +750,7 @@ export const MEDICATIONS: Medication[] = [
   // [수면장애 / 불면증 (Sleep disorder)]
   {
     id: '6-slp-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 92 },
     category: '수면장애',
     name: '독실아민 / 디펜히드라민 (Doxylamine / Diphenhydramine)',
     pregnancySafety: 'caution',
@@ -751,10 +759,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-slp-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 92 },
     category: '수면장애',
     name: '졸피뎀 / 에스조피클론 (Zolpidem / Eszopiclone)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 피할 것. 비-벤조디아제핀 계열 수면제. 신생아 호흡저하 우려로 투여를 권장하지 않습니다.',
+    pregnancyNote: '❌ 비-벤조디아제핀 계열 수면제입니다. 전반적으로 선천 기형과의 상관관계는 없다고 보고되었으나, 특정 기형 위험의 증가 가능성을 배제할 수 없고 임신 후반기 투여 시 신생아 호흡저하 우려가 있어 임신 중에는 피합니다.',
     brands: '스틸녹스, 졸피드',
   },
   {
@@ -770,10 +779,11 @@ export const MEDICATIONS: Medication[] = [
   // [우울장애 (Depressive disorder)]
   {
     id: '6-dep-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 93 },
     category: '우울장애',
     name: '플루옥세틴 / 설트랄린 / 에스시탈로프람 (Fluoxetine / Sertraline / Escitalopram)',
     pregnancySafety: 'caution',
-    pregnancyNote: '선택적 세로토닌 재흡수 억제제(SSRIs). 1차 선택으로 가장 널리 쓰이나, 3삼분기 노출 시 신생아 행동장애 및 폐동맥 고혈압 존속증 발생 보고가 있어 단독치료를 권장합니다.',
+    pregnancyNote: '선택적 세로토닌 재흡수 억제제(SSRI)입니다. 주요 우울증 치료에 가장 널리 사용되며 임신 중 사용 자료가 풍부한 편입니다. 다만 3삼분기 노출은 신생아 정신행동장애에 영향을 줄 수 있고, 드물지만 신생아 폐동맥 고혈압 존속증 위험 증가가 보고되었습니다. 과거에 효과를 본 약물을 우선 고려하고, 약물을 추가하기 전에 단일 약물의 용량을 최적화합니다.',
     brands: '푸로작, 졸로푸트, 렉사프로',
   },
   {
@@ -787,6 +797,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-dep-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 93 },
     category: '우울장애',
     name: '삼환계 항우울제 (Tricyclic Antidepressants, TCAs)',
     pregnancySafety: 'caution',
@@ -806,6 +817,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-bp-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 93 },
     category: '양극성장애',
     name: '에스시탈로프람 / 부프로피온 / 데스벤라팍신 (Escitalopram / Bupropion / Desvenlafaxine)',
     pregnancySafety: 'caution',
@@ -823,10 +835,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-bp-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 93 },
     category: '양극성장애',
     name: '카르바마제핀 (Carbamazepine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 위험성 높음 (3차 고려). 선천 이상 및 성장장애가 보고되어 불가피한 경우 최소 유효 용량으로만 제한적 사용합니다.',
+    pregnancyNote: '❌ 양극성장애에서 3차 치료제로 고려하는 약물입니다. 이 약에 노출된 뇌전증 여성에서 선천 이상과 성장장애가 보고되어 임부 투여는 바람직하지 않습니다. 꼭 필요한 경우 최소 유효 용량으로 사용하고 혈중 농도를 측정합니다. 복용 중 임신을 확인했다면 임의로 중단하지 말고 처방의와 상의합니다.',
     brands: '테그레톨',
     indication: '양극성장애',
   },
@@ -854,10 +867,11 @@ export const MEDICATIONS: Medication[] = [
   // [조현병 (Schizophrenia)]
   {
     id: '6-sz-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 94 },
     category: '조현병',
     name: '할로페리돌 / 퍼페나진 (Haloperidol / Perphenazine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '정형 항정신병약물. 1삼분기 시작은 가급적 피하고 기존 복용자라면 유지하며 조현병 관리에 있어 상대적으로 선호되는 약물입니다.',
+    pregnancyNote: '정형 항정신병약물입니다. 임신 중 조현병 치료에서 일반적으로 비정형 항정신병약물보다 선호되는 것으로 알려져 있으나, 임부 안전성은 확립되지 않았습니다. 1삼분기에는 가능한 한 약물 사용을 피하되, 이미 복용 중인 항정신병약물이 있다면 기존 약물을 유지하는 것이 바람직합니다.',
     brands: '할돌, 페리콤 정',
   },
   {
@@ -871,10 +885,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-sz-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 94 },
     category: '조현병',
     name: '데포(Depot) 제제 / 장기 지속형 주사제',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 금지. 체내에 장기간 남아 신생아의 추체외로증상 유발 우려가 있으므로 장기 지속형 약물 투여는 금합니다.',
+    pregnancyNote: '❌ 약효가 체내에 오래 지속되어 출생 후 신생아에게 추체외로증상을 유발할 수 있으므로 임신 중 사용을 피합니다.',
     brands: '인베가 서스티나 등 장기지속 주사류',
   },
 
@@ -1021,10 +1036,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-mg-8',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 신경계', page: 102 },
     category: '편두통',
     name: '디발프로엑스 나트륨 / 토피라메이트 / 발프로에이트 (Divalproex Sodium / Topiramate / Valproate)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기(편두통 예방 목적). 편두통 예방 목적으로 사용되는 뇌전증 약물들은 1삼분기 구순구개열 등 유발하므로 절대 불가합니다.',
+    pregnancyNote: '❌ 편두통 예방 목적으로는 사용하지 않습니다. 디발프로엑스와 발프로에이트는 신경관 결손을 일으킬 수 있어 반드시 피하고, 토피라메이트는 구순구개열 등 선천 기형과 신경발달장애 위험을 높입니다.',
     brands: '데파코트, 토파맥스',
   },
   {
@@ -1135,10 +1151,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-3-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 64 },
     category: '부정맥/심부전',
     name: '베라파밀 / 딜티아젬 (Verapamil / Diltiazem)',
     pregnancySafety: 'caution',
-    pregnancyNote: '고혈압 및 부정맥 치료제. 사용 사례가 있으나 데이터가 적어 유익성 평가 후 신중 투여합니다.',
+    pregnancyNote: '비-디하이드로피리딘 계열 칼슘 채널 차단제입니다. 임신 중 고혈압에 사용된 사례가 있으나 대부분의 연구에서 대상 환자 수가 적습니다. 베라파밀은 상심실성 빈맥 예방과 심방세동의 심박수 조절에서 2차 치료제로 고려합니다.',
     brands: '이솝틴, 헤르벤 정',
   },
   {
@@ -1152,6 +1169,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-3-6',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 66 },
     category: '고혈압',
     name: '니트로프루시드 (Nitroprusside)',
     pregnancySafety: 'caution',
@@ -1189,10 +1207,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-4-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 65 },
     category: '이뇨제',
     name: '루프 이뇨제 (Furosemide / Torsemide)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '푸로세미드, 토르세미드 포함. 태반 관류 감소를 초래할 수 있어 폐부종 등 응급 상황이 아니면 피해야 합니다.',
+    pregnancyNote: '❌ 임신 중 고혈압 치료에는 사용하지 않습니다. 심박출량을 줄여 태반 관류를 감소시킬 수 있습니다. 다만 폐울혈이 동반된 심부전에는 신중하게 투여를 고려하는 경우가 있습니다.',
     brands: '라식스, 토르셈 정',
   },
   {
@@ -1206,18 +1225,20 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-4-6',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 65 },
     category: '고혈압',
     name: 'ACE 억제제 및 ARB 계열 (Enalapril / Candesartan / Valsartan / Losartan / Olmesartan)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 태아 신장 혈류 방해로 양수과소증, 신부전, 기형, 사망을 초래하는 매우 위험한 약물입니다.',
+    pregnancyNote: '❌ 임신 전 기간에 투여를 피하고, 임신을 계획 중이라면 다른 약물로 변경합니다. 2·3삼분기에 투여하면 태아 신장 혈류를 방해해 양수과소증, 폐 형성 저하, 사망과 신생아 신부전을 일으킬 수 있습니다. 1삼분기 노출도 심혈관 이상 등 선천 기형과 연관될 수 있습니다. 임신 중 복용했다면 바로 처방의와 상의하고 초음파로 태아 발달을 확인합니다.',
     brands: '레니텍, 아타칸, 디오반 정',
   },
   {
     id: '7-4-7',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 72 },
     category: '부정맥/심부전',
     name: '아미오다론 (Amiodarone)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 원칙적 금기. 태아 갑상선 기능 이상, 서맥, 성장 제한 위험이 큼. 다른 치료 실패 시 응급 상황에만 최단기간 고려.',
+    pregnancyNote: '❌ 태아의 갑상선 이상, 서맥, 성장 제한 및 신생아 부작용과 관련이 있어 임신 중 사용을 피합니다. 다른 치료가 효과가 없거나 금기인 경우에만 위해성과 유익성을 평가해 가능한 한 짧은 기간 고려합니다.',
     brands: '코다론 정/주사',
   },
   // --- 8. 피부 질환 약물 (MFDS 2025) ---
@@ -1251,10 +1272,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '8-acne-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 피부계', page: 84 },
     category: '여드름',
     name: '테트라사이클린계 항생제 (Tetracycline / Doxycycline / Minocycline)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 금지. 태아 골격 발달 지연 및 영구적 치아 착색을 유발하므로 임신 중 금기입니다.',
+    pregnancyNote: '❌ 태반을 통과하며 태아 골격 발달 지연과 관련된 독성을 나타낼 수 있습니다. 임신 후반기에 투여하면 일과성 골발육 부전, 치아 착색, 에나멜질 형성 부전을 일으킬 수 있어 임부에게 권고하지 않습니다.',
     brands: '바이브라마이신, 미노신',
   },
 
@@ -1279,10 +1301,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '8-atopic-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 피부계', page: 85 },
     category: '아토피피부염',
     name: '국소 칼시뉴린 억제제 (Tacrolimus / Pimecrolimus)',
     pregnancySafety: 'caution',
-    pregnancyNote: '스테로이드 부작용 우려 부위에 제한적으로 신중히 사용해야 합니다.',
+    pregnancyNote: '전신 흡수가 매우 낮고 일부 연구에서 선천 기형 위험을 높이지 않았다고 보고되었습니다. 얼굴, 접히는 부위와 복부·허벅지처럼 튼살이 생기기 쉬운 부위에는 국소 스테로이드보다 선호될 수 있습니다. 다만 임신 중 안전성 자료가 충분하지 않아 필요할 때만 제한된 부위에 사용합니다.',
     brands: '프로토픽 연고, 엘리델 크림',
   },
   {
@@ -1373,10 +1396,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '8-psoriasis-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 피부계', page: 87 },
     category: '건선',
     name: '사이클로스포린 (Cyclosporine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '조산 우려가 있어 꼭 필요한 경우 최소 용량으로 신중하게 투약합니다.',
+    pregnancyNote: '국소 요법이나 광선 요법으로 전환할 수 없는 중증 건선에서 고려합니다. 선천 기형 위험은 낮은 것으로 보이나 임부 안전성 자료가 제한적이고, 조산율 증가와 임신 주수에 비해 작은 영아가 보고되어 최소 용량으로 사용합니다.',
     brands: '산디문',
   },
   {
@@ -1407,6 +1431,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '8-psoriasis-7',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 피부계', page: 87 },
     category: '건선',
     name: '소라렌(Psoralen) 동반 자외선 A 치료 (PUVA)',
     pregnancySafety: 'avoid',
@@ -1485,6 +1510,7 @@ export const MEDICATIONS: Medication[] = [
   },
 {
   id: '9-5',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 49 },
   category: '결핵/바이러스',
   name: '아시클로버 / 발라시클로버 (Acyclovir / Valacyclovir)',
   pregnancySafety: 'caution',
@@ -1558,6 +1584,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-9-2',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 57 },
   category: '백신/진균',
   name: '클로로퀸 (Chloroquine)',
   pregnancySafety: 'caution',
@@ -1593,6 +1620,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-16',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 56 },
   category: '백신/진균',
   name: '암포테리신 B (Amphotericin B)',
   pregnancySafety: 'caution',
@@ -1601,6 +1629,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-16-1',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 56 },
   category: '백신/진균',
   name: '에키노칸딘 계열 (Echinocandins)',
   pregnancySafety: 'avoid',
@@ -1618,6 +1647,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-22',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 58 },
   category: '백신/진균',
   name: '프리마퀸 (Primaquine)',
   pregnancySafety: 'avoid',
@@ -1626,6 +1656,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-23',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 59 },
   category: '백신/진균',
   name: '생백신 - MMR / 수두 / 대상포진 생백신 / 비강 인플루엔자 생백신 (MMR / Varicella / Live Zoster / Live Influenza Vaccine)',
   pregnancySafety: 'avoid',
@@ -1721,10 +1752,11 @@ export const MEDICATIONS: Medication[] = [
   // [금기 및 제한 - 피해야 함]
   {
     id: '9-17',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 46 },
     category: '항생제',
     name: '독시사이클린 / 테트라사이클린 (Doxycycline / Tetracyclines)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 태아 뼈 성장 억제 및 영구적 치아 변색(황-회-갈색)을 초래하며, 임부 간 독성 가능성이 있습니다.',
+    pregnancyNote: '❌ 태아의 치아 변색과 법랑질 형성 이상을 일으킬 수 있고, 동물실험에서 뼈 성장 억제가 보고되었습니다. 대량 투여 시 임부에게 간 독성이 나타날 수 있습니다. 독시사이클린은 기형이나 치아 착색과 상관관계가 없다는 보고도 있으나, 자료의 질이 낮아 위험이 없다고 결론 내릴 수 없습니다.',
     brands: '바이브라마이신 등',
   },
   {
@@ -1767,6 +1799,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '9-20',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 52 },
     category: '결핵/바이러스',
     name: '페길화 인터페론 알파 (PEG-IFN-α)',
     pregnancySafety: 'avoid',
@@ -1818,6 +1851,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '10-13',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 호흡기계', page: 42 },
     category: '천식',
     name: '전신 스테로이드 (Systemic Steroids)',
     pregnancySafety: 'caution',
@@ -1904,6 +1938,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '10-3-nasal',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 37 },
   category: '비염',
   name: '시클레소나이드 / 모메타손 / 플루티카손 비강 스프레이 (Ciclesonide / Mometasone / Fluticasone Nasal Spray)',
   pregnancySafety: 'caution',
@@ -1942,6 +1977,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '10-5-nasal',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 38 },
   category: '비염',
   name: '옥시메타졸린 / 자일로메타졸린 비강 스프레이 (Oxymetazoline / Xylometazoline Nasal Spray)',
   pregnancySafety: 'caution',
@@ -1968,6 +2004,7 @@ export const MEDICATIONS: Medication[] = [
   },
 {
   id: '10-11-systemic',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 37 },
   indication: '알레르기 질환 유지요법',
   category: '알레르기',
   name: '전신 스테로이드 (Systemic Corticosteroids)',
@@ -1977,6 +2014,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '10-12-ait',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 39 },
   category: '비염',
   name: '알레르기 면역요법 (SCIT / SLIT)',
   pregnancySafety: 'caution',
@@ -1987,6 +2025,7 @@ export const MEDICATIONS: Medication[] = [
 // [회피 또는 사용 제한]
 {
   id: '10-4',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 38 },
   category: '비염',
   name: '슈도에페드린 / 페닐에프린 경구제 (Oral Pseudoephedrine / Phenylephrine)',
   pregnancySafety: 'avoid',
@@ -2013,6 +2052,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '10-18',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 36 },
   category: '혈관부종',
   name: '다나졸 (Danazol)',
   pregnancySafety: 'avoid',
@@ -2091,10 +2131,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '11-4-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 68 },
     category: '항응고/혈전',
     name: '직접 경구 항응고제 (DOACs - Dabigatran / Rivaroxaban / Apixaban / Edoxaban)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '다비가트란, 리바록사반, 아픽사반, 에독사반 포함. 데이터 부족으로 임신 시 즉시 중단 및 헤파린 전환을 권고합니다.',
+    pregnancyNote: '❌ 동물실험에서 생식발생독성을 보였고 임부 안전성과 유효성 자료가 부족해 임신 중에는 피합니다. 임신을 계획한다면 임신 전에 헤파린 계열로 전환합니다. 복용 중 임신을 확인했다면 바로 처방의와 상의해 이 약을 중단하고 헤파린 계열로 변경합니다.',
     brands: '프라닥사, 자렐토, 엘리퀴스, 릭시아나 정',
   },
   {
@@ -2151,10 +2192,11 @@ export const MEDICATIONS: Medication[] = [
   // [근이완제]
   {
     id: '12-m-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 진통제 및 근이완제', page: 106 },
     category: '근이완제',
     name: '클로르페네신 / 시클로벤자프린 / 에페리손 (Chlorphenesin / Cyclobenzaprine / Eperisone)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 권장 안 함. 근육 통증용 경구 근이완제. 태아 안전성 및 유효성이 불명확하고 오심/졸음 부작용이 크므로 다른 물리적 요법 우선입니다.',
+    pregnancyNote: '❌ 임신 중에는 근이완제 사용을 피하는 것이 일반적입니다. 대부분 임부 안전성이 확립되지 않아 유익성이 위험성보다 클 때만 투여합니다. 졸음과 주의력 저하가 임신 중 현기증과 균형 문제를 악화시켜 부상으로 이어질 수 있습니다. 휴식, 스트레칭, 온·냉찜질 같은 비약물 방법을 우선합니다.',
     brands: '근이완제',
   },
   {
@@ -2180,10 +2222,11 @@ export const MEDICATIONS: Medication[] = [
   // [수술 및 방사선 치료 (가이드라인)]
   {
     id: '13-sur-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 악성종양(암)', page: 116 },
     category: '수술/방사선요법',
     name: '수술적 치료 가이드 (Surgical Treatment)',
     pregnancySafety: 'caution',
-    pregnancyNote: '임신 제1삼분기(초기)에는 가급적 수술을 피하고, 제2삼분기에 시행하는 것이 유산 위험을 최소화합니다. 단, 산모의 수술 유익성이 압도적으로 크면 시기와 무관하게 긴급 시행합니다.',
+    pregnancyNote: '일반적으로 1삼분기에는 수술을 피하고, 유산 위험을 줄이기 위해 가능하면 2삼분기에 시행합니다. 수술의 유익성이 태아에 대한 위해성보다 크다고 판단되면 임신 시기와 관계없이 지연하지 않고 시행할 수 있습니다.',
     brands: '종양학적 응급 수술 가이드',
   },
   {
@@ -2208,6 +2251,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '13-tih-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 악성종양(암)', page: 118 },
     category: '표적/면역/호르몬제',
     name: '표적요법 및 면역요법 (Targeted & Immunotherapy)',
     pregnancySafety: 'avoid',
@@ -2216,10 +2260,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '13-tih-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 악성종양(암)', page: 118 },
     category: '표적/면역/호르몬제',
     name: '호르몬요법 (Hormone Therapy)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 태아 발달에 필수적인 호르몬 생성과 작용을 방해하므로 종양 호르몬제 류는 절대 시행하지 않고 피합니다.',
+    pregnancyNote: '❌ 태아 발달에 중요한 호르몬의 생성과 작용에 영향을 줄 수 있어 일반적으로 임신 중에는 시행하지 않습니다.',
     brands: '타목시펜, 아로마타제 억제제',
   },
 
@@ -2262,6 +2307,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '13-neu-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 악성종양(암)', page: 119 },
     category: '호중구감소치료제',
     name: '과립구 콜로니 자극인자 (G-CSF - Granulocyte-colony stimulating factor)',
     pregnancySafety: 'caution',
@@ -2319,10 +2365,11 @@ export const MEDICATIONS: Medication[] = [
   // [흡연/금연보조제 (Smoking)]
   {
     id: '16-smo-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 기타', page: 123 },
     category: '흡연',
     name: '담배 / 니코틴 / 일산화탄소 (Smoking)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 치명적 금기. 임신 중 흡연(간접흡연 포함)은 태아 성장제한, 사산, 심장/장관 기형을 유발하므로 행동 상담을 통한 즉각적 금연이 필수입니다.',
+    pregnancyNote: '❌ 임신 중 흡연은 유산, 조산, 사산, 태아 성장 제한과 영아돌연사증후군 위험을 높이고, 심장·위장관 기형 등과도 연관이 있습니다. 간접흡연도 조산, 유산, 사산, 저체중 위험 증가가 보고되었습니다. 임신 전부터 출산 후까지 금연하도록 상담합니다.',
     brands: '일반 담배, 전자담배',
   },
   {
@@ -2347,6 +2394,7 @@ export const MEDICATIONS: Medication[] = [
   // [음주 (Alcohol)]
   {
     id: '16-alc-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 기타', page: 125 },
     category: '음주',
     name: '알코올 (Alcohol)',
     pregnancySafety: 'avoid',
@@ -2416,6 +2464,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '18-7',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 34 },
     category: '면역/염증',
     name: 'TNF-α 억제제 (Infliximab / Adalimumab / Etanercept / Golimumab)',
     pregnancySafety: 'caution',
