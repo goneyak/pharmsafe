@@ -63,10 +63,10 @@ export const MEDICATIONS: Medication[] = [
   {
     id: '1-3',
     category: '통증/진통',
-    name: '콜킨 (Colchicine)',
-    pregnancySafety: 'caution',
-    pregnancyNote: '통풍 치료제. 세포분열 억제 작용이 있어 임신 중 투여 시 엄격한 유익성 평가 필요.',
-    brands: '콜킨정 등',
+    name: '콜키신 / 콜히친 (Colchicine)',
+    pregnancySafety: 'avoid',
+    pregnancyNote: '❌ 통풍 치료제입니다. 허가사항상 임부나 임신 가능성이 있는 여성에게 투여하지 않습니다. 동물실험에서 기형 발생이 나타났고, 사람에서 태아 염색체 손상 위험이 있다고 기재되어 있습니다. 복용 중 임신을 확인했다면 임의로 판단하지 말고 즉시 처방의와 상의합니다.',
+    brands: '콜킨정',
   },
 
   // --- 2. 내분비 및 대사 질환 (MFDS 2025) ---
@@ -532,16 +532,16 @@ export const MEDICATIONS: Medication[] = [
     category: '소화불량',
     name: '시메티콘 (Simethicone)',
     pregnancySafety: 'caution',
-    pregnancyNote: '가스 제거제. 체내에 흡수되지 않아 물리적으로는 안전한 것으로 알려져 있으나, FDA 등급상 C군으로 분류되며 인간 대상 임상 데이터가 부족합니다. 증상이 심할 때 전문가 상담 후 단기 사용을 권장합니다.',
-    brands: '가스앤프리, 훼스탈(일부) 등',
+    pregnancyNote: '장내 가스 제거제입니다. 체내에 거의 흡수되지 않는 것으로 알려져 있으나, 임부 안전성을 확인할 자료가 부족합니다. 국내 시메티콘 액제의 허가사항에는 임부 관련 내용이 따로 없습니다. 증상이 심할 때 의사·약사와 상의해 단기간만 사용하고, 다른 성분이 섞인 소화제는 나머지 성분도 확인합니다.',
+    brands: '가소콜액, 엔디현탁액',
   },
   {
     id: '5-2-14',
     category: '소화기',
-    name: '까스활명수-유 (Kkas-Hwalmyeongsu-U)',
+    name: '활명수-유 (Hwalmyeongsu-U)',
     pregnancySafety: 'caution',
-    pregnancyNote: '임산부를 위해 자궁 수축 위험 성분인 "현호색"을 제외한 제품입니다. 기존 활명수보다 훨씬 안전하지만, 자극적인 생약 성분이 포함되어 있으므로 꼭 필요한 경우에만 복용을 권장합니다.',
-    brands: '까스활명수-유 (현호색 미함유)',
+    pregnancyNote: '현호색이 들어 있지 않은 액상 소화제입니다. 아선약, 육두구, 후박, 육계 등 다른 생약이 들어 있고, 허가사항에 임부 관련 내용이 없어 임부에게 안전하다고 확인된 제품은 아닙니다. 꼭 필요한 경우에만 의사·약사와 상의해 복용합니다.',
+    brands: '활명수-유액 (현호색 미함유)',
   },
   {
     id: '5-2-2',
@@ -594,15 +594,15 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '탄산수소나트륨 제산제 (Sodium Bicarbonate)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '고나트륨 제산제. 나트륨 함량이 높아 임산부의 부종(부기)을 악화시킬 수 있으며 모체 및 태아의 전해질 불균형을 유발할 수 있습니다.',
+    pregnancyNote: '❌ 나트륨이 많은 제산제입니다. 허가사항상 부종, 임신중독증, 고혈압 등으로 나트륨 섭취를 제한해야 하는 환자에게는 투여하지 않습니다. 나트륨 축적에 따른 부종과 알칼리증이 나타날 수 있어 임신 중에는 다른 제산제를 우선합니다.',
   },
   {
     id: '5-2-8',
     category: '소화불량',
-    name: '액상 소화제 (Liquid Digestants)',
+    name: '현호색 함유 액상 소화제 (Liquid Digestants with Corydalis)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '일부 생약 성분 포함. 현호색(Corydalis tuber) 등의 성분은 자궁 수축을 유발할 우려가 있어 임산부 복용이 금지되어 있습니다.',
-    brands: '까스활명수, 베나치오 등',
+    pregnancyNote: '❌ 현호색이 든 액상 소화제입니다. 허가사항은 임부가 복용 전에 의사·약사와 상의하도록 하며, 복용을 금지하지는 않습니다. 다만 임부 안전성을 판단할 자료가 충분하지 않아 임신 중에는 피하는 것을 권합니다. 이름이 비슷해도 현호색이 없는 제품이 있으므로 성분을 확인합니다.',
+    brands: '활명수, 까스활명수큐액, 미인활명수액, 꼬마활명수액, 베나치오액, 베나치오에프액',
   },
   {
     id: '5-2-10',
@@ -626,8 +626,8 @@ export const MEDICATIONS: Medication[] = [
     category: '소화기',
     name: '현호색 (Corydalis Tuber)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '절대 금기. 자궁 수축을 유발하여 유산 위험을 높일 수 있는 생약 성분입니다. 액상 소화제(까스활명수-유 제외 제품) 구매 시 함유 여부를 반드시 확인해야 합니다.',
-    brands: '각종 액상 소화제 성분',
+    pregnancyNote: '❌ 임부 안전성을 판단할 자료가 충분하지 않아 임신 중에는 피하는 것을 권합니다. 식약처는 2019년 중앙약사심의위원회 자문에 따라 현호색 함유 의약품에 임부는 복용 전 의사·약사와 상의하라는 주의를 넣도록 했습니다. 액상 소화제를 고를 때 현호색이 들어 있는지 확인합니다.',
+    brands: '일부 액상 소화제 성분',
   },
   {
     id: '5-3',
@@ -956,8 +956,8 @@ export const MEDICATIONS: Medication[] = [
     category: '편두통',
     name: '메클리진 / 디펜히드라민 (Meclizine / Diphenhydramine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '편두통이나 편두통 치료로 생긴 메스꺼움·구토 완화에 선호되는 약입니다. 메클리진은 구순구개열과의 연관성이 불확실하지만, 임부 대상 대규모 연구 3건에서 기형 위험이 증가하지 않았습니다. 디펜히드라민은 허가사항상 임부 사용 경험이 부족해 투여가 바람직하지 않다고 되어 있어 의사·약사와 상의합니다.',
-    brands: '디멘히드리네이트 제제',
+    pregnancyNote: '편두통이나 편두통 치료로 생긴 메스꺼움·구토 완화에 선호되는 약입니다. 메클리진은 구순구개열과의 연관성이 불확실하지만, 임부 대상 대규모 연구 3건에서 기형 위험이 증가하지 않았습니다. 다만 국내 메클리진 단일제의 허가사항은 임부 투여를 금합니다. 디펜히드라민은 허가사항상 임부 사용 경험이 부족해 투여가 바람직하지 않다고 되어 있어 의사·약사와 상의합니다.',
+    brands: '파비스염산메클리진정',
   },
   {
     id: '6-mg-2',
@@ -1027,7 +1027,7 @@ export const MEDICATIONS: Medication[] = [
     category: '멀미',
     name: '메클리진 / 디멘히드리네이트 (Meclizine / Dimenhydrinate)',
     pregnancySafety: 'caution',
-    pregnancyNote: '입덧 치료에 안전하다고 여겨지는 항히스타민제로 멀미에도 사용할 수 있습니다. 메클리진은 구순구개열과의 연관성이 불확실하지만, 임부 대상 대규모 연구 3건에서 기형 위험이 증가하지 않았습니다. 디멘히드리네이트는 자궁 수축을 자극할 가능성이 있습니다.',
+    pregnancyNote: '입덧 치료에 안전하다고 여겨지는 항히스타민제로 멀미에도 사용할 수 있습니다. 메클리진은 구순구개열과의 연관성이 불확실하지만, 임부 대상 대규모 연구 3건에서 기형 위험이 증가하지 않았습니다. 다만 국내 메클리진 단일제의 허가사항은 임부 투여를 금합니다. 디멘히드리네이트는 자궁 수축을 자극할 가능성이 있습니다.',
     brands: '노보민 등',
   },
   {
@@ -2024,11 +2024,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '11-3-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 69 },
     category: '항응고/혈전',
     name: '혈소판 응집 억제제 (Abciximab / Tirofiban)',
     pregnancySafety: 'caution',
-    pregnancyNote: '압식시맙, 티로피반 등. 응급 상황에서 유익성이 위험을 상회할 때만 임신 중 정맥주사로 고려합니다.',
-    brands: '리오프로 주사, 애그릴린 주사',
+    pregnancyNote: '압식시맙, 티로피반 성분의 주사제입니다. 임신 중 사용 자료가 제한적이고 임부 안전성이 확립되지 않아, 치료상 유익성이 위험성보다 클 때만 투여합니다. 임부와 태아의 출혈 경향을 높일 수 있어 꼭 필요한 경우에만 사용합니다.',
+    brands: '클로티냅주, 아그라스타트주',
   },
 
   // [금기 및 제한 - 피해야 함]
@@ -2116,7 +2117,7 @@ export const MEDICATIONS: Medication[] = [
     name: '메토카르바몰 / 프리디놀 / 티자니딘 (Methocarbamol / Pridinol / Tizanidine)',
     pregnancySafety: 'avoid',
     pregnancyNote: '❌ 임신 중에는 사용을 피하는 것이 일반적입니다. 안전성이 확립되지 않아 치료상 유익성이 위해성보다 클 때만 전문가 판단으로 투여하며, 졸음과 균형 저하로 인한 부상에 주의합니다.',
-    brands: '근육이완 국소약제',
+    brands: '명문메토카르바몰정, 푸락스주, 티자리드정, 솝튼정',
   },
   {
     id: '12-m-3',
@@ -2226,8 +2227,8 @@ export const MEDICATIONS: Medication[] = [
     category: '안과/한방/기타',
     name: '라타노프로스트 (Latanoprost)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '프로스타글란딘 유도체. 자궁 수축 유발 가능성으로 임신 중 사용 금기.',
-    brands: '잘라탄 등',
+    pregnancyNote: '❌ 프로스타글란딘 유도체 녹내장 안약입니다. 허가사항상 임부나 임신 가능성이 있는 여성에게 투여하지 않습니다. 임부 임상 자료가 없고, 토끼에게 고용량을 정맥 투여한 시험에서 유산과 태자 체중 감소가 나타났습니다. 사용 중 임신을 확인했다면 임의로 중단하지 말고 즉시 처방의와 상의해 대체 치료를 정합니다.',
+    brands: '잘라탄점안액',
   },
   {
     id: '14-2',
@@ -2251,11 +2252,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '16-obe-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 기타', page: 122 },
     category: '비만',
-    name: '지방분해효소억제제 (Orlistat)',
+    name: '지방분해효소억제제 - 오르리스타트 (Orlistat)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 임신 중 체중 감량이나 비만치료제 사용은 절대 권장되지 않습니다. 즉시 중단하십시오.',
-    brands: '제니칼, 올리타 등',
+    pregnancyNote: '❌ 임신 중 사용하지 않습니다. 허가사항에서도 임부 투여를 금합니다. 임신 중 체중 감소는 임부에게 이점이 없고 태아에게 부정적인 영향을 줄 수 있습니다. 임신을 확인하면 즉시 중단합니다.',
+    brands: '제니칼, 리피다운',
   },
   {
     id: '16-obe-3',
