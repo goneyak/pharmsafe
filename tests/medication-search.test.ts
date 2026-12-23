@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { searchMedications } from '../src/domain/medication-search';
+import { sortBySafety } from '../src/domain/safety-order';
 import { CATEGORY_PARENTS } from '../src/data/categories';
 import { MEDICATIONS, type Medication } from '../src/data/medications';
 import { SEARCH_ALIASES } from '../src/data/search-aliases';
@@ -58,4 +59,15 @@ test('every alias finds at least one card', () => {
     assert.ok(fixtureNames.length, `${term} is not in any card name`);
     for (const alias of aliases) assert.ok(found(alias).length, `${alias} finds nothing`);
   }
+});
+
+test('cards are ordered safe, caution, avoid and keep their order within a level', () => {
+  const levels = [['a', 'avoid'], ['b', 'caution'], ['c', 'safe'], ['d', 'caution'], ['e', 'safe']] as const;
+  assert.deepEqual(sortBySafety(levels, ([, level]) => level).map(([id]) => id), ['c', 'e', 'b', 'd', 'a']);
+  assert.deepEqual(levels.map(([id]) => id), ['a', 'b', 'c', 'd', 'e']);
+});
+
+test('sorting by safety keeps every medication', () => {
+  const sorted = sortBySafety(MEDICATIONS, medication => medication.pregnancySafety);
+  assert.deepEqual(sorted.map(m => m.id).sort(), MEDICATIONS.map(m => m.id).sort());
 });
