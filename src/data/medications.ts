@@ -184,7 +184,7 @@ export const MEDICATIONS: Medication[] = [
     category: '갑상선',
     name: '프로필티오우라실 (Propylthiouracil)',
     pregnancySafety: 'caution',
-    pregnancyNote: '메티마졸보다 기형 빈도와 중증도가 낮아 임신 1삼분기(초기) 항갑상선제 치료 시 우선 권고됩니다. 간독성에 주의하십시오.',
+    pregnancyNote: '메티마졸보다 기형 빈도와 중증도가 낮아 임신 1삼분기(초기) 항갑상선제 치료 시 우선 권고됩니다. 임부 간독성 위험이 있어 2·3삼분기에는 메티마졸로 전환하는 것이 바람직합니다. 투여 중에는 갑상선 기능을 정기적으로 검사해 용량을 조절합니다. 임의로 중단하거나 바꾸지 말고 처방의와 상의합니다.',
     brands: '안티로이드 정',
   },
   {
@@ -218,10 +218,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '3-uti-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 109 },
     category: '요로감염',
     name: '니트로푸란토인 (Nitrofurantoin)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 주의 및 금기. 제1삼분기에 구개열 위험으로 금기이며, 신생아 용혈성 빈혈 위험으로 분만 임박 시점 및 분만 시 사용 금지입니다.',
+    pregnancyNote: '❌ 구개열 위험 증가가 보고되어 1삼분기에는 피하고, 신생아 용혈성 빈혈 위험이 있어 분만이 임박한 시점과 분만 시에는 사용하지 않습니다. 그 사이 기간에도 더 안전한 항생제가 없을 때만 제한적으로 고려합니다.',
     brands: '마크로비드',
   },
   {
@@ -259,7 +260,7 @@ export const MEDICATIONS: Medication[] = [
     category: '질염',
     name: '국소용 항진균제 - 클로트리마졸 / 니스타틴 (Clotrimazole / Nystatin)',
     pregnancySafety: 'safe',
-    pregnancyNote: '칸디다 질염에는 경구 아졸계보다 국소제가 선호되며 클로트리마졸·니스타틴을 사용할 수 있습니다. 클로트리마졸은 의사의 진단 하에 사용합니다. 니스타틴은 요도밑열림증 위험이 일부 증가한다는 연구가 있어 임신 8~14주에 무분별한 사용을 자제합니다.',
+    pregnancyNote: '칸디다 질염에는 경구 아졸계보다 국소제가 선호되며 클로트리마졸·니스타틴을 사용할 수 있습니다. 클로트리마졸은 의사의 진단 하에 사용하며, 질정을 쓸 때는 삽입기구를 사용하지 않습니다. 니스타틴은 요도밑열림증 위험이 일부 증가한다는 연구가 있어 임신 8~14주에 무분별한 사용을 자제합니다.',
     brands: '카네스텐 질정',
   },
   {
@@ -312,10 +313,11 @@ export const MEDICATIONS: Medication[] = [
   // [피임 (Contraception)]
   {
     id: '3-con-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 111 },
     category: '피임',
     name: '복합 경구피임약 (Oral Contraceptives)',
-    pregnancySafety: 'caution',
-    pregnancyNote: '임신 확인 전 부주의로 복용 시 선천 기형을 유발하진 않으나, 지속적인 호르몬 노출은 예기치 못한 위험이 있으므로 임신 확인 직후 투여를 중지해야 합니다.',
+    pregnancySafety: 'avoid',
+    pregnancyNote: '❌ 임신 중에는 복용하지 않으며, 임신을 확인하면 바로 중지합니다. 임신인 줄 모르고 초기에 복용했더라도 선천 기형 발생률은 일반적인 수준(2~3%)과 다르지 않았으므로 지나치게 걱정하지 말고 정기검진으로 태아 상태를 확인합니다.',
     brands: '머시론, 야즈, 미니보라',
   },
 
@@ -394,8 +396,8 @@ export const MEDICATIONS: Medication[] = [
     source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 114 },
     category: '조산',
     name: '아토시반 (Atosiban)',
-    pregnancySafety: 'safe',
-    pregnancyNote: '옥시토신 수용체 길항제입니다. 임신 24~33주에 조기진통이 진단되면 가능한 빨리 투여를 시작합니다. 위약보다 48시간 이내 조산 위험이 감소했고 임부 부작용이 적은 것으로 알려져 있습니다. 24주 미만에서 태아 사망이 증가하는 경향이 관찰되어 안전성 연구가 더 필요합니다.',
+    pregnancySafety: 'caution',
+    pregnancyNote: '옥시토신 수용체 길항제입니다. 임신 24~33주에 조기진통이 진단되면 가능한 빨리 투여를 시작하며, 48시간을 넘기지 않습니다. 24주 미만이거나 33주를 초과한 경우, 분만이 필요한 출혈이나 전자간증, 태반 박리, 자궁 내 감염이 의심되는 경우 등에는 투여하지 않습니다. 조기진통 치료 경험이 있는 의사가 투여합니다. 임부 부작용은 적은 것으로 알려져 있으나, 24주 미만에서 태아 사망이 증가하는 경향이 관찰되어 안전성 연구가 더 필요합니다.',
     brands: '트랙토실주',
     indication: '조기진통 억제',
   },
@@ -765,7 +767,7 @@ export const MEDICATIONS: Medication[] = [
     category: '우울장애',
     name: '파록세틴 (Paroxetine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '⚠️ 주의. 동일한 SSRI 계열이나 심혈관계 기형 발생 위험 증가 보고가 존재하여 다른 SSRI제보다 더욱 주의가 필요합니다.',
+    pregnancyNote: '❌ 임부나 임신을 계획하는 여성은 대체 치료를 우선 고려하고, 유익성이 위험성보다 클 때만 투여합니다. 임신 초기 3개월 이내 노출에서 심실·심방중격결손 등 심혈관계 기형 위험 증가가 보고되었고, 임신 후기에는 신생아 폐동맥고혈압 지속증 위험이 있습니다. 복용 중이라면 임의로 중단하지 말고 즉시 처방의와 상의합니다.',
     brands: '팍실',
   },
   {
@@ -829,7 +831,7 @@ export const MEDICATIONS: Medication[] = [
     category: '양극성장애',
     name: '라모트리진 (Lamotrigine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '안전성 미확립. 1삼분기 구개열 위험 보고 있음. 양극성장애 조절 필요성 대비 태아 위험을 신중히 평가. 가능하면 임신 전 약물 계획 수립 필수. (뇌전증 치료와는 별도 평가)',
+    pregnancyNote: '임부 안전성이 완전히 확립되지 않았습니다. 시판 후 조사에서 선천 기형 위험 증가는 입증되지 않았으나, 제한된 등록 자료에서 1삼분기 노출 시 구개열 위험이 보고되어 주의합니다. 가능하면 임신 전에 처방의와 약물 계획을 세우고, 복용 중이라면 임의로 중단하지 않습니다. (뇌전증 치료와는 별도 평가)',
     brands: '라믹탈',
     indication: '양극성장애',
   },
@@ -864,10 +866,11 @@ export const MEDICATIONS: Medication[] = [
   // [주의력결핍 과잉행동장애 (ADHD)]
   {
     id: '6-ad-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 정신계', page: 95 },
     category: 'ADHD',
     name: '메틸페니데이트 / 아토목세틴 (Methylphenidate / Atomoxetine)',
-    pregnancySafety: 'avoid',
-    pregnancyNote: '⚠️ 안전성 미확립. 임부 대상 임상시험이 없어 1삼분기에는 약물 중단이 권장되며, 증상이 매우 심각하여 유익성이 더 큰 경우에만 투여를 고려합니다.',
+    pregnancySafety: 'caution',
+    pregnancyNote: '임부에 대한 안전성이 확립되지 않았고 임부 대상 임상시험도 없습니다. 증상이 경미하면 보통 1삼분기 동안 약을 쉬면서 월 1~2회 정도 경과를 관찰합니다. 증상이 심하고 환자가 동의하면 약물 치료가 필요할 수 있으며, 유익성이 위험성보다 클 때만 투여합니다. 중단과 지속 여부는 처방의와 정합니다.',
     brands: '콘서타, 메디키넷, 스트라테라',
   },
 
@@ -984,10 +987,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '6-mg-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 신경계', page: 100 },
     category: '편두통',
     name: '옥시코돈 / 하이드로모르폰 / 하이드로코돈 / 모르핀 (Oxycodone / Hydromorphone / Hydrocodone / Morphine)',
-    pregnancySafety: 'avoid',
-    pregnancyNote: '3차 최후 수단 (오피오이드). 신생아 금단 증상 우려가 있어 최단기간, 최소 용량으로만 극히 제한적으로 사용됩니다.',
+    pregnancySafety: 'caution',
+    pregnancyNote: '편두통의 3차 치료에 쓰는 오피오이드입니다. 급성 통증 조절에 필요한 가장 짧은 기간만 최소 유효용량으로 사용하고, 장기간 사용하지 않습니다. 약물 과용과 만성 두통을 유발할 수 있고 임신 중 구역·구토와 변비를 악화시킬 수 있습니다. 임부 중독과 신생아 금단 증상을 유발할 수 있으며, 일부 연구에서 태아 신경계 기형과의 관련 가능성이 보고되었습니다.',
     brands: '아이알코돈, 딜라디드 정',
   },
   {
@@ -1058,10 +1062,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-1-4',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 66 },
     category: '고혈압',
     name: '니트로글리세린 (Nitroglycerin)',
-    pregnancySafety: 'safe',
-    pregnancyNote: '응급 고혈압 치료제. 응급 상황 시 정맥주사로 고려됩니다.',
+    pregnancySafety: 'caution',
+    pregnancyNote: '자간전증이나 이뇨제로 조절되지 않는 폐부종과 관련된 고혈압에서 고려할 수 있는 정맥 주사제입니다. 자간전증 등 응급 상황에서는 라베탈롤 정맥 주사가 추천되며, 니트로글리세린도 사용할 수 있습니다.',
     brands: '니트로글리세린 주사',
   },
   {
@@ -1451,17 +1456,17 @@ export const MEDICATIONS: Medication[] = [
   source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #156 Oseltamivir', page: 495 },
   category: '결핵/바이러스',
   name: '오셀타미비르 (Oseltamivir)',
-  pregnancySafety: 'caution',
+  pregnancySafety: 'safe',
   pregnancyNote:
-    '임부 인플루엔자 치료에서 선호되는 항바이러스제입니다. 임부는 인플루엔자 고위험군이므로, 감염이 의심되거나 확진된 경우 백신 접종 여부와 관계없이 가능한 한 신속한 투여가 권장됩니다. 증상 발현 후 48시간 이내 시작 시 효과가 가장 크지만, 이후에도 임상적으로 필요하면 치료를 고려합니다.',
+    '임부 인플루엔자 치료에서 선호되는 항바이러스제입니다. 임부는 인플루엔자 고위험군이므로, 감염이 의심되거나 확진된 경우 백신 접종 여부와 관계없이 가능한 한 신속한 투여가 권장됩니다. 증상 발현 후 48시간 이내 시작 시 효과가 가장 크지만, 이후에도 임상적으로 필요하면 치료를 고려합니다. 1삼분기 1,000건 이상을 포함한 임부 자료에서 위해성이 나타나지 않았으나 자료에 제한점이 있어, 임부의 상태를 고려해 처방에 따라 투여합니다.',
 },
   {
     id: '9-7',
     source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 51 },
     category: '결핵/바이러스',
     name: '테노포비르 DF (Tenofovir DF)',
-    pregnancySafety: 'caution',
-    pregnancyNote: '임부 B형간염 치료에 선호되는 항바이러스제입니다. 혈청 HBV DNA가 치료 시작 기준 이상이면 임신 28주 이후부터 최소한 분만까지 투여가 권고됩니다. 투여 임부의 자녀에서 조산, 선천 기형, 생후 발달에 차이가 없었으나 장기간 안전성 연구가 더 필요합니다. 임의로 중단하지 않습니다.',
+    pregnancySafety: 'safe',
+    pregnancyNote: '임부 B형간염 치료에 선호되는 항바이러스제입니다. 혈청 HBV DNA가 치료 시작 기준 이상이면 임신 28주 이후부터 최소한 분만까지 투여가 권고됩니다. 투여 임부의 자녀에서 조산, 선천 기형, 생후 발달에 차이가 없었으나 장기간 안전성 연구가 더 필요합니다. 이 약을 복용하던 중 임신했다면 계속 투여하며, 임의로 중단하지 않습니다.',
     brands: '비리어드',
     indication: 'B형간염',
   },
@@ -1486,11 +1491,12 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-8-1',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 56 },
   category: '백신/진균',
   name: '니스타틴 국소제 / 경구제 (Nystatin Topical / Oral)',
-  pregnancySafety: 'caution',
+  pregnancySafety: 'safe',
   pregnancyNote:
-    '피부 및 점막 칸디다증에서 우선적으로 고려할 수 있는 항진균제이며, 경구 복용 시에도 전신 흡수가 거의 되지 않습니다. 다만 임신 8~14주 무분별한 사용은 자제하고, 필요한 경우에 한해 사용합니다.',
+    '피부 및 점막 칸디다증에서 임신 중 우선적으로 선택할 수 있는 항진균제이며, 경구 복용 시에도 전신 흡수가 거의 되지 않습니다. 다만 요도밑열림증 위험이 일부 증가한다는 연구가 있어 임신 8~14주에는 무분별한 사용을 자제하고, 필요한 경우에 한해 사용합니다.',
 },
 {
   id: '9-9',
@@ -2199,10 +2205,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '13-ste-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 악성종양(암)', page: 118 },
     category: '보조스테로이드',
     name: '메틸프레드니솔론 / 프레드니솔론 / 히드로코르티손 (Methylprednisolone / Prednisolone / Hydrocortisone)',
-    pregnancySafety: 'safe',
-    pregnancyNote: '항암 항구토 보조 목적으로 덱사메타손을 대체하여 권장. 태반 투과율이 매우 낮아 임부에게 우선적으로 대체 권장되는 스테로이드 약물들입니다.',
+    pregnancySafety: 'caution',
+    pregnancyNote: '항암치료에 따른 구역·구토를 줄일 목적으로 스테로이드가 필요하면, 태반을 통과하는 덱사메타손 대신 태반 투과율이 낮은 이 약들을 고려합니다. 1삼분기 노출 시 구개열 위험 증가가 보고된 바 있으나 절대 위험은 낮습니다(0.2~0.4%). 유익성이 클 때만 가능한 가장 낮은 용량을 쓰고, 장기간 고용량 투여했다면 신생아의 부신 기능을 모니터링합니다.',
     brands: '소론도, 메티솔 엠 등',
   },
   {
@@ -2360,7 +2367,7 @@ export const MEDICATIONS: Medication[] = [
     category: '면역/염증',
     name: 'TNF-α 억제제 (Infliximab / Adalimumab / Etanercept / Golimumab)',
     pregnancySafety: 'caution',
-    pregnancyNote: '중증 건선으로 기존 치료에 반응하지 않는 등 제한된 경우에 한하여 임신 제 2삼분기 이후 최소 용량으로 신중히 투여하는 것이 권장됩니다. 임신 제2,3삼분기부터 태반 전달이 증가되므로 출생 후 신생아는 6개월간 생백신 투여를 금지합니다.',
+    pregnancyNote: '임신 중 활동성 염증성 장질환의 유지·관리에 필요한 환자에게 사용할 수 있습니다. 건선에서는 기존 치료에 반응하지 않는 중증 등 제한된 경우에 한해 2삼분기 이후 최소 용량으로 신중히 투여합니다. 2·3삼분기부터 태반 전달이 증가하므로, 임신 중 투여했다면 출생 후 6개월 동안 신생아의 바이러스 생백신 접종이 제한됩니다.',
     brands: '레미케이드, 휴미라, 엔브렐, 심포니',
   },
   {
