@@ -25,7 +25,7 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 | permitLabel | PermitLabel | No | Domestic regulatory labelling category |
 | source | object | No | Reference metadata |
 | source.document | string | If source exists | Reference document name |
-| source.part | string | No | Section or entry locator |
+| source.part | string | No | Section or entry locator; product names and check date for product labels |
 | source.page | number | No | Positive integer page locator |
 | lactationSafety | SafetyLevel | No | Reserved for lactation information |
 | lactationNote | string | No | Reserved for lactation information |
@@ -50,6 +50,7 @@ The reviewed pregnancy dataset contains 260 records.
 | --- | ---: |
 | brands | 217 |
 | source (with page) | 251 |
+| source (product label, no page) | 6 |
 | indication | 21 |
 | formulation | 12 |
 | doseNote | 0 |
@@ -61,7 +62,7 @@ The category guidance text is stored separately in `clinical-guides.ts` and rend
 
 ## Implemented validation
 
-Run `npm test` from the repository root to execute dataset validation and 32 unit tests.
+Run `npm test` from the repository root to execute dataset validation and 33 unit tests.
 
 | Control | Current behaviour |
 | --- | --- |
@@ -84,7 +85,7 @@ These controls check software and record structure. They do not validate the cli
 
 The primary reference is the [MFDS 2025 expert guide on appropriate medication use during pregnancy](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673). Clinical summaries and domestic regulatory labels answer different questions and must be reviewed separately.
 
-The dataset validation output reports source-page metadata for 251 of 260 records (96.5%). Among the 9 records without source attribution, none use the `safe` category. Source attribution is not independently confirmed by the structural checks.
+The dataset validation output reports source-page metadata for 251 of 260 records (96.5%). Six of the remaining 9 records cite domestic product labels, which have no page numbers, and three have no source attribution. None of the 9 use the `safe` category. Source attribution is not independently confirmed by the structural checks.
 
 The earlier clinical-data audit also identified:
 

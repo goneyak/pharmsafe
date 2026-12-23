@@ -82,9 +82,10 @@ export const MedicationCard = forwardRef<HTMLDivElement, { med: Medication }>(fu
                                 </p>
                               </div>
 
-                              {med.source?.page ? (
+                              {med.source ? (
                                 <p className="text-[10px] text-slate-400 font-bold tracking-tight">
-                                  출처: {med.source.document} p.{med.source.page}
+                                  출처: {med.source.document}
+                                  {med.source.page ? ` p.${med.source.page}` : ''}
                                   {med.source.part ? ` · ${med.source.part}` : ''}
                                 </p>
                               ) : (

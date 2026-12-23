@@ -36,7 +36,10 @@ export interface Medication {
    * 다르면 약사에게 허가사항 외 사용임을 알려야 하므로 둘을 분리해 둔다.
    */
   permitLabel?: 'contraindicated' | 'cautious' | 'noRestriction';
-  /** 원문 근거 위치. 비어 있으면 아직 확인되지 않은 레코드다. */
+  /**
+   * 원문 근거 위치. 비어 있으면 아직 확인되지 않은 레코드다.
+   * 정보집은 page 를 적고, 쪽수가 없는 허가사항은 part 에 품목명과 확인일을 적는다.
+   */
   source?: { document: string; part?: string; page?: number };
 }
 
@@ -62,6 +65,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '1-3',
+    source: { document: '식약처 의약품 허가사항', part: '콜킨정 (2026-12-23 확인)' },
     category: '통증/진통',
     name: '콜키신 / 콜히친 (Colchicine)',
     pregnancySafety: 'avoid',
@@ -606,6 +610,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-2-9',
+    source: { document: '식약처 의약품 허가사항', part: '타스나정, 카보시드정 (2026-12-23 확인)' },
     category: '속쓰림',
     name: '탄산수소나트륨 제산제 (Sodium Bicarbonate)',
     pregnancySafety: 'avoid',
@@ -613,6 +618,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-2-8',
+    source: { document: '식약처 의약품 허가사항', part: '까스활명수큐액, 베나치오에프액 (2026-12-23 확인)' },
     category: '소화불량',
     name: '현호색 함유 액상 소화제 (Liquid Digestants with Corydalis)',
     pregnancySafety: 'avoid',
@@ -639,6 +645,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-2-12',
+    source: { document: '식약처 의약품 허가사항', part: '까스활명수큐액, 베나치오에프액 (2026-12-23 확인)' },
     category: '소화기',
     name: '현호색 (Corydalis Tuber)',
     pregnancySafety: 'avoid',
@@ -2317,6 +2324,7 @@ export const MEDICATIONS: Medication[] = [
 // --- 14. 안과·이비인후과 (MFDS 2025) ---
   {
     id: '14-1',
+    source: { document: '식약처 의약품 허가사항', part: '잘라탄점안액 (2026-12-23 확인)' },
     category: '안과/한방/기타',
     name: '라타노프로스트 (Latanoprost)',
     pregnancySafety: 'avoid',
@@ -2325,6 +2333,7 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '14-2',
+    source: { document: '식약처 의약품 허가사항', part: '티모프틱0.5%점안액 (2026-12-23 확인)' },
     category: '안과/한방/기타',
     name: '티몰롤 (Timolol)',
     pregnancySafety: 'caution',
