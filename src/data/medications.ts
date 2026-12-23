@@ -73,10 +73,11 @@ export const MEDICATIONS: Medication[] = [
   // [당뇨병 치료제]
   {
     id: '2-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 내분비계', page: 77 },
     category: '당뇨병',
     name: '인슐린 (Insulin)',
     pregnancySafety: 'safe',
-    pregnancyNote: '배·태아 독성이나 기형 유발 작용이 없어 임신 중 가장 우선적으로 권고되는 1차 치료제입니다. 적극적인 투여로 혈당을 조절하는 것이 필수적입니다.',
+    pregnancyNote: '식이와 운동으로 목표 혈당에 도달하기 어려우면 시작하는 치료제입니다. 광범위한 사용 경험에서 배·태아 독성이나 기형 유발 작용이 나타나지 않았고, 적극적인 혈당 조절은 기형과 주산기 합병증을 줄일 수 있습니다. 임신 중에는 인슐린 민감도가 변하므로 용량을 지속적으로 조정합니다.',
     brands: '휴물린, 란투스, 노보래피드',
   },
   {
@@ -203,10 +204,11 @@ export const MEDICATIONS: Medication[] = [
   // [요로 감염 (Urinary Tract Infection)]
   {
     id: '3-uti-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 비뇨생식기계 등', page: 109 },
     category: '요로감염',
     name: '페니실린 / 세팔로스포린 (Penicillins / Cephalosporins)',
     pregnancySafety: 'safe',
-    pregnancyNote: '베타-락탐 계열. 부작용이 적어 임산부 무증상 세균뇨 치료 및 요로 감염 시 우선 권장됩니다.',
+    pregnancyNote: '임신 중 안전하다고 알려진 베타-락탐 계열 항생제입니다. 무증상 세균뇨와 요로감염에 소변 배양 결과에 따라 선택합니다.',
     brands: '아목시실린, 세파클러',
   },
   {
@@ -519,18 +521,20 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-2-0',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 30 },
     category: '속쓰림',
     name: '생활 습관 교정 (Lifestyle Modification)',
     pregnancySafety: 'safe',
-    pregnancyNote: '1차 치료 방법. 베개 높게 베기, 취침 전 식사 금지, 자극적인 음식 피하기, 왼쪽으로 눕기 등으로 대부분 완화됩니다.',
+    pregnancyNote: '속쓰림과 위식도 역류에 먼저 시도하는 방법입니다. 베개 높이기, 취침 전 식사 시간과 식사량 조절, 증상을 유발하는 음식 피하기, 왼쪽으로 눕기 등으로 대부분 증상을 조절할 수 있습니다.',
     brands: '비약물요법',
   },
   {
     id: '5-2-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 30 },
     category: '속쓰림',
     name: '탄산칼슘 / 수산화마그네슘 (Calcium Carbonate / Magnesium Hydroxide)',
     pregnancySafety: 'safe',
-    pregnancyNote: '대표적인 제산제 성분. 전신 흡수가 적어 임신 중 속쓰림에 1차적으로 안전하게 사용 가능합니다.',
+    pregnancyNote: '생활 습관을 조정해도 속쓰림이 지속될 때 치료를 시작할 수 있는 제산제입니다. 마그네슘은 태반을 통과하며 드물게 전해질 이상을 일으킬 수 있어, 장기간 또는 많은 양을 복용하지 않도록 상담합니다.',
   },
   {
     id: '5-2-13',
@@ -550,10 +554,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-2-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 30 },
     category: '속쓰림',
     name: '알긴산나트륨 (Sodium Alginate)',
     pregnancySafety: 'safe',
-    pregnancyNote: '위 점막을 보호하고 역류를 물리적으로 차단합니다. 임신 중 역류성 식도염 증상 완화에 안전합니다.',
+    pregnancyNote: '생활 습관을 조정해도 속쓰림이 지속될 때 치료를 시작할 수 있는 위점막 보호제입니다.',
   },
   {
     id: '5-2-3',
@@ -637,11 +642,12 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '5-3',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 소화기계', page: 27 },
     category: '변비',
     name: '차전자피 / 폴리카르보필 (Psyllium husk / Polycarbophil)',
     pregnancySafety: 'safe',
-    pregnancyNote: '1차 치료제. 장내에서 수분을 흡수해 부피를 키워 연동운동을 촉진함. 차전자 피 및 폴리카르보필 성분은 전신 흡수되지 않아 안전합니다.',
-    brands: '무타실, 실콘, 아기오 등',
+    pregnancyNote: '물을 흡수해 부피를 키우고 장운동을 촉진하는 변비 1차 치료제입니다. 흡수되지 않는 물질로 임신 중 간헐적 변비 치료에 안전한 것으로 알려져 있습니다. 다만 허가사항상 폴리카르보필은 유익성이 클 때만 투여하고, 차전자피 제제는 복용 전 의사·약사와 상의합니다. 센나가 함께 든 복합제도 있으므로 성분을 확인합니다.',
+    brands: '실콘정, 아기오과립',
   },
   {
     id: '5-4',
@@ -1082,10 +1088,11 @@ export const MEDICATIONS: Medication[] = [
   },
   {
     id: '7-2-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 순환기계', page: 71 },
     category: '부정맥/심부전',
     name: '아데노신 (Adenosine)',
     pregnancySafety: 'safe',
-    pregnancyNote: '부정맥(SVT) 응급 치료 1차 선택제. 정맥주사로 투여되며 태아 측 영향이 적어 비교적 안전합니다.',
+    pregnancyNote: '미주신경 자극술이 실패한 급성 상심실성 빈맥에서, 혈역학적으로 안정적인 임부의 1차 치료제로 권장되는 정맥 주사제입니다. 반감기가 10초 미만으로 매우 짧아 태반 노출이 적습니다. 허가사항상 유익성이 위험성보다 클 때만 투여합니다.',
     brands: '아데노코 주사',
   },
   {
@@ -1433,18 +1440,20 @@ export const MEDICATIONS: Medication[] = [
   // [1차 권고 - 가장 안전함]
   {
     id: '9-1',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 45 },
     category: '항생제',
     name: '페니실린 / 암피실린 / 아목시실린 / 설박탐 (Penicillin / Ampicillin / Amoxicillin / Sulbactam)',
     pregnancySafety: 'safe',
-    pregnancyNote: '베타-락탐 계열. 태반을 통과하나 기형 유발 작용이 없어 가장 신뢰할 수 있는 1차 항생제입니다.',
+    pregnancyNote: '임신 중 사용 연구가 잘 되어 있는 베타-락탐 계열 항생제입니다. 태반을 통과하나 기형 유발 작용은 없는 것으로 알려져 있습니다. 임신 중에는 약물 배설이 늘어 용량 조절이 필요할 수 있습니다.',
     brands: '파목신, 앰씰린 등',
   },
   {
     id: '9-2',
+    source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 45 },
     category: '항생제',
     name: '세파졸린 및 1~3세대 세팔로스포린 (Cefazolin / Cephalosporins)',
     pregnancySafety: 'safe',
-    pregnancyNote: '선천 기형 위험이 낮아 제왕절개 예방적 항생제나 각종 감염증에 안전하게 사용됩니다.',
+    pregnancyNote: '현재까지 대다수 연구에서 선천 기형 위험이 낮은 것으로 알려져 있으나, 일부 성분은 임신 중 자료가 부족합니다. 1세대는 임신 중 감염과 제왕절개 예방적 항생제로 많이 사용됩니다. 임신 중에는 약물 배설이 늘어 용량 조절이 필요할 수 있습니다.',
     brands: '세파졸린 등',
   },
   {
@@ -1557,6 +1566,7 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-10',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 58 },
   category: '백신/진균',
   name: '불활성화 인플루엔자 백신 (Inactivated Influenza Vaccine)',
   pregnancySafety: 'safe',
@@ -1574,11 +1584,12 @@ export const MEDICATIONS: Medication[] = [
 },
 {
   id: '9-10-2',
+  source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 감염성 질환', page: 59 },
   category: '백신/진균',
   name: '코로나19 mRNA 백신 (COVID-19 mRNA Vaccine)',
   pregnancySafety: 'safe',
   pregnancyNote:
-    '임부는 COVID-19 중증 진행 고위험군이므로 백신 접종이 권장됩니다. mRNA 백신은 살아있는 바이러스를 사용하지 않으며, 동물실험에서 임신, 배·태아 발달, 분만 또는 출생 후 발달과 관련한 유해 영향은 관찰되지 않았습니다.',
+    '임부는 COVID-19 중증 진행 고위험군이므로 백신 접종이 권장됩니다. 다만 임부 사용 경험은 아직 부족합니다. mRNA 백신은 살아있는 바이러스를 사용하지 않으며, 동물실험에서 임신, 배·태아 발달, 분만 또는 출생 후 발달과 관련한 유해 영향은 관찰되지 않았습니다.',
 },
 {
   id: '9-16',
