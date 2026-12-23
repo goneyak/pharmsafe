@@ -1,4 +1,5 @@
 import { searchMedications } from './domain/medication-search';
+import { sortBySafety } from './domain/safety-order';
 /**
  * @license
  * SPDX-License-Identifier: MIT
@@ -21,6 +22,9 @@ import { CATEGORY_LEAVES } from './data/categories';
 
 type Mode = 'landing' | 'pregnancy' | 'lactation';
 
+// 카드는 우선 고려 → 신중 사용 → 회피 권고 순서로 보인다.
+const SORTED_MEDICATIONS = sortBySafety(MEDICATIONS, medication => medication.pregnancySafety);
+
 const CATEGORIES = [...new Set(['전체', ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES])];
 
 export default function App() {
@@ -30,7 +34,7 @@ export default function App() {
   const [expandedParent, setExpandedParent] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
 
-  const filteredMedications = useMemo(() => searchMedications(MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
+  const filteredMedications = useMemo(() => searchMedications(SORTED_MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
   const searching = searchQuery.trim() !== '';
 
   function resetFilters() {
