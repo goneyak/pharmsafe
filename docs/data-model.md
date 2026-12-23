@@ -25,7 +25,7 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 | permitLabel | PermitLabel | No | Domestic regulatory labelling category |
 | source | object | No | Reference metadata |
 | source.document | string | If source exists | Reference document name |
-| source.part | string | No | Section or entry locator |
+| source.part | string | No | Section or entry locator; product names and check date for product labels |
 | source.page | number | No | Positive integer page locator |
 | lactationSafety | SafetyLevel | No | Reserved for lactation information |
 | lactationNote | string | No | Reserved for lactation information |
@@ -40,18 +40,19 @@ A record is an information card, not necessarily a unique active ingredient or a
 
 The taxonomy uses `CATEGORY_LEAVES` and `CATEGORY_PARENTS`. Parent groups can overlap; the taxonomy supports navigation rather than defining a mutually exclusive clinical ontology.
 
-The search function normalizes Unicode to NFC, trims and collapses whitespace, and performs case-insensitive substring matching on names and representative brands. Parent categories resolve to their child categories.
+The search function normalizes Unicode to NFC, trims and collapses whitespace, and performs case-insensitive substring matching on names and representative brands. Queries of two or more characters also match alternative names in `src/data/search-aliases.ts` (official Korean spellings and Korean names for ingredients listed only in English); aliases are not displayed. Parent categories resolve to their child categories.
 
 ## Current dataset and presentation
 
-The reviewed pregnancy dataset contains 236 records.
+The reviewed pregnancy dataset contains 260 records.
 
 | Optional field | Records containing the field |
 | --- | ---: |
-| brands | 195 |
-| source (with page) | 64 |
-| indication | 4 |
-| formulation | 0 |
+| brands | 217 |
+| source (with page) | 251 |
+| source (product label, no page) | 6 |
+| indication | 21 |
+| formulation | 12 |
 | doseNote | 0 |
 | permitLabel | 0 |
 
@@ -61,7 +62,7 @@ The category guidance text is stored separately in `clinical-guides.ts` and rend
 
 ## Implemented validation
 
-Run `npm test` from the repository root to execute dataset validation and 32 unit tests.
+Run `npm test` from the repository root to execute dataset validation and 38 unit tests.
 
 | Control | Current behaviour |
 | --- | --- |
@@ -84,7 +85,7 @@ These controls check software and record structure. They do not validate the cli
 
 The primary reference is the [MFDS 2025 expert guide on appropriate medication use during pregnancy](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673). Clinical summaries and domestic regulatory labels answer different questions and must be reviewed separately.
 
-The dataset validation output reports source-page metadata for 64 of 236 records (27.1%). Among the 172 records without source attribution, 37 use the `safe` category. This classification is not independently confirmed by the structural checks.
+The dataset validation output reports source-page metadata for 251 of 260 records (96.5%). Six of the remaining 9 records cite domestic product labels, which have no page numbers, and three have no source attribution. None of the 9 use the `safe` category. Source attribution is not independently confirmed by the structural checks.
 
 The earlier clinical-data audit also identified:
 

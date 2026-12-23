@@ -19,7 +19,7 @@ The current MVP focuses on pregnancy medication information.
 - Keyword search by medication name or representative brand name.
 - Symptom- and condition-based navigation through a category map.
 - Structured medication cards with counselling summaries and simplified safety categories.
-- Source-page references where recorded, with an explicit warning for cards lacking source-page attribution.
+- Source-page or product-label references where recorded, with an explicit warning for cards lacking any source attribution.
 
 Lactation information is outside the current application scope; the interface provides a coming-soon page.
 
@@ -58,14 +58,14 @@ The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*ì
 
 | Engineering evidence | Current scope |
 | --- | --- |
-| Medication dataset | 236 information cards, rather than 236 unique ingredients |
-| Search tests | 15 unit tests |
-| Validation tests | 17 unit tests |
+| Medication dataset | 260 information cards, rather than 260 unique ingredients |
+| Search tests | 20 unit tests |
+| Validation tests | 18 unit tests |
 | Continuous integration | TypeScript checking, dataset validation, unit tests and production build |
 
 The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. It also checks the pregnancy dataset and scans application source for references to the lactation draft.
 
-Source-page attribution is recorded for 64 of 236 cards. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
+Source-page attribution is recorded for 251 of 260 cards; six more cite domestic product labels without page numbers. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 
 ## Local development
 

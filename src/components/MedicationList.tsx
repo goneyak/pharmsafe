@@ -7,15 +7,15 @@ import { MedicationCard } from './MedicationCard';
 interface Props {
   filteredMedications: readonly Medication[];
   selectedCategory: string;
-  onResetCategory: () => void;
+  onReset: () => void;
 }
 
-export function MedicationList({ filteredMedications, selectedCategory, onResetCategory }: Props) {
+export function MedicationList({ filteredMedications, selectedCategory, onReset }: Props) {
   return (
 <section className="space-y-6">
                 <div className="flex items-center gap-3 px-2">
                   <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
-                  <span className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">{filteredMedications.length} Medications Found</span>
+                  <span className="text-xs font-bold text-slate-500">검색 결과 {filteredMedications.length}건</span>
                   <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
                 </div>
 
@@ -57,10 +57,10 @@ export function MedicationList({ filteredMedications, selectedCategory, onResetC
                     <p className="text-xl font-black text-slate-800 tracking-tight">검색 결과가 없습니다.</p>
                     <p className="text-slate-400 font-medium mt-1">다른 키워드나 메뉴를 이용해 보세요.</p>
                     <button 
-                      onClick={onResetCategory}
+                      onClick={onReset}
                       className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-full text-xs font-bold uppercase tracking-widest"
                     >
-                      카테고리 초기화
+                      검색어·분류 초기화
                     </button>
                   </motion.div>
                 )}

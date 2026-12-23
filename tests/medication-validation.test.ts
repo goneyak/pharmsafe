@@ -16,6 +16,10 @@ test('invalid brands type', () => assert.ok(errors({...base, brands: 123}).lengt
 test('invalid permit label', () => assert.ok(errors({...base, permitLabel: 'unknown'}).length));
 test('invalid source page', () => assert.ok(errors({...base, source: {document: 'Fixture', page: 0}}).length));
 test('invalid source document', () => assert.ok(errors({...base, source: {page: 1}}).length));
+test('label source without page is valid but not counted as page coverage', () => {
+  const r = validateMedications([{...base, source: {document: 'Label', part: 'Product'}}]);
+  assert.equal(r.errors.length, 0); assert.equal(r.cited, 0); assert.ok(r.warnings.length);
+});
 test('missing source warns but does not fail', () => {
   const r = validateMedications([{...base, source: undefined}]);
   assert.equal(r.errors.length, 0); assert.equal(r.cited, 0); assert.ok(r.warnings.length);

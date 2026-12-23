@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { searchMedications } from '../src/domain/medication-search';
 import { CATEGORY_PARENTS } from '../src/data/categories';
-import type { Medication } from '../src/data/medications';
+import { MEDICATIONS, type Medication } from '../src/data/medications';
+import { SEARCH_ALIASES } from '../src/data/search-aliases';
 
 const parent = Object.keys(CATEGORY_PARENTS)[0];
 const child = CATEGORY_PARENTS[parent][0];
@@ -31,3 +32,30 @@ test('whitespace-only query retains category filtering', () => assert.deepEqual(
 test('decomposed Korean input matches composed names', () => assert.deepEqual(ids('테스트'.normalize('NFD')), ['a']));
 test('repeated internal whitespace is normalized', () => assert.deepEqual(ids('테스트   Alpha'), ['a']));
 test('brand query uses the same normalization', () => assert.deepEqual(ids('  EXAMPLEbrand  '), ['b']));
+
+const found = (query: string) => searchMedications(MEDICATIONS, query, '전체').map(m => m.id);
+test('official Korean spelling finds the card', () => {
+  assert.ok(found('클래리트로마이신').includes('9-12-clarithromycin'));
+  assert.ok(found('레플루노미드').includes('18-6-leflunomide'));
+});
+test('Korean name finds a card that lists the ingredient in English only', () =>
+  assert.deepEqual(found('클로자핀'), ['6-sz-2']));
+test('alias matches whole English words only', () => {
+  const fixtures: Medication[] = [
+    { ...base, id: 'c', name: 'Cetirizine', category: other },
+    { ...base, id: 'l', name: 'Levocetirizine', category: other },
+  ];
+  assert.deepEqual(searchMedications(fixtures, '세티리진', '전체').map(m => m.id), ['c', 'l']);
+  assert.deepEqual(searchMedications(fixtures, '레보세티리진', '전체').map(m => m.id), ['l']);
+});
+test('single-character query does not use aliases', () => {
+  const fixture: Medication[] = [{ ...base, id: 'c', name: 'Clozapine', category: other }];
+  assert.deepEqual(searchMedications(fixture, '클', '전체'), []);
+});
+test('every alias finds at least one card', () => {
+  for (const [term, aliases] of Object.entries(SEARCH_ALIASES)) {
+    const fixtureNames = MEDICATIONS.filter(m => m.name.toLowerCase().includes(term.toLowerCase()));
+    assert.ok(fixtureNames.length, `${term} is not in any card name`);
+    for (const alias of aliases) assert.ok(found(alias).length, `${alias} finds nothing`);
+  }
+});
