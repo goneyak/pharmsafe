@@ -40,7 +40,7 @@ A record is an information card, not necessarily a unique active ingredient or a
 
 The taxonomy uses `CATEGORY_LEAVES` and `CATEGORY_PARENTS`. Parent groups can overlap; the taxonomy supports navigation rather than defining a mutually exclusive clinical ontology.
 
-The search function normalizes Unicode to NFC, trims and collapses whitespace, and performs case-insensitive substring matching on names and representative brands. Parent categories resolve to their child categories.
+The search function normalizes Unicode to NFC, trims and collapses whitespace, and performs case-insensitive substring matching on names and representative brands. Queries of two or more characters also match alternative names in `src/data/search-aliases.ts` (official Korean spellings and Korean names for ingredients listed only in English); aliases are not displayed. Parent categories resolve to their child categories.
 
 ## Current dataset and presentation
 
@@ -62,7 +62,7 @@ The category guidance text is stored separately in `clinical-guides.ts` and rend
 
 ## Implemented validation
 
-Run `npm test` from the repository root to execute dataset validation and 33 unit tests.
+Run `npm test` from the repository root to execute dataset validation and 38 unit tests.
 
 | Control | Current behaviour |
 | --- | --- |

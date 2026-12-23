@@ -59,7 +59,7 @@ The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*ì
 | Engineering evidence | Current scope |
 | --- | --- |
 | Medication dataset | 260 information cards, rather than 260 unique ingredients |
-| Search tests | 15 unit tests |
+| Search tests | 20 unit tests |
 | Validation tests | 18 unit tests |
 | Continuous integration | TypeScript checking, dataset validation, unit tests and production build |
 
