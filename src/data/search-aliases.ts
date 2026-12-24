@@ -38,6 +38,9 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   '5-Aminosalicylic acid': ['메살라진', '메살라민'],
   'UDCA': ['우르소데옥시콜산'],
   'Pyridoxine': ['비타민B6', '비타민 B6'],
+  'Aluminium hydroxide': ['건조수산화알루미늄겔'],
+  'Ferrous sulfate': ['건조황산제일철', '철분', '철분제'],
+  'Iron-acetyl transferrin': ['철아세틸트랜스페린', '철분', '철분제'],
 
   // --- 카드에 영문 성분명만 있는 성분 ---
   'Simvastatin': ['심바스타틴'],
