@@ -12,5 +12,7 @@ export function MedicationProducts({ products }: { products: readonly Medication
     found: ingredients.filter(hasCard),
     missing: ingredients.filter(ingredient => !hasCard(ingredient)),
   }));
-  return <ProductIngredients rows={rows} tone="blue" />;
+  // 표시가 없는 제품을 안전한 약으로 읽지 않게 한다.
+  const note = products.some(({ durGrade }) => durGrade === '') ? 'DUR 표시가 없어도 안전하다는 뜻은 아닙니다.' : undefined;
+  return <ProductIngredients rows={rows} tone="blue" note={note} />;
 }
