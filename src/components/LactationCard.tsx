@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { GUIDE_SOURCE, PERMIT_CHECKED, WHO_SOURCE, type LactationPermit, type LactationRecord } from '../data/lactation';
 import { SafetyBadge } from './SafetyBadge';
 
-/** 아기가 받는 양의 일반적 우려 기준(%). 막대의 오른쪽 끝이다. */
+/** 상대 영아 용량(RID)의 일반적 우려 기준(%). 막대의 오른쪽 끝이다. */
 const CONCERN_LEVEL = 10;
 
 const PERMIT_COLOR: Record<LactationPermit['level'], string> = {
@@ -79,7 +79,7 @@ export const LactationCard = forwardRef<HTMLDivElement, { med: LactationRecord }
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-[11px] text-slate-500">아기가 받는 양</dt>
+              <dt className="text-[11px] text-slate-500">상대 영아 용량(RID)</dt>
               <dd className={med.infantDose ? 'text-slate-700' : 'text-slate-500'}>{med.infantDose?.label ?? '계산된 값 없음'}</dd>
             </div>
             {med.infantDose && (

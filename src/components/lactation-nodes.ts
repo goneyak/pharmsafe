@@ -12,7 +12,7 @@ export const LACTATION_NODES: MapNode[] = [
   { id: '속쓰림·소화불량', icon: Flame },
   { id: '변비·설사', icon: ArrowDownCircle },
   { id: '유선염·독감·포진', icon: Bug },
-  { id: '피임·젖양', icon: Milk },
+  { id: '피임·유즙 분비', icon: Milk },
   { id: '질염·무좀', icon: Microscope },
   { id: '피부', icon: CustomIcons.Skin },
   { id: '비타민·영양', icon: Apple },
@@ -36,8 +36,8 @@ export const LACTATION_SUB_NODES: Record<string, MapSubNode[]> = {
     { id: '기침·가래', label: '기침·가래', icon: CustomIcons.Lungs },
   ],
   '알레르기·비염': [
-    { id: '먹는 약', label: '먹는 약', icon: Pill },
-    { id: '코 스프레이', label: '코 스프레이', icon: SprayCan },
+    { id: '경구제', label: '경구제', icon: Pill },
+    { id: '비강 분무제', label: '비강 분무제', icon: SprayCan },
     { id: '안약', label: '안약', icon: Eye },
   ],
   '속쓰림·소화불량': [
@@ -55,9 +55,9 @@ export const LACTATION_SUB_NODES: Record<string, MapSubNode[]> = {
     { id: '독감', label: '독감', icon: ThermometerSnowflake },
     { id: '포진', label: '포진', icon: CustomIcons.Skin },
   ],
-  '피임·젖양': [
+  '피임·유즙 분비': [
     { id: '피임', label: '피임', icon: Pill },
-    { id: '젖양 조절', label: '젖양 조절', icon: Milk },
+    { id: '유즙 분비 조절', label: '유즙 분비 조절', icon: Milk },
   ],
   '질염·무좀': [
     { id: '질염', label: '질염', icon: Flower2 },
