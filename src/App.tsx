@@ -17,29 +17,33 @@ import { CategoryFilter } from './components/CategoryFilter';
 import { CounselingTip } from './components/CounselingTip';
 import { MedicationList } from './components/MedicationList';
 import { SymptomMap } from './components/SymptomMap';
-import { SYMPTOM_NODES } from './components/symptom-nodes';
+import { findParent, SUB_NODES, SYMPTOM_NODES } from './components/symptom-nodes';
+import { useExpandedParent, useRoute } from './components/use-route';
 import { CATEGORY_LEAVES } from './data/categories';
-
-type Mode = 'landing' | 'pregnancy' | 'lactation';
+import { ALL_CATEGORIES } from './domain/route';
 
 // 카드는 우선 고려 → 신중 사용 → 회피 권고 순서로 보인다.
 const SORTED_MEDICATIONS = sortBySafety(MEDICATIONS, medication => medication.pregnancySafety);
 
-const CATEGORIES = [...new Set(['전체', ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES])];
+const CATEGORIES = [...new Set([ALL_CATEGORIES, ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES])];
 
 export default function App() {
-  const [mode, setMode] = useState<Mode>('landing');
+  const { route, navigate, goHome } = useRoute();
+  const { mode } = route;
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('전체');
-  const [expandedParent, setExpandedParent] = useState<string | null>(null);
+  const [expandedParent, setExpandedParent] = useExpandedParent('pregnancy', category => findParent(SUB_NODES, category));
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
+
+  // 주소에 없는 분류가 적혀 있으면 전체를 보여준다.
+  const selectedCategory = CATEGORIES.includes(route.category) ? route.category : ALL_CATEGORIES;
+  const setSelectedCategory = (category: string) => navigate({ mode, category });
 
   const filteredMedications = useMemo(() => searchMedications(SORTED_MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
   const searching = searchQuery.trim() !== '';
 
   function resetFilters() {
     setSearchQuery('');
-    setSelectedCategory('전체');
+    setSelectedCategory(ALL_CATEGORIES);
     setExpandedParent(null);
   }
 
@@ -52,7 +56,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 overflow-x-hidden">
       {/* Dynamic Header */}
-      <Header mode={mode} onBack={() => { setMode('landing'); setSelectedCategory('전체'); setSearchQuery(''); }} />
+      <Header mode={mode} onBack={goHome} />
 
       <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <section className="pt-6">
@@ -77,9 +81,9 @@ export default function App() {
 
         <AnimatePresence mode="wait">
           {mode === 'landing' ? (
-            <LandingPage key="landing" onSelect={setMode} />
+            <LandingPage key="landing" onSelect={next => { setSearchQuery(''); setExpandedParent(null); navigate({ mode: next, category: ALL_CATEGORIES }); }} />
           ) : mode === 'lactation' ? (
-            <LactationPage key="lactation" onBack={() => setMode('landing')} />
+            <LactationPage key="lactation" onBack={goHome} />
           ) : (
             <motion.div
               key="guide"
