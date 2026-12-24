@@ -21,7 +21,7 @@ export interface Medication {
   /** 쓰지 않는다. 수유부 정보는 lactation.ts 에 따로 둔다. */
   lactationSafety?: SafetyLevel;
   lactationNote?: string;
-  /** 대표 상품명. 비강 스프레이·생물학적 제제 등 일부 레코드에는 없다. */
+  /** 대표 상품명. 비강 분무제·생물학적 제제 등 일부 레코드에는 없다. */
   brands?: string;
 
   /** 제형. 원문 허가사항은 제형별로 판정이 갈린다 (예: 세티리진 정제 vs 경구용 액제). */
@@ -60,7 +60,7 @@ export const MEDICATIONS: Medication[] = [
     category: '통증/진통',
     name: '클로르조사존 / 메토카르바몰 (Chlorzoxazone / Methocarbamol)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 근이완제. 임신 중에는 사용을 피하는 것이 일반적입니다. 안전성이 확립되지 않아 치료상 유익성이 위해성보다 클 때만 전문가 판단으로 투여합니다. (원문은 메토카르바몰을 예로 들며, 클로르조사존은 직접 언급하지 않습니다.)',
+    pregnancyNote: '❌ 근이완제입니다. 임신 중에는 사용을 피하는 것이 일반적입니다. 안전성이 확립되지 않아 치료상 유익성이 위해성보다 클 때만 전문가 판단으로 투여합니다. (원문은 메토카르바몰을 예로 들며, 클로르조사존은 직접 언급하지 않습니다.)',
     brands: '리렉사, 로바신 등',
   },
   {
@@ -126,7 +126,7 @@ export const MEDICATIONS: Medication[] = [
     category: '당뇨병',
     name: 'DPP-4 억제제 (-gliptin)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 임부 사용 데이터가 제한적이어서 임신 중에는 사용하지 않습니다. 복용 중에는 피임하고 임신 전에 중단합니다. 복용 중 임신을 확인했다면 혈당 조절이 끊기지 않도록 즉시 처방의와 상의합니다.',
+    pregnancyNote: '❌ 임부 사용 데이터가 제한적이어서 임신 중에는 사용하지 않습니다. 복용 중에는 피임하고 임신 전에 중단합니다. 복용 중 임신을 확인했다면 혈당 조절이 중단되지 않도록 즉시 처방의와 상의합니다.',
     brands: '자누비아, 트라젠타, 가브스',
   },
 
@@ -137,7 +137,7 @@ export const MEDICATIONS: Medication[] = [
     category: '이상지질혈증',
     name: '오메가-3 보충제 (DHA)',
     pregnancySafety: 'safe',
-    pregnancyNote: '오메가-3가 풍부하고 수은 함량이 낮은 생선을 주 2~3회 먹는 것이 우선이며, 어려우면 보충제로 DHA를 하루 최소 200~300mg 섭취하도록 권장됩니다. 조산 위험 감소 등이 근거입니다. 임신 중 총콜레스테롤·중성지방·LDL에는 유의한 영향이 없어 이상지질혈증 치료 목적의 권장이 아닙니다. 이상지질혈증 치료용 오메가-3 의약품은 유익성이 위험성보다 클 때만 사용합니다.',
+    pregnancyNote: '오메가-3가 풍부하고 수은 함량이 낮은 생선을 주 2~3회 섭취하는 것이 우선이며, 어려우면 보충제로 DHA를 하루 최소 200~300mg 섭취하도록 권장됩니다. 조산 위험 감소 등이 근거입니다. 임신 중 총콜레스테롤·중성지방·LDL에는 유의한 영향이 없어 이상지질혈증 치료 목적의 권장이 아닙니다. 이상지질혈증 치료용 오메가-3 의약품은 유익성이 위험성보다 클 때만 사용합니다.',
     brands: '오메가-3 건강기능식품 및 의약품류',
   },
   {
@@ -175,7 +175,7 @@ export const MEDICATIONS: Medication[] = [
     category: '갑상선',
     name: '레보티록신 (Levothyroxine)',
     pregnancySafety: 'safe',
-    pregnancyNote: '태반을 쉽게 통과하지 않으며, 지금까지의 임상 경험에서 태아 부작용이 나타나지 않았습니다. 임신 중 갑상선기능저하증이 진단되면 신속히 투여합니다. 복용 중인 여성의 50~85%는 임신 중 증량이 필요하므로, 임신을 확인하면 가능한 빨리 처방의와 용량을 조절합니다. 임의로 중단하지 않습니다.',
+    pregnancyNote: '태반을 쉽게 통과하지 않으며, 지금까지의 임상 경험에서 태아 부작용이 나타나지 않았습니다. 임신 중 갑상선기능저하증이 진단되면 신속히 투여합니다. 복용 중인 여성의 50~85%는 임신 중 증량이 필요하므로, 임신을 확인하면 가능한 한 빨리 처방의와 용량을 조절합니다. 임의로 중단하지 않습니다.',
     brands: '씬지로이드, 씬지록신',
   },
   {
@@ -280,7 +280,7 @@ export const MEDICATIONS: Medication[] = [
     category: '질염',
     name: '메트로니다졸 / 티니다졸 (Metronidazole / Tinidazole)',
     pregnancySafety: 'caution',
-    pregnancyNote: '세균성 질염에는 메트로니다졸의 경구 또는 국소 요법을, 트리코모나스 질염에는 경구약을 사용합니다. 태반을 통과하므로 임신 3개월 이내에는 피합니다. 메트로니다졸은 메타분석에서 1삼분기 사용 시 선천 기형 증가가 확인되지 않았으나, 허가사항은 임신 3개월 이내 투여를 금합니다.',
+    pregnancyNote: '세균성 질염에는 메트로니다졸의 경구 또는 국소 요법을, 트리코모나스 질염에는 경구제를 사용합니다. 태반을 통과하므로 임신 3개월 이내에는 피합니다. 메트로니다졸은 메타분석에서 1삼분기 사용 시 선천 기형 증가가 확인되지 않았으나, 허가사항은 임신 3개월 이내 투여를 금합니다.',
     brands: '후라시닐, 파시진',
   },
   {
@@ -298,7 +298,7 @@ export const MEDICATIONS: Medication[] = [
     category: '질염',
     name: '플루코나졸 경구제 (Fluconazole Oral)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 허가사항상 임부에게 투여하지 않습니다. 임신 첫 3개월에 150mg을 한 번 복용한 경우에도 자연유산과 선천성 이상이 보고되었습니다. 칸디다 질염에는 시기와 관계없이 국소제를 우선합니다. 가임 여성은 투여 중과 마지막 투여 후 약 1개월간 피임이 필요합니다.',
+    pregnancyNote: '❌ 허가사항상 임부에게 투여하지 않습니다. 임신 첫 3개월에 150mg을 1회 복용한 경우에도 자연유산과 선천성 이상이 보고되었습니다. 칸디다 질염에는 시기와 관계없이 국소제를 우선합니다. 가임 여성은 투여 중과 마지막 투여 후 약 1개월간 피임이 필요합니다.',
     brands: '디푸루칸 캡슐',
   },
   {
@@ -307,7 +307,7 @@ export const MEDICATIONS: Medication[] = [
     category: '질염',
     name: '포비돈 요오드 (Povidone iodine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 질 점막 투여 시 전신 흡수되어 태아 갑상선 요오드 농도를 높이므로 임신 중 질염 치료 목적으로 절대 사용 금지입니다.',
+    pregnancyNote: '❌ 질 점막 투여 시 전신 흡수되어 태아 갑상선 요오드 농도를 높이므로 임신 중 질염 치료 목적으로는 절대 사용하지 않습니다.',
     brands: '지노베타딘',
   },
 
@@ -349,7 +349,7 @@ export const MEDICATIONS: Medication[] = [
     category: '난임',
     name: '레트로졸 (Letrozole)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 불가. 자연유산 및 기형아 보고가 있어 임신 확인 직후 즉시 중단합니다.',
+    pregnancyNote: '❌ 임신 중 사용하지 않습니다. 자연유산과 기형아 출산이 보고되어 임신을 확인하면 즉시 중단합니다.',
     brands: '페마라',
   },
   {
@@ -379,7 +379,7 @@ export const MEDICATIONS: Medication[] = [
     category: '조산',
     name: '프로게스테론 (Progesterone)',
     pregnancySafety: 'safe',
-    pregnancyNote: '황체호르몬 부족으로 인한 유산·조산 치료와 조산 예방 보충요법에 사용됩니다. 다만 질 투여 제제의 국내 허가는 난임 시술의 황체기 보조 등에 한정되고, 허가사항은 임신 초기(첫 3개월)에만 쓰도록 합니다. 질용좌제(미분화)는 절박성 조산 치료제가 아니며, 임신 4~9개월에 투여하면 간 질환·황달이 생길 수 있습니다. 그 시기에 처방받았다면 임의로 중단하지 말고 처방의에게 목적과 기간을 확인합니다. 경구 캡슐은 별도 카드를 확인하세요.',
+    pregnancyNote: '황체호르몬 부족으로 인한 유산·조산 치료와 조산 예방 보충요법에 사용됩니다. 다만 질 투여 제제의 국내 허가는 난임 시술의 황체기 보조 등에 한정되고, 허가사항은 임신 초기(첫 3개월)에만 쓰도록 합니다. 질용좌제(미분화)는 절박성 조산 치료제가 아니며, 임신 4~9개월에 투여하면 간 질환·황달이 생길 수 있습니다. 그 시기에 처방받았다면 임의로 중단하지 말고 처방의에게 목적과 기간을 확인합니다. 경구 캡슐은 별도 카드를 확인합니다.',
     brands: '유트로게스탄질좌제, 크리논 겔',
     formulation: '질정·질용 겔 등 질 투여',
   },
@@ -409,7 +409,7 @@ export const MEDICATIONS: Medication[] = [
     category: '조산',
     name: '아토시반 (Atosiban)',
     pregnancySafety: 'caution',
-    pregnancyNote: '옥시토신 수용체 길항제입니다. 임신 24~33주에 조기진통이 진단되면 가능한 빨리 투여를 시작하며, 48시간을 넘기지 않습니다. 24주 미만이거나 33주를 초과한 경우, 분만이 필요한 출혈이나 전자간증, 태반 박리, 자궁 내 감염이 의심되는 경우 등에는 투여하지 않습니다. 조기진통 치료 경험이 있는 의사가 투여합니다. 임부 부작용은 적은 것으로 알려져 있으나, 24주 미만에서 태아 사망이 증가하는 경향이 관찰되어 안전성 연구가 더 필요합니다.',
+    pregnancyNote: '옥시토신 수용체 길항제입니다. 임신 24~33주에 조기진통이 진단되면 가능한 한 빨리 투여를 시작하며, 48시간을 넘기지 않습니다. 24주 미만이거나 33주를 초과한 경우, 분만이 필요한 출혈이나 전자간증, 태반 박리, 자궁 내 감염이 의심되는 경우 등에는 투여하지 않습니다. 조기진통 치료 경험이 있는 의사가 투여합니다. 임부 부작용은 적은 것으로 알려져 있으나, 24주 미만에서 태아 사망이 증가하는 경향이 관찰되어 안전성 연구가 더 필요합니다.',
     brands: '트랙토실주',
     indication: '조기진통 억제',
   },
@@ -420,7 +420,7 @@ export const MEDICATIONS: Medication[] = [
     category: '조산',
     name: '전신 스테로이드 (Systemic Corticosteroids)',
     pregnancySafety: 'safe',
-    pregnancyNote: '조산 위험이 있는 임부에게 태아 폐 성숙을 위해 투여합니다. 베타메타손·덱사메타손 주사제는 DUR 임부금기 2등급입니다. 자궁수축억제제는 이 투여와 이송 시간을 확보하려고 48시간 이내로 함께 쓰는 약입니다. 항구토 보조 목적의 덱사메타손은 별도 카드를 확인하세요.',
+    pregnancyNote: '조산 위험이 있는 임부에게 태아 폐 성숙을 위해 투여합니다. 베타메타손·덱사메타손 주사제는 DUR 임부금기 2등급입니다. 자궁수축억제제는 이 투여와 이송 시간을 확보하려고 48시간 이내로 함께 쓰는 약입니다. 항구토 보조 목적의 덱사메타손은 별도 카드를 확인합니다.',
     brands: '덱사메타손 주사 등',
   },
   {
@@ -429,7 +429,7 @@ export const MEDICATIONS: Medication[] = [
     category: '조산',
     name: '황산마그네슘 (Magnesium sulfate)',
     pregnancySafety: 'caution',
-    pregnancyNote: '자궁수축 억제, 경련 예방, 태아 뇌 발달 촉진 목적으로 단기 사용. 단 고농도 장기 사용 시 폐부종, 호흡 억제 우려로 모니터링 필수입니다. 5~7일 이상 투여하면 태아에게 저칼슘혈증·골격 이상이 생길 수 있어 장기간 사용하지 않습니다.',
+    pregnancyNote: '자궁수축 억제, 경련 예방, 태아 뇌 발달 촉진 목적으로 단기간 사용합니다. 다만 고농도로 장기간 사용하면 폐부종, 호흡 억제 우려가 있어 반드시 모니터링합니다. 5~7일 이상 투여하면 태아에게 저칼슘혈증·골격 이상이 생길 수 있어 장기간 사용하지 않습니다.',
     brands: '황산마그네슘 주사제',
   },
   {
@@ -438,7 +438,7 @@ export const MEDICATIONS: Medication[] = [
     category: '조산',
     name: '리토드린 경구제 (Ritodrine Oral)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 임부와 태아에게 심각한 심혈관계 부작용을 유발해 경구제는 더 이상 사용하지 않습니다. 주사제는 별도 카드를 확인하세요.',
+    pregnancyNote: '❌ 임부와 태아에게 심각한 심혈관계 부작용을 유발해 경구제는 더 이상 사용하지 않습니다. 주사제는 별도 카드를 확인합니다.',
     brands: '라보파 정',
   },
   {
@@ -460,7 +460,7 @@ export const MEDICATIONS: Medication[] = [
     category: '남성호르몬제',
     name: '테스토스테론 (Testosterone)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 여성 태아의 남성화를 일으킬 수 있어 임부 또는 임신 가능성이 있는 여성에게 투여하지 않습니다(DUR 임부금기 1등급).',
+    pregnancyNote: '❌ 절대 금기입니다. 여성 태아의 남성화를 일으킬 수 있어 임부 또는 임신 가능성이 있는 여성에게 투여하지 않습니다(DUR 임부금기 1등급).',
     brands: '네비도, 안드로겔',
   },
   {
@@ -489,7 +489,7 @@ export const MEDICATIONS: Medication[] = [
     category: '입덧',
     name: '독실아민 숙신산염 + 피리독신 염산염 (Doxylamine succinate 10 mg + Pyridoxine hydrochloride 10 mg)',
     pregnancySafety: 'safe',
-    pregnancyNote: '입덧의 1차 치료제로 권고되는 복합제입니다. 임부 대상 역학조사에서 선천 기형 위험 증가가 보고되지 않았습니다. 졸음이 올 수 있어 주의합니다. 심한 입덧(임신 오조)에는 자료가 없어 신중히 투여합니다.',
+    pregnancyNote: '입덧의 1차 치료제로 권고되는 복합제입니다. 임부 대상 역학조사에서 선천 기형 위험 증가가 보고되지 않았습니다. 졸음이 나타날 수 있어 주의합니다. 심한 입덧(임신 오조)에는 자료가 없어 신중히 투여합니다.',
     brands: '디클렉틴, 아미렉틴 등',
   },
   {
@@ -542,7 +542,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '탄산칼슘 / 수산화마그네슘 (Calcium Carbonate / Magnesium Hydroxide)',
     pregnancySafety: 'safe',
-    pregnancyNote: '생활 습관을 조정해도 속쓰림이 지속될 때 치료를 시작할 수 있는 제산제입니다. 마그네슘은 태반을 통과하며 드물게 전해질 이상을 일으킬 수 있어, 장기간 또는 많은 양을 복용하지 않도록 상담합니다.',
+    pregnancyNote: '생활 습관을 조정해도 속쓰림이 지속될 때 치료를 시작할 수 있는 제산제입니다. 마그네슘은 태반을 통과하며 드물게 전해질 이상을 일으킬 수 있어, 장기간 또는 다량 복용하지 않도록 상담합니다.',
   },
   {
     id: '5-2-13',
@@ -574,7 +574,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '수크랄페이트 (Sucralfate)',
     pregnancySafety: 'safe',
-    pregnancyNote: '위점막 보호제. 먹었을 때 흡수율이 낮아 임신 중 속쓰림 치료에 고려할 수 있습니다. 허가사항은 유익성이 위험성보다 클 때만 투여하도록 합니다.',
+    pregnancyNote: '위점막 보호제입니다. 경구 흡수율이 낮아 임신 중 속쓰림 치료에 고려할 수 있습니다. 허가사항은 유익성이 위험성보다 클 때만 투여하도록 합니다.',
   },
   {
     id: '5-2-4',
@@ -582,7 +582,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '파모티딘 (Famotidine)',
     pregnancySafety: 'safe',
-    pregnancyNote: 'H2 수용체 길항제. 비교적 안전한 약물이지만 초기 치료에는 제산제·위점막 보호제를 먼저 권장합니다. 그래도 증상이 지속될 때 고려하며, 허가사항상 유익성이 위험성보다 클 때만 투여합니다.',
+    pregnancyNote: 'H2 수용체 길항제입니다. 비교적 안전한 약물이지만 초기 치료에는 제산제·위점막 보호제를 먼저 권장합니다. 그래도 증상이 지속될 때 고려하며, 허가사항상 유익성이 위험성보다 클 때만 투여합니다.',
   },
   {
     id: '5-2-5',
@@ -590,7 +590,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '시메티딘 (Cimetidine)',
     pregnancySafety: 'caution',
-    pregnancyNote: 'H2 수용체 길항제. 비교적 안전한 약물이나 항안드로겐 효과(남성호르몬 억제)가 있을 수 있어 주의가 필요합니다. 허가사항은 유익성이 위험성보다 클 때만 투여하도록 합니다.',
+    pregnancyNote: 'H2 수용체 길항제입니다. 비교적 안전한 약물이나 항안드로겐 효과(남성호르몬 억제)가 있을 수 있어 주의가 필요합니다. 허가사항은 유익성이 위험성보다 클 때만 투여하도록 합니다.',
   },
   {
     id: '5-2-6',
@@ -598,7 +598,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '오메프라졸 (Omeprazole)',
     pregnancySafety: 'caution',
-    pregnancyNote: '프로톤 펌프 억제제(PPI). 임상 연구에서 주요 선천 기형과 유의한 연관성은 보고되지 않았습니다. 일부 PPI 성분은 동물실험에서 고용량 투여 시 성장 제한 등이 보고되었습니다. 제산제·위점막 보호제로 조절되지 않을 때 신중히 사용합니다.',
+    pregnancyNote: '프로톤 펌프 억제제(PPI)입니다. 임상 연구에서 주요 선천 기형과 유의한 연관성은 보고되지 않았습니다. 일부 PPI 성분은 동물실험에서 고용량 투여 시 성장 제한 등이 보고되었습니다. 제산제·위점막 보호제로 조절되지 않을 때 신중히 사용합니다.',
   },
   {
     id: '5-2-7',
@@ -685,7 +685,7 @@ export const MEDICATIONS: Medication[] = [
     category: '변비',
     name: '도큐세이트 나트륨 (Docusate Sodium)',
     pregnancySafety: 'caution',
-    pregnancyNote: '연화성 완하제. 단기 사용은 비교적 안전하나 장기 투여 시 안전성 연구가 제한적이어서 다른 하제를 우선 고려합니다. 비사코딜이 함께 든 복합제(예: 둘코락스에스)는 이 카드가 아니라 비사코딜 카드의 회피 권고를 따릅니다.',
+    pregnancyNote: '연화성 완하제입니다. 단기 사용은 비교적 안전하나 장기 투여 시 안전성 연구가 제한적이어서 다른 완하제를 우선 고려합니다. 비사코딜이 함께 든 복합제(예: 둘코락스에스)는 이 카드가 아니라 비사코딜 카드의 회피 권고를 따릅니다.',
   },
   {
     id: '5-7',
@@ -711,7 +711,7 @@ export const MEDICATIONS: Medication[] = [
     category: '설사',
     name: '로페라마이드 (Loperamide)',
     pregnancySafety: 'caution',
-    pregnancyNote: '장 운동 억제제(지사제). 치료의 실익이 클 때만 단기간 사용하십시오. 임신 초기 노출 시 기형 위험에 대한 명확한 데이터가 부족합니다.',
+    pregnancyNote: '장운동 억제제(지사제)입니다. 치료의 실익이 클 때만 단기간 사용합니다. 임신 초기 노출 시 기형 위험에 대한 명확한 자료가 부족합니다.',
     brands: '로프민 등',
   },
   {
@@ -720,7 +720,7 @@ export const MEDICATIONS: Medication[] = [
     category: '설사',
     name: '라모세트론 (Ramosetron)',
     pregnancySafety: 'caution',
-    pregnancyNote: '설사형 과민성 대장증후군 치료제. 임부에 대한 임상 데이터가 매우 부족하여 투약 시 전문가의 면밀한 유익성 평가가 필요합니다.',
+    pregnancyNote: '설사형 과민성 대장증후군 치료제입니다. 임부에 대한 임상 자료가 매우 부족하여 투약 시 전문가의 면밀한 유익성 평가가 필요합니다.',
     brands: '이리보 등',
   },
   {
@@ -761,7 +761,7 @@ export const MEDICATIONS: Medication[] = [
     category: '수면장애',
     name: '독실아민 / 디펜히드라민 (Doxylamine / Diphenhydramine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '비약물적 치료(인지행동치료) 실패 시 제한적으로 단기 사용을 고려할 수 있는 항히스타민제 성분들입니다. 디펜히드라민은 허가사항상 임부에게 투여하지 않는 것이 바람직하므로, 스스로 사서 복용하지 말고 의사·약사와 상의합니다.',
+    pregnancyNote: '비약물적 치료(인지행동치료) 실패 시 제한적으로 단기 사용을 고려할 수 있는 항히스타민제 성분들입니다. 디펜히드라민은 허가사항상 임부에게 투여하지 않는 것이 바람직하므로, 임의로 구매해 복용하지 말고 의사·약사와 상의합니다.',
     brands: '아론 정, 단미 수면유도제',
   },
   {
@@ -808,7 +808,7 @@ export const MEDICATIONS: Medication[] = [
     category: '우울장애',
     name: '삼환계 항우울제 (Tricyclic Antidepressants, TCAs)',
     pregnancySafety: 'caution',
-    pregnancyNote: '데이터가 적어 1차로 권장되지 않으며, SSRI 실패 시 2차 옵션으로 전문가 상의 하에 고려합니다.',
+    pregnancyNote: '데이터가 적어 1차로 권장되지 않으며, SSRI 실패 시 2차 치료로 전문가 상의 하에 고려합니다.',
     brands: '에트라빌, 센시발',
   },
 
@@ -828,7 +828,7 @@ export const MEDICATIONS: Medication[] = [
     category: '양극성장애',
     name: '에스시탈로프람 / 부프로피온 / 데스벤라팍신 (Escitalopram / Bupropion / Desvenlafaxine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '항우울제군. 양극성장애의 우울삽화 시 2차 치료 목적으로 필요 시 신중히 투여를 고려합니다.',
+    pregnancyNote: '항우울제입니다. 양극성장애 우울삽화의 2차 치료 목적으로, 필요하면 신중히 투여를 고려합니다.',
     brands: '렉사프로, 웰부트린, 프리스틱',
   },
   {
@@ -866,7 +866,7 @@ export const MEDICATIONS: Medication[] = [
     category: '양극성장애',
     name: '라모트리진 (Lamotrigine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '임부 안전성이 완전히 확립되지 않았습니다. 시판 후 조사에서 선천 기형 위험 증가는 입증되지 않았으나, 제한된 등록 자료에서 1삼분기 노출 시 구개열 위험이 보고되어 주의합니다. 가능하면 임신 전에 처방의와 약물 계획을 세우고, 복용 중이라면 임의로 중단하지 않습니다. (뇌전증 치료와는 별도 평가)',
+    pregnancyNote: '임부 안전성이 완전히 확립되지 않았습니다. 시판 후 조사에서 선천 기형 위험 증가는 입증되지 않았으나, 제한된 등록 자료에서 1삼분기 노출 시 구개열 위험이 보고되어 주의합니다. 가능하면 임신 전에 처방의와 약물 계획을 세우고, 복용 중이라면 임의로 중단하지 않습니다. 뇌전증 치료와는 별도로 평가한 등급입니다.',
     brands: '라믹탈',
     indication: '양극성장애',
   },
@@ -896,7 +896,7 @@ export const MEDICATIONS: Medication[] = [
     category: '조현병',
     name: '데포(Depot) 제제 / 장기 지속형 주사제',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 약효가 체내에 오래 지속되어 출생 후 신생아에게 추체외로증상을 유발할 수 있으므로 임신 중 사용을 피합니다.',
+    pregnancyNote: '❌ 약효가 체내에서 장기간 지속되어 출생 후 신생아에게 추체외로증상을 유발할 수 있으므로 임신 중 사용을 피합니다.',
     brands: '인베가 서스티나 등 장기지속 주사류',
   },
 
@@ -907,7 +907,7 @@ export const MEDICATIONS: Medication[] = [
     category: 'ADHD',
     name: '메틸페니데이트 / 아토목세틴 (Methylphenidate / Atomoxetine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '임부에 대한 안전성이 확립되지 않았고 임부 대상 임상시험도 없습니다. 증상이 경미하면 보통 1삼분기 동안 약을 쉬면서 월 1~2회 정도 경과를 관찰합니다. 증상이 심하고 환자가 동의하면 약물 치료가 필요할 수 있으며, 유익성이 위험성보다 클 때만 투여합니다. 중단과 지속 여부는 처방의와 정합니다.',
+    pregnancyNote: '임부에 대한 안전성이 확립되지 않았고 임부 대상 임상시험도 없습니다. 증상이 경미하면 보통 1삼분기 동안 투약을 중단하고 월 1~2회 정도 경과를 관찰합니다. 증상이 심하고 환자가 동의하면 약물 치료가 필요할 수 있으며, 유익성이 위험성보다 클 때만 투여합니다. 중단과 지속 여부는 처방의와 정합니다.',
     brands: '콘서타, 메디키넷, 스트라테라',
   },
 
@@ -984,7 +984,7 @@ export const MEDICATIONS: Medication[] = [
     category: '편두통',
     name: '아세트아미노펜 (Acetaminophen)',
     pregnancySafety: 'safe',
-    pregnancyNote: '1차 급성기(발작 완화) 치료. 최단 기간, 최소 용량 사용이 우선 권장됩니다.',
+    pregnancyNote: '1차 급성기(발작 완화) 치료제입니다. 최단 기간, 최소 용량 사용이 우선 권장됩니다.',
     brands: '타이레놀',
   },
   {
@@ -1011,7 +1011,7 @@ export const MEDICATIONS: Medication[] = [
     category: '편두통',
     name: '수마트립탄 (Sumatriptan)',
     pregnancySafety: 'caution',
-    pregnancyNote: '3차 최후 수단. 자궁-태반 혈관 수축 우려가 있으나 기형 증가 보고는 없어 제한적으로 조심스럽게 사용해볼 수 있습니다. 자료는 주로 1삼분기에 관한 것이며, 2·3삼분기 투여 경험은 제한적입니다. 임부에게 투여하지 말라는 자료도 있어, 다른 치료로 조절되지 않을 때 처방의와 상의해 결정합니다.',
+    pregnancyNote: '최후 수단으로 쓰는 3차 치료제입니다. 자궁-태반 혈관 수축 우려가 있으나 기형 증가 보고는 없어 제한적으로 신중히 사용할 수 있습니다. 자료는 주로 1삼분기에 관한 것이며, 2·3삼분기 투여 경험은 제한적입니다. 임부에게 투여하지 말라는 자료도 있어, 다른 치료로 조절되지 않을 때 처방의와 상의해 결정합니다.',
     brands: '이미그란 정',
   },
   {
@@ -1038,7 +1038,7 @@ export const MEDICATIONS: Medication[] = [
     category: '편두통',
     name: '에르고타민 (Ergotamine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 맥각 알칼로이드로 강력한 자궁 수축 및 태아 저산소증/사망을 유발할 수 있습니다.',
+    pregnancyNote: '❌ 절대 금기입니다. 맥각 알칼로이드로 강력한 자궁 수축과 태아 저산소증·사망을 유발할 수 있습니다.',
     brands: '크래밍 정',
   },
   {
@@ -1076,7 +1076,7 @@ export const MEDICATIONS: Medication[] = [
     category: '멀미',
     name: '스코폴라민 (Scopolamine 패치 등)',
     pregnancySafety: 'caution',
-    pregnancyNote: '항콜린제. 멀미 대체제로 고려될 수 있으나, 자간 발작 위험을 높이므로 중증 자간전증 환자는 절대 피해야 합니다.',
+    pregnancyNote: '항콜린제입니다. 멀미 대체제로 고려될 수 있으나, 자간 발작 위험을 높이므로 중증 자간전증 환자는 절대 피해야 합니다.',
     brands: '키미테 등',
   },
 
@@ -1088,7 +1088,7 @@ export const MEDICATIONS: Medication[] = [
     category: '고혈압',
     name: '라베탈롤 (Labetalol)',
     pregnancySafety: 'safe',
-    pregnancyNote: '임신 중 고혈압 1차 선택제. 자궁 태반 혈류 유지 이점이 있어 가장 선호됩니다. (경구용은 희귀의약품) 허가사항상 임신 초기 3개월에는 유익성이 위험성보다 클 때만 투여합니다.',
+    pregnancyNote: '임신 중 고혈압의 1차 선택제입니다. 자궁 태반 혈류를 유지하는 이점이 있어 가장 선호됩니다(경구용은 희귀의약품). 허가사항상 임신 초기 3개월에는 유익성이 위험성보다 클 때만 투여합니다.',
     brands: '라베신 주사, 일부 희귀의약품 경구제',
   },
   {
@@ -1106,7 +1106,7 @@ export const MEDICATIONS: Medication[] = [
     category: '고혈압',
     name: '니트로글리세린 (Nitroglycerin)',
     pregnancySafety: 'caution',
-    pregnancyNote: '자간전증이나 이뇨제로 조절되지 않는 폐부종과 관련된 고혈압에서 고려할 수 있는 정맥 주사제입니다. 자간전증 등 응급 상황에서는 라베탈롤 정맥 주사가 추천되며, 니트로글리세린도 사용할 수 있습니다.',
+    pregnancyNote: '자간전증이나 이뇨제로 조절되지 않는 폐부종과 관련된 고혈압에서 고려할 수 있는 정맥 주사제입니다. 자간전증 등 응급 상황에서는 라베탈롤 정맥 주사가 권장되며, 니트로글리세린도 사용할 수 있습니다.',
     brands: '니트로글리세린 주사',
   },
   {
@@ -1153,7 +1153,7 @@ export const MEDICATIONS: Medication[] = [
     category: '고혈압',
     name: '암로디핀 (Amlodipine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '칼슘 채널 차단제. 임신 중 데이터가 제한적이라, 다른 안전한 대체약이 없고 질환 자체가 모체와 태아에 큰 위험을 줄 때만 고려합니다. 염 종류에 따라 허가사항상 임부에게 투여하지 않는 제품이 있어 확인이 필요합니다. 기존 복용자가 안정적이면 임의로 중단하지 말고 전문가 상담 후 유지 여부를 결정합니다.',
+    pregnancyNote: '칼슘 채널 차단제입니다. 임신 중 데이터가 제한적이라, 다른 안전한 대체약이 없고 질환 자체가 모체와 태아에 큰 위험을 줄 때만 고려합니다. 염 종류에 따라 허가사항상 임부에게 투여하지 않는 제품이 있어 확인이 필요합니다. 기존 복용자가 안정적이면 임의로 중단하지 말고 전문가 상담 후 유지 여부를 결정합니다.',
     brands: '노바스크 정',
   },
   {
@@ -1180,7 +1180,7 @@ export const MEDICATIONS: Medication[] = [
     category: '고혈압',
     name: '니트로프루시드 (Nitroprusside)',
     pregnancySafety: 'caution',
-    pregnancyNote: '응급 고혈압 치료제. 태아 시안화물 중독 가능성이 있어 다른 약물에 반응 없는 응급 상황 시에만 단기간 사용합니다.',
+    pregnancyNote: '응급 고혈압 치료제입니다. 태아 시안화물 중독 가능성이 있어 다른 약물에 반응하지 않는 응급 상황에서만 단기간 사용합니다.',
     brands: '나이트로프루사이드 주사',
   },
 
@@ -1256,7 +1256,7 @@ export const MEDICATIONS: Medication[] = [
     category: '여드름',
     name: '벤조일 퍼옥사이드 / 아젤라산 (Benzoyl peroxide / Azelaic acid)',
     pregnancySafety: 'caution',
-    pregnancyNote: '벤조일 퍼옥사이드는 제한된 부위에 바를 때 태아 독성 보고가 없어 비교적 안전하나, 허가사항상 유익성이 클 때만 쓰고 임신 마지막 달에는 바르지 않습니다. 아젤라산은 동물실험에서 고용량 사용 시 태아 발달에 영향을 줄 가능성이 나타났습니다. 두 성분 모두 임부 대상 연구가 충분하지 않습니다.',
+    pregnancyNote: '벤조일 퍼옥사이드는 제한된 부위에 도포할 때 태아 독성 보고가 없어 비교적 안전하나, 허가사항상 유익성이 클 때만 쓰고 임신 마지막 달에는 사용하지 않습니다. 아젤라산은 동물실험에서 고용량 사용 시 태아 발달에 영향을 줄 가능성이 나타났습니다. 두 성분 모두 임부 대상 연구가 충분하지 않습니다.',
     brands: '벤작지, 아젤리아 크림',
   },
   {
@@ -1265,7 +1265,7 @@ export const MEDICATIONS: Medication[] = [
     category: '여드름',
     name: '아다팔렌 (Adapalene 국소 레티노이드)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 사용 금지. 피부 흡수 가능성이 있어 임신 중 바르는 레티노이드의 사용은 금지됩니다.',
+    pregnancyNote: '❌ 임신 중 사용하지 않습니다. 피부로 흡수될 가능성이 있어 레티노이드 외용제는 임신 중 사용이 금지됩니다.',
     brands: '디페린 겔, 에피듀오 겔',
   },
   {
@@ -1274,7 +1274,7 @@ export const MEDICATIONS: Medication[] = [
     category: '여드름',
     name: '이소트레티노인 (Isotretinoin 경구용 레티노이드)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 기형아 발생률이 무려 30%에 달하는 초고위험 약물입니다. 복용 최소 한 달 전부터 복용 종료 후 한 달까지 반드시 2가지 이상의 피임법을 병행해야 합니다.',
+    pregnancyNote: '❌ 절대 금기입니다. 기형아 발생률이 30%에 달하는 초고위험 약물입니다. 복용 최소 1개월 전부터 복용 종료 후 1개월까지 반드시 2가지 이상의 피임법을 병행해야 합니다.',
     brands: '로아큐탄, 이소티논',
   },
   {
@@ -1294,7 +1294,7 @@ export const MEDICATIONS: Medication[] = [
     category: '아토피피부염',
     name: '보습제 및 저역가 국소 스테로이드',
     pregnancySafety: 'safe',
-    pregnancyNote: '보습제를 우선 사용하고, 약물 요법으로는 저역가 국소 스테로이드가 1차 치료제로 권고됩니다. 넓은 부위에 바르거나 장기간 또는 고역가 제제를 사용하면 부작용 위험이 커질 수 있어, 전문가 판단에 따라 가장 낮은 유효 용량만 사용합니다. 데소니드 외용제는 DUR 임부금기 2등급이고, 피부에 바르는 히드로코르티손은 해당하지 않습니다.',
+    pregnancyNote: '보습제를 우선 사용하고, 약물 요법으로는 저역가 국소 스테로이드가 1차 치료제로 권고됩니다. 넓은 부위에 도포하거나 장기간 또는 고역가 제제를 사용하면 부작용 위험이 커질 수 있어, 전문가 판단에 따라 가장 낮은 유효 용량만 사용합니다. 데소니드 외용제는 DUR 임부금기 2등급이고, 히드로코르티손 외용제는 해당하지 않습니다.',
     brands: '락티케어, 데스오웬',
   },
   {
@@ -1330,7 +1330,7 @@ export const MEDICATIONS: Medication[] = [
     category: '아토피피부염',
     name: '국소 항생제 - 퓨시드산 / 무피로신 (Fusidic acid / Mupirocin)',
     pregnancySafety: 'caution',
-    pregnancyNote: '습진 부위의 세균 감염에 필요한 경우 사용할 수 있습니다. 다만 허가사항은 피부용 무피로신 연고를 임부에게 투여하지 않도록 하고, 바르는 퓨시드산은 유익성이 위험성보다 클 때만 쓰도록 하므로 의사·약사와 상의합니다.',
+    pregnancyNote: '습진 부위의 세균 감염에 필요한 경우 사용할 수 있습니다. 다만 허가사항은 피부용 무피로신 연고를 임부에게 투여하지 않도록 하고, 퓨시드산 외용제는 유익성이 위험성보다 클 때만 쓰도록 하므로 의사·약사와 상의합니다.',
     brands: '후시딘, 베아로반',
     formulation: '피부 외용',
   },
@@ -1359,7 +1359,7 @@ export const MEDICATIONS: Medication[] = [
     category: '아토피피부염',
     name: '전신 스테로이드 (Systemic Corticosteroids)',
     pregnancySafety: 'caution',
-    pregnancyNote: '1차 치료로 충분히 나아지지 않을 때의 2차 치료입니다. 필요한 경우에만 가능한 최소 용량으로 단기간 사용하며, 1삼분기에는 피하는 것이 좋습니다. 고용량이나 장기간 사용하면 구개열, 조기양막파열, 자궁내 성장제한, 태아 부신 기능 부전 등의 위험이 있습니다.',
+    pregnancyNote: '1차 치료로 충분히 나아지지 않을 때의 2차 치료입니다. 필요한 경우에만 가능한 한 최소 용량으로 단기간 사용하며, 1삼분기에는 피하는 것이 좋습니다. 고용량이나 장기간 사용하면 구개열, 조기양막파열, 자궁내 성장제한, 태아 부신 기능 부전 등의 위험이 있습니다.',
     brands: '소론도',
     indication: '아토피피부염',
   },
@@ -1416,7 +1416,7 @@ export const MEDICATIONS: Medication[] = [
     category: '건선',
     name: '아시트레틴 / 에트레티네이트 (Acitretin / Etretinate)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 임신 중 금기입니다. 심각한 선천 기형 발생률을 크게 높이며 체지방에 오래 남습니다. 임신 가능성이 있는 여성은 치료 전 4주부터 치료 중, 종료 후 최소 3년까지 효과적으로 피임합니다. 치료 중과 종료 후 2개월 동안은 술을 마시지 않습니다(체내에 오래 남는 물질로의 전환 촉진). 임신 예방 프로그램 대상 약입니다.',
+    pregnancyNote: '❌ 임신 중 금기입니다. 심각한 선천 기형 발생률을 크게 높이며 체지방에 장기간 잔류합니다. 임신 가능성이 있는 여성은 치료 전 4주부터 치료 중, 종료 후 최소 3년까지 효과적으로 피임합니다. 치료 중과 종료 후 2개월 동안은 음주하지 않습니다(체내에 장기간 잔류하는 물질로의 전환 촉진). 임신 예방 프로그램 대상 약입니다.',
     brands: '네오티가손',
   },
   {
@@ -1442,7 +1442,7 @@ export const MEDICATIONS: Medication[] = [
     category: '건선',
     name: '소라렌(Psoralen) 동반 자외선 A 치료 (PUVA)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 소라렌 약물을 동반한 PUVA 광선 치료는 임부에게 금기입니다.',
+    pregnancyNote: '❌ 절대 금기입니다. 소라렌을 병용하는 광화학요법(PUVA)은 임부에게 사용하지 않습니다.',
     brands: '소라렌 (옥소랄렌 등)',
   },
 
@@ -1522,7 +1522,7 @@ export const MEDICATIONS: Medication[] = [
   name: '아시클로버 / 발라시클로버 (Acyclovir / Valacyclovir)',
   pregnancySafety: 'caution',
   pregnancyNote:
-    '단순포진/대상포진 치료제. 아시클로버는 임신 중 사용 경험이 많고, 아시클로버 및 발라시클로버의 임신 1삼분기 노출에서 주요 선천 기형 위험 증가는 확인되지 않았습니다. 다만 임부 대상 무작위 대조 연구는 부족하므로, 활동성 단순포진이나 대상포진에서 임상적 유익성이 잠재적 위해성보다 크다고 판단되는 경우에 사용을 권고합니다.',
+    '단순포진·대상포진 치료제입니다. 아시클로버는 임신 중 사용 경험이 많고, 아시클로버 및 발라시클로버의 임신 1삼분기 노출에서 주요 선천 기형 위험 증가는 확인되지 않았습니다. 다만 임부 대상 무작위 대조 연구는 부족하므로, 활동성 단순포진이나 대상포진에서 임상적 유익성이 잠재적 위해성보다 크다고 판단되는 경우에 사용을 권고합니다.',
 },
 {
   id: '9-6',
@@ -1549,7 +1549,7 @@ export const MEDICATIONS: Medication[] = [
     category: '결핵/바이러스',
     name: '테노포비르 DF / 엠트리시타빈 복합제 (Tenofovir DF / Emtricitabine)',
     pregnancySafety: 'safe',
-    pregnancyNote: 'HIV 감염 임부의 치료에 우선적으로 고려될 수 있으며, 자료에서 전반적인 선천 기형 위험 증가는 관찰되지 않았습니다. HIV 감염 임부는 가능한 빨리 항레트로바이러스요법을 받고, 임신 중 치료를 중단하거나 미루지 않습니다. 약제 조합은 전문의가 정합니다.',
+    pregnancyNote: 'HIV 감염 임부의 치료에 우선적으로 고려될 수 있으며, 자료에서 전반적인 선천 기형 위험 증가는 관찰되지 않았습니다. HIV 감염 임부는 가능한 한 빨리 항레트로바이러스요법을 받고, 임신 중 치료를 중단하거나 미루지 않습니다. 약제 조합은 전문의가 정합니다.',
     brands: '트루바다',
     indication: 'HIV 감염',
   },
@@ -1596,7 +1596,7 @@ export const MEDICATIONS: Medication[] = [
   name: '클로로퀸 (Chloroquine)',
   pregnancySafety: 'caution',
   pregnancyNote:
-    '일부 허가사항에서는 임신 중 투여를 피할 것을 권고하지만, WHO와 CDC 등 국제 가이드라인에서는 Chloroquine 감수성 삼일열 말라리아 치료에 임신 중 사용 가능한 약물로 분류하고 있습니다. 적응증이 명확한 경우 전문가 판단 하에 사용합니다.',
+    '일부 허가사항에서는 임신 중 투여를 피할 것을 권고하지만, WHO와 CDC 등 국제 가이드라인에서는 클로로퀸 감수성 삼일열 말라리아 치료에 임신 중 사용 가능한 약물로 분류하고 있습니다. 적응증이 명확한 경우 전문가 판단 하에 사용합니다.',
 },
 {
   id: '9-10',
@@ -1650,7 +1650,7 @@ export const MEDICATIONS: Medication[] = [
   name: '경구용 플루코나졸 / 이트라코나졸 (Oral Fluconazole / Itraconazole)',
   pregnancySafety: 'avoid',
   pregnancyNote:
-    '❌ 전신 아졸계 항진균제는 태반을 통과하고 유산 및 선천 기형 위험을 높일 수 있어 임신 중 피합니다. 플루코나졸은 고용량 장기 투여뿐 아니라 임신 첫 3개월에 150mg을 한 번 복용한 경우에도 자연유산과 선천성 이상이 보고되었습니다. 투여 후 플루코나졸은 약 1개월, 이트라코나졸은 다음 생리까지 피임이 필요합니다.',
+    '❌ 전신 아졸계 항진균제는 태반을 통과하고 유산 및 선천 기형 위험을 높일 수 있어 임신 중 피합니다. 플루코나졸은 고용량 장기 투여뿐 아니라 임신 첫 3개월에 150mg을 1회 복용한 경우에도 자연유산과 선천성 이상이 보고되었습니다. 투여 후 플루코나졸은 약 1개월, 이트라코나졸은 다음 생리까지 피임이 필요합니다.',
 },
 {
   id: '9-22',
@@ -1713,7 +1713,7 @@ export const MEDICATIONS: Medication[] = [
     category: '항생제',
     name: '아미노글리코사이드 계열 - 겐타마이신 / 아미카신 / 토브라마이신 / 네오마이신 (Gentamicin / Amikacin / Tobramycin / Neomycin)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 태아 청신경 손상(청력 상실) 우려가 있어 응급 상황이 아니면 사용하지 않습니다. 다른 항생제에 반응하지 않는 중증 감염, 장알균 심내막염·패혈증 등에서만 예외적으로 쓰며 혈중 농도를 반드시 모니터링합니다. 안약·연고 등 국소제는 별도 카드를 확인하세요.',
+    pregnancyNote: '❌ 태아 청신경 손상(청력 상실) 우려가 있어 응급 상황이 아니면 사용하지 않습니다. 다른 항생제에 반응하지 않는 중증 감염, 장알균 심내막염·패혈증 등에서만 예외적으로 쓰며 혈중 농도를 반드시 모니터링합니다. 안약·연고 등 국소제는 별도 카드를 확인합니다.',
     brands: '겐타마이신 등',
     formulation: '전신 투여',
   },
@@ -1772,7 +1772,7 @@ export const MEDICATIONS: Medication[] = [
     category: '항생제',
     name: '플루오로퀴놀론 계열 - 시프로플록사신 / 레보플록사신 / 오플록사신 / 목시플록사신 (Ciprofloxacin / Levofloxacin / Ofloxacin / Moxifloxacin)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 원칙적 금기. 태아 연골 형성을 방해 및 손상시킬 수 있어 사용을 삼가야 합니다. 안약·귀약은 별도 카드를 확인하세요.',
+    pregnancyNote: '❌ 원칙적으로 금기입니다. 태아의 연골 형성을 방해하거나 손상시킬 수 있어 사용을 피해야 합니다. 안약·귀약은 별도 카드를 확인합니다.',
     brands: '사이프로바이, 레보플록사신 등',
     formulation: '전신 투여',
   },
@@ -1810,7 +1810,7 @@ export const MEDICATIONS: Medication[] = [
     category: '결핵/바이러스',
     name: '페길화 인터페론 알파 (PEG-IFN-α)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. B형간염 등에 사용되나 유산 및 기형 발생 가능성으로 임부 금기 성분입니다.',
+    pregnancyNote: '❌ 절대 금기입니다. B형간염 등에 사용되나, 유산과 기형 발생 가능성이 있는 임부 금기 성분입니다.',
     brands: '페가시스 등',
   },
 
@@ -1842,7 +1842,7 @@ export const MEDICATIONS: Medication[] = [
     category: '천식',
     name: '몬테루카스트 (Montelukast)',
     pregnancySafety: 'safe',
-    pregnancyNote: 'LTRAs 성분. 흡입 스테로이드(ICS) 단독으로 조절이 어려울 때 추가하는 보조 요법으로 비교적 안전합니다.',
+    pregnancyNote: '류코트리엔 수용체 길항제(LTRA)입니다. 흡입 스테로이드(ICS) 단독으로 조절이 어려울 때 추가하는 보조 요법으로 비교적 안전합니다.',
     brands: '싱귤레어 등',
   },
 
@@ -1862,7 +1862,7 @@ export const MEDICATIONS: Medication[] = [
     category: '천식',
     name: '전신 스테로이드 (Systemic Steroids)',
     pregnancySafety: 'caution',
-    pregnancyNote: '천식 급성 악화 시 산모 저산소증 예방을 위해 투여합니다. 다만 조기양막파열 및 자궁내 성장제한 위험이 있어 모니터링이 필요합니다.',
+    pregnancyNote: '천식 급성 악화 시 임부 저산소증 예방을 위해 투여합니다. 다만 조기양막파열 및 자궁내 성장제한 위험이 있어 모니터링이 필요합니다.',
     brands: '소론도 정/주사 등',
   },
   {
@@ -1932,13 +1932,13 @@ export const MEDICATIONS: Medication[] = [
   name: '클로르페니라민 (Chlorpheniramine)',
   pregnancySafety: 'safe',
   pregnancyNote:
-    '1세대 항히스타민제. 오랜 기간 사용되어 온 약물로 임신 중 사용 가능한 1세대 항히스타민제로 권장됩니다. 다만 졸음 및 진정 작용에 주의하며, 1회 2~6mg, 1일 2~4회, 하루 24mg을 초과하지 않습니다.',
+    '1세대 항히스타민제입니다. 오랜 기간 사용되어 온 약물로, 임신 중 사용 가능한 1세대 항히스타민제로 권장됩니다. 다만 졸음 및 진정 작용에 주의하며, 1회 2~6mg, 1일 2~4회, 하루 24mg을 초과하지 않습니다.',
 },
 {
   id: '10-2-nasal',
   source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 37 },
   category: '비염',
-  name: '부데소나이드 비강 스프레이 (Budesonide Nasal Spray)',
+  name: '부데소나이드 비강 분무제 (Budesonide Nasal Spray)',
   pregnancySafety: 'safe',
   pregnancyNote:
     '비강 스테로이드 중 임신 중 안전성 연구가 많은 성분입니다. 허가사항은 유익성이 위험성보다 클 때만 투여하도록 합니다. 임신 중에는 가장 낮은 유효 용량으로 사용하며, 과량·장기 사용은 피합니다.',
@@ -1947,7 +1947,7 @@ export const MEDICATIONS: Medication[] = [
   id: '10-3-nasal',
   source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 37 },
   category: '비염',
-  name: '시클레소나이드 / 모메타손 / 플루티카손 비강 스프레이 (Ciclesonide / Mometasone / Fluticasone Nasal Spray)',
+  name: '시클레소나이드 / 모메타손 / 플루티카손 비강 분무제 (Ciclesonide / Mometasone / Fluticasone Nasal Spray)',
   pregnancySafety: 'caution',
   pregnancyNote:
     '전신 흡수가 낮은 비강 국소 스테로이드입니다. 임신 전부터 비염이 잘 조절되고 있었다면 안전성이 충분히 알려진 다른 스테로이드로 반드시 변경할 필요는 없다는 권고가 있습니다. 다만 최소 유효 용량 원칙으로 사용합니다.',
@@ -1960,13 +1960,13 @@ export const MEDICATIONS: Medication[] = [
   name: '몬테루카스트 (Montelukast)',
   pregnancySafety: 'caution',
   pregnancyNote:
-    '류코트리엔 수용체 길항제. 사람에서 기형 위험 증가 근거는 없고 비교적 안심할 만한 결과가 있으나, 비강 내 스테로이드만큼 효과적이지는 않습니다. 임신 전 큰 효과를 보았거나, 비강 스테로이드 및 항히스타민제로 조절되지 않거나 부작용이 있을 때만 제한적으로 고려합니다.',
+    '류코트리엔 수용체 길항제(LTRA)입니다. 사람에서 기형 위험 증가 근거는 없고 비교적 안심할 만한 결과가 있으나, 비강 내 스테로이드만큼 효과적이지는 않습니다. 임신 전 큰 효과를 보았거나, 비강 스테로이드 및 항히스타민제로 조절되지 않거나 부작용이 있을 때만 제한적으로 고려합니다.',
 },
 {
   id: '10-9-nasal',
   source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #194 Azelastine', page: 589 },
   category: '비염',
-  name: '아젤라스틴 비강 스프레이 (Azelastine Nasal Spray)',
+  name: '아젤라스틴 비강 분무제 (Azelastine Nasal Spray)',
   pregnancySafety: 'caution',
   pregnancyNote:
     '비강 국소 사용 시 전신 흡수는 적을 것으로 예상되며 비교적 기형 위험을 높이지 않는 것으로 알려져 있습니다. 다만 동물실험에서 과량 전신투여 시 기형 발생 보고가 있어 권장 용량 범위에서 신중히 사용합니다.',
@@ -1977,19 +1977,19 @@ export const MEDICATIONS: Medication[] = [
   id: '10-10-nasal',
   source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 04 #206 Olopatadine', page: 605 },
   category: '비염',
-  name: '올로파타딘 비강 스프레이 (Olopatadine Nasal Spray)',
+  name: '올로파타딘 비강 분무제 (Olopatadine Nasal Spray)',
   pregnancySafety: 'caution',
   pregnancyNote:
-    '권장 용량 수준에서는 동물실험에서 기형 발생 위험이 확인되지 않았으나(초고용량에서는 구개열 관찰), 사람 대상 연구는 충분하지 않습니다. 다른 치료 옵션과 증상 정도를 고려해 전문가 판단 하에 신중히 사용합니다.',
+    '권장 용량 수준에서는 동물실험에서 기형 발생 위험이 확인되지 않았으나(초고용량에서는 구개열 관찰), 사람 대상 연구는 충분하지 않습니다. 다른 치료 방법과 증상 정도를 고려해 전문가 판단 하에 신중히 사용합니다.',
 },
 {
   id: '10-5-nasal',
   source: { document: 'MFDS 임부에 대한 의약품 적정사용 정보집(2025) 전문가용', part: 'PART 03 면역계', page: 38 },
   category: '비염',
-  name: '옥시메타졸린 / 자일로메타졸린 비강 스프레이 (Oxymetazoline / Xylometazoline Nasal Spray)',
+  name: '옥시메타졸린 / 자일로메타졸린 비강 분무제 (Oxymetazoline / Xylometazoline Nasal Spray)',
   pregnancySafety: 'caution',
   pregnancyNote:
-    '비충혈 완화용 비강 스프레이는 심한 코막힘을 일시적으로 완화하기 위해 매우 짧은 기간에만 사용합니다. 장기간 또는 정해진 횟수 이상 사용하지 않도록 교육이 필요하며, 보통 3일 이내 단기 사용만 권장됩니다.',
+    '비충혈 완화용 비강 분무제는 심한 코막힘을 일시적으로 완화하기 위해 매우 짧은 기간에만 사용합니다. 장기간 또는 정해진 횟수 이상 사용하지 않도록 교육이 필요하며, 보통 3일 이내 단기 사용만 권장됩니다.',
 },
   {
     id: '10-7',
@@ -2017,7 +2017,7 @@ export const MEDICATIONS: Medication[] = [
   name: '전신 스테로이드 (Systemic Corticosteroids)',
   pregnancySafety: 'caution',
   pregnancyNote:
-    '천식, 두드러기, 아토피피부염 등에서 증상이 조절되지 않을 때 간헐적으로 사용할 수 있으며, 매일 유지하는 용법은 중증 천식에서만 고려합니다. 질환 악화의 위험과 약물의 잠재적 발생 위험을 비교해 치료 여부를 결정하며, 가능한 최소 유효 용량과 기간으로 사용합니다.',
+    '천식, 두드러기, 아토피피부염 등에서 증상이 조절되지 않을 때 간헐적으로 사용할 수 있으며, 매일 유지하는 용법은 중증 천식에서만 고려합니다. 질환 악화의 위험과 약물의 잠재적 발생 위험을 비교해 치료 여부를 결정하며, 가능한 한 최소 유효 용량과 기간으로 사용합니다.',
 },
 {
   id: '10-12-ait',
@@ -2064,7 +2064,7 @@ export const MEDICATIONS: Medication[] = [
   name: '다나졸 (Danazol)',
   pregnancySafety: 'avoid',
   pregnancyNote:
-    '절대 금기. 태아의 남성화를 유발할 우려가 있어 임신 중 사용해서는 안 됩니다.',
+    '절대 금기입니다. 태아의 남성화를 유발할 우려가 있어 임신 중 사용해서는 안 됩니다.',
 },
   // --- 11. 혈액 및 체액 (MFDS 2025) ---
   // [1차 권고 - 가장 안전함]
@@ -2092,7 +2092,7 @@ export const MEDICATIONS: Medication[] = [
     category: '통증/진통',
     name: '저용량 아스피린 (Low-dose Aspirin)',
     pregnancySafety: 'safe',
-    pregnancyNote: '1일 100mg 이하 저용량은 비교적 안전한 것으로 여겨집니다. 자간전증 고위험 임부의 발생 위험을 낮추고, 유산·사산 과거력이 있는 항인지질항체 증후군 임부에서는 헤파린과 병용해 유산·사산 예방에 도움이 됩니다. 진통 목적이 아니며 처방에 따라 복용합니다. 먹는 아스피린은 DUR 임부금기 2등급이고, 허가사항은 3삼분기 투여를 금하므로 지속·중단 시점은 처방의와 정합니다.',
+    pregnancyNote: '1일 100mg 이하 저용량은 비교적 안전한 것으로 여겨집니다. 자간전증 고위험 임부의 발생 위험을 낮추고, 유산·사산 과거력이 있는 항인지질항체 증후군 임부에서는 헤파린과 병용해 유산·사산 예방에 도움이 됩니다. 진통 목적이 아니며 처방에 따라 복용합니다. 경구 아스피린은 DUR 임부금기 2등급이고, 허가사항은 3삼분기 투여를 금하므로 지속·중단 시점은 처방의와 정합니다.',
     brands: '아스피린프로텍트정 100mg',
     indication: '자간전증·항인지질항체 증후군의 유산 예방',
   },
@@ -2163,7 +2163,7 @@ export const MEDICATIONS: Medication[] = [
     category: '해열진통제',
     name: '아세트아미노펜 (Acetaminophen)',
     pregnancySafety: 'safe',
-    pregnancyNote: '1차 권장. 임신 중 어느 시기에 사용해도 주요 선천 기형 위험이 증가하지 않는 가장 안전한 해열진통제입니다. 필요할 때 최단 기간 동안 최소 유효용량으로 사용합니다.',
+    pregnancyNote: '1차로 권장됩니다. 임신 중 어느 시기에 사용해도 주요 선천 기형 위험이 증가하지 않는 가장 안전한 해열진통제입니다. 필요할 때 최단 기간 동안 최소 유효용량으로 사용합니다.',
     brands: '타이레놀, 펜잘500정, 펜잘8시간이알서방정',
   },
   {
@@ -2192,7 +2192,7 @@ export const MEDICATIONS: Medication[] = [
     category: '마약성진통제',
     name: '오피오이드 계열 약제 (Opioids)',
     pregnancySafety: 'caution',
-    pregnancyNote: '급성 통증에 필요하면 가장 낮은 유효용량으로 가능한 짧은 기간만 사용합니다. 만성 통증에는 사용을 피하거나 최소화합니다. 신생아 금단 증상과 임부 중독을 유발할 수 있고, 일부 연구에서 태아 신경계 기형과의 관련 가능성이 보고되었습니다. 이미 복용 중이라면 임의로 줄이거나 끊지 말고 전문가와 감량을 상의합니다. 트라마돌은 허가사항상 임부에게 투여하지 않습니다.',
+    pregnancyNote: '급성 통증에 필요하면 가장 낮은 유효용량으로 가능한 한 짧은 기간만 사용합니다. 만성 통증에는 사용을 피하거나 최소화합니다. 신생아 금단 증상과 임부 중독을 유발할 수 있고, 일부 연구에서 태아 신경계 기형과의 관련 가능성이 보고되었습니다. 이미 복용 중이라면 임의로 줄이거나 중단하지 말고 전문가와 감량을 상의합니다. 트라마돌은 허가사항상 임부에게 투여하지 않습니다.',
     brands: '트리돌(트라마돌), 옥시코돈 제제',
   },
 
@@ -2309,7 +2309,7 @@ export const MEDICATIONS: Medication[] = [
     category: '보조스테로이드',
     name: '메틸프레드니솔론 / 프레드니솔론 / 히드로코르티손 (Methylprednisolone / Prednisolone / Hydrocortisone)',
     pregnancySafety: 'caution',
-    pregnancyNote: '항암치료에 따른 구역·구토를 줄일 목적으로 스테로이드가 필요하면, 태반을 통과하는 덱사메타손 대신 태반 투과율이 낮은 이 약들을 고려합니다. 1삼분기 노출 시 구개열 위험 증가가 보고된 바 있으나 절대 위험은 낮습니다(0.2~0.4%). 유익성이 클 때만 가능한 가장 낮은 용량을 쓰고, 장기간 고용량 투여했다면 신생아의 부신 기능을 모니터링합니다.',
+    pregnancyNote: '항암치료에 따른 구역·구토를 줄일 목적으로 스테로이드가 필요하면, 태반을 통과하는 덱사메타손 대신 태반 투과율이 낮은 이 약들을 고려합니다. 1삼분기 노출 시 구개열 위험 증가가 보고된 바 있으나 절대 위험은 낮습니다(0.2~0.4%). 유익성이 클 때만 가능한 한 가장 낮은 용량을 쓰고, 장기간 고용량 투여했다면 신생아의 부신 기능을 모니터링합니다.',
     brands: '소론도, 메티솔 엠 등',
   },
   {
@@ -2396,7 +2396,7 @@ export const MEDICATIONS: Medication[] = [
     category: '흡연',
     name: '부프로피온 / 바레니클린 (Bupropion / Varenicline)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 금연 약물치료제. 부프로피온은 1삼분기 노출 시 심장 결함 증가가 보고되었으나 인과관계는 증명되지 않았고, 바레니클린은 통제된 연구가 부족하여 임신 중 권장되지 않습니다.',
+    pregnancyNote: '❌ 금연 약물치료제입니다. 부프로피온은 1삼분기 노출 시 심장 결함 증가가 보고되었으나 인과관계는 증명되지 않았고, 바레니클린은 통제된 연구가 부족하여 임신 중 권장되지 않습니다.',
     brands: '웰부트린, 챔픽스',
   },
 
@@ -2407,7 +2407,7 @@ export const MEDICATIONS: Medication[] = [
     category: '음주',
     name: '알코올 (Alcohol)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 절대 금기. 안전한 노출 수준은 없으며 태반을 자유롭게 통과하여 태아 알코올 스펙트럼 장애(FASD, 중추신경계 손상 및 안면 기형)를 유발합니다.',
+    pregnancyNote: '❌ 절대 금기입니다. 안전한 노출 수준은 없으며 태반을 자유롭게 통과하여 태아 알코올 스펙트럼 장애(FASD, 중추신경계 손상 및 안면 기형)를 유발합니다.',
     brands: '모든 종류의 술',
   },
 
@@ -2417,7 +2417,7 @@ export const MEDICATIONS: Medication[] = [
     category: '안과/한방/기타',
     name: '기타 보충제 (Herbal / Supplements)',
     pregnancySafety: 'caution',
-    pregnancyNote: '성분이 명확하지 않은 한약이나 고용량 건기식은 전문가 상담 없이 복용 주의.',
+    pregnancyNote: '성분이 명확하지 않은 한약이나 고용량 건강기능식품은 전문가 상담 없이 복용하지 않도록 주의합니다.',
     brands: '다양함',
   },
 
@@ -2440,7 +2440,7 @@ export const MEDICATIONS: Medication[] = [
     category: '면역/염증',
     name: '글루코코르티코이드 (Glucocorticoids)',
     pregnancySafety: 'caution',
-    pregnancyNote: '급성 악화 조절 등에 필요하면 유익성이 클 때만 가능한 가장 낮은 용량을 사용합니다. 1삼분기 투여 시 구개열 위험 증가가 보고되었으나 절대 위험은 낮습니다(0.2~0.4%). 조기양막파열, 자궁내 성장제한, 임신 고혈압·당뇨병 위험을 높일 수 있습니다. 고용량을 장기간 투여했다면 신생아의 부신 기능을 모니터링합니다. 복용 중이라면 임의로 중단하지 않습니다.',
+    pregnancyNote: '급성 악화 조절 등에 필요하면 유익성이 클 때만 가능한 한 가장 낮은 용량을 사용합니다. 1삼분기 투여 시 구개열 위험 증가가 보고되었으나 절대 위험은 낮습니다(0.2~0.4%). 조기양막파열, 자궁내 성장제한, 임신 고혈압·당뇨병 위험을 높일 수 있습니다. 고용량을 장기간 투여했다면 신생아의 부신 기능을 모니터링합니다. 복용 중이라면 임의로 중단하지 않습니다.',
     brands: '프레드니솔론, 소론도 등',
   },
   {
@@ -2467,7 +2467,7 @@ export const MEDICATIONS: Medication[] = [
     category: '면역/염증',
     name: '타크로리무스 (Tacrolimus)',
     pregnancySafety: 'caution',
-    pregnancyNote: '태반을 통과하며 임신에 미치는 영향에 대한 자료가 상대적으로 적습니다. 조기분만·저체중아·선천성 기형, 신생아 고칼륨혈증·신기능장애 위험이 있고, 임부의 혈당과 혈압을 모니터링합니다. 더 안전한 대체 치료가 없거나 유익성이 클 때만 투여하며, 임의로 중단하지 말고 처방의와 상의합니다. 연고는 별도 카드를 확인하세요.',
+    pregnancyNote: '태반을 통과하며 임신에 미치는 영향에 대한 자료가 상대적으로 적습니다. 조기분만·저체중아·선천성 기형, 신생아 고칼륨혈증·신기능장애 위험이 있고, 임부의 혈당과 혈압을 모니터링합니다. 더 안전한 대체 치료가 없거나 유익성이 클 때만 투여하며, 임의로 중단하지 말고 처방의와 상의합니다. 연고는 별도 카드를 확인합니다.',
     brands: '프로그랍',
     formulation: '경구·주사',
   },
@@ -2515,7 +2515,7 @@ export const MEDICATIONS: Medication[] = [
     category: '면역/염증',
     name: '레플루노마이드 (Leflunomide)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 임신 중이거나 임신 가능성이 있으면 투여하지 않습니다. 중단만으로는 충분하지 않습니다. 임신을 원하거나 월경이 지연되면 즉시 의사와 상의해 약물 제거과정을 거쳐야 하며, 제거과정 없이는 약이 빠지는 데 2년까지 걸릴 수 있습니다.',
+    pregnancyNote: '❌ 임신 중이거나 임신 가능성이 있으면 투여하지 않습니다. 중단만으로는 충분하지 않습니다. 임신을 원하거나 월경이 지연되면 즉시 의사와 상의해 약물 제거과정을 거쳐야 하며, 제거과정 없이는 약물이 체내에서 제거되는 데 2년까지 걸릴 수 있습니다.',
     brands: '아라바',
   },
   // --- 19. 일반의약품 성분 추가 (MFDS 2025, PART 04) ---
@@ -2525,7 +2525,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '알마게이트 (Almagate)',
     pregnancySafety: 'safe',
-    pregnancyNote: '알루미늄과 마그네슘이 든 제산제입니다. 임신 중 위험이 낮은 것으로 알려져 있으나, 고용량을 오래 복용하지 않습니다. 허가사항상 임신중독증 환자는 복용하지 않으며, 그 밖의 임부는 복용 전 의사·약사와 상의합니다.',
+    pregnancyNote: '알루미늄과 마그네슘이 든 제산제입니다. 임신 중 위험이 낮은 것으로 알려져 있으나, 고용량을 장기간 복용하지 않습니다. 허가사항상 임신중독증 환자는 복용하지 않으며, 그 밖의 임부는 복용 전 의사·약사와 상의합니다.',
     brands: '알마겔현탁액, 알드린정, 파티겔현탁액 등',
   },
   {
@@ -2534,7 +2534,7 @@ export const MEDICATIONS: Medication[] = [
     category: '속쓰림',
     name: '수산화알루미늄 (Aluminium hydroxide)',
     pregnancySafety: 'safe',
-    pregnancyNote: '알루미늄 제산제입니다. 일반적인 권장용량은 임신 중 사용할 수 있으나, 고용량은 피하고 오래 복용하지 않습니다. 허가사항에는 임부 관련 내용이 없습니다. 투석 중인 환자에게는 투여하지 않으며, 신장애가 있으면 장기투여 시 알루미늄 뇌증·골증 위험이 있어 신중히 투여합니다.',
+    pregnancyNote: '알루미늄 제산제입니다. 일반적인 권장용량은 임신 중 사용할 수 있으나, 고용량은 피하고 장기간 복용하지 않습니다. 허가사항에는 임부 관련 내용이 없습니다. 투석 중인 환자에게는 투여하지 않으며, 신장애가 있으면 장기투여 시 알루미늄 뇌증·골증 위험이 있어 신중히 투여합니다.',
     brands: '암포젤정, 게루삼엠정',
   },
   {
@@ -2552,7 +2552,7 @@ export const MEDICATIONS: Medication[] = [
     category: '순환기',
     name: '철-아세틸트랜스페린 (Iron-acetyl transferrin)',
     pregnancySafety: 'caution',
-    pregnancyNote: '철 결핍성 빈혈에 쓰는 철분제입니다. 허가사항에 임부 관련 내용이 없고, 임신 중 사용에 관한 정보도 확인되지 않습니다. 해롭다는 보고가 있어서가 아니라 자료가 없어 신중 사용으로 분류했습니다. 임신 중 철 결핍성 빈혈 치료에는 흡수가 좋은 2가 철 제제가 선호됩니다. 빈혈을 치료하지 않으면 임신 결과가 나빠질 위험이 커질 수 있으므로, 복용 중이라면 임의로 끊지 말고 의사·약사와 상의합니다.',
+    pregnancyNote: '철 결핍성 빈혈에 쓰는 철분제입니다. 허가사항에 임부 관련 내용이 없고, 임신 중 사용에 관한 정보도 확인되지 않습니다. 해롭다는 보고가 있어서가 아니라 자료가 없어 신중 사용으로 분류했습니다. 임신 중 철 결핍성 빈혈 치료에는 흡수가 좋은 2가 철 제제가 선호됩니다. 빈혈을 치료하지 않으면 임신 결과가 나빠질 위험이 커질 수 있으므로, 복용 중이라면 임의로 중단하지 말고 의사·약사와 상의합니다.',
     brands: '볼그레액, 볼그레캡슐',
   },
   {
@@ -2574,7 +2574,7 @@ export const MEDICATIONS: Medication[] = [
     formulation: '남성용 겔·크림·스프레이(9.6%)',
     indication: '남성 성기 촉각의 예민성 감소',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 남성의 성기 감각을 둔하게 하려고 바르는 국소마취제입니다. 허가사항상 상대방이 임신 중이면 사용하지 않습니다.',
+    pregnancyNote: '❌ 남성의 성기 감각을 둔화시킬 목적으로 도포하는 국소마취제입니다. 허가사항상 상대방이 임신 중이면 사용하지 않습니다.',
     brands: '파워겔, 로키겔, 피에스크림 등',
   },
   {
@@ -2584,7 +2584,7 @@ export const MEDICATIONS: Medication[] = [
     name: '세르타코나졸 (Sertaconazole)',
     formulation: '크림',
     pregnancySafety: 'caution',
-    pregnancyNote: '무좀 등 피부 진균증에 바르는 아졸계 항진균제입니다. 많이 발라도 혈장에서 검출되지 않았으나 임부 안전성이 확립되지 않아, 허가사항상 유익성이 위험성보다 클 때만 의사·약사의 판단에 따라 사용합니다. 랫트에게 고용량을 먹인 시험에서 새끼의 생존 수 감소와 사산 증가가 관찰되었습니다. 아졸계 항진균제는 클로트리마졸을 포함해 1삼분기에는 가급적 피하고, 필요하면 의사의 진단과 처방에 따릅니다. 새로 고른다면 임신 중 선호되는 클로트리마졸 외용제를 의사의 진단 하에 먼저 고려합니다.',
+    pregnancyNote: '무좀 등 피부 진균증에 쓰는 아졸계 항진균 외용제입니다. 다량 도포해도 혈장에서 검출되지 않았으나 임부 안전성이 확립되지 않아, 허가사항상 유익성이 위험성보다 클 때만 의사·약사의 판단에 따라 사용합니다. 랫트에게 고용량을 경구 투여한 시험에서 새끼의 생존 수 감소와 사산 증가가 관찰되었습니다. 아졸계 항진균제는 클로트리마졸을 포함해 1삼분기에는 가급적 피하고, 필요하면 의사의 진단과 처방에 따릅니다. 새로 고른다면 임신 중 선호되는 클로트리마졸 외용제를 의사의 진단 하에 먼저 고려합니다.',
     brands: '더모픽스크림',
   },
   {
@@ -2602,7 +2602,7 @@ export const MEDICATIONS: Medication[] = [
     category: '해열진통제',
     name: '덱시부프로펜 (Dexibuprofen)',
     pregnancySafety: 'caution',
-    pregnancyNote: '소염진통제(NSAID)입니다. 다른 소염진통제와 마찬가지로 임신 1삼분기 초반과 20주 이후에는 피하고, 그 사이 기간에만 최소 유효용량으로 단기간 고려합니다. 20주 이후에는 태아 신장 이상으로 양수과소증이 생길 수 있고, 임신 말기에는 태아의 동맥관이 일찍 닫힐 수 있습니다. 허가사항상 정제·캡슐은 임신 6개월 이상이면 투여하지 않고, 초기·중기에는 복용 전 의사·약사와 상의합니다. 시럽은 임신 중 투여하지 않는 것이 바람직하며, 말기에는 투여하지 않습니다. DUR 임부금기 2등급입니다. 해열·진통에는 아세트아미노펜을 먼저 고려합니다.',
+    pregnancyNote: '소염진통제(NSAID)입니다. 다른 소염진통제와 마찬가지로 임신 1삼분기 초반과 20주 이후에는 피하고, 그 사이 기간에만 최소 유효용량으로 단기간 고려합니다. 20주 이후에는 태아 신장 이상으로 양수과소증이 생길 수 있고, 임신 말기에는 태아의 동맥관이 조기에 폐쇄될 수 있습니다. 허가사항상 정제·캡슐은 임신 6개월 이상이면 투여하지 않고, 초기·중기에는 복용 전 의사·약사와 상의합니다. 시럽은 임신 중 투여하지 않는 것이 바람직하며, 말기에는 투여하지 않습니다. DUR 임부금기 2등급입니다. 해열·진통에는 아세트아미노펜을 먼저 고려합니다.',
     brands: '이지엔6프로연질캡슐, 맥시부펜시럽, 덱펜정 등',
   },
   {
@@ -2612,7 +2612,7 @@ export const MEDICATIONS: Medication[] = [
     name: '케토프로펜 (Ketoprofen)',
     formulation: '겔·카타플라스마·플라스타',
     pregnancySafety: 'caution',
-    pregnancyNote: '바르거나 붙이는 소염진통제입니다. 허가사항상 임신 6개월 이상이면 사용하지 않습니다. 그 전에도 임부 안전성이 확립되지 않아 사용 전 의사·약사와 상의하고, 많은 양을 쓰거나 넓은 부위에 오래 쓰지 않습니다. 열을 가하면 흡수가 늘 수 있습니다. 임신 후기에 경구·주사·직장으로 투여했을 때 태아 순환 이상과 신부전이 보고되었습니다. 주사제는 허가사항상 임부에게 투여하지 않습니다.',
+    pregnancyNote: '소염진통 외용제·첩부제입니다. 허가사항상 임신 6개월 이상이면 사용하지 않습니다. 그 전에도 임부 안전성이 확립되지 않아 사용 전 의사·약사와 상의하고, 다량 사용하거나 넓은 부위에 장기간 사용하지 않습니다. 열을 가하면 흡수가 증가할 수 있습니다. 임신 후기에 경구·주사·직장으로 투여했을 때 태아 순환 이상과 신부전이 보고되었습니다. 주사제는 허가사항상 임부에게 투여하지 않습니다.',
     brands: '케토톱플라스타, 케토톱겔, 케노펜플라스타 등',
   },
   {
@@ -2622,7 +2622,7 @@ export const MEDICATIONS: Medication[] = [
     name: '피록시캄 (Piroxicam)',
     formulation: '겔·패취·플라스타',
     pregnancySafety: 'caution',
-    pregnancyNote: '바르거나 붙이는 소염진통제입니다. 허가사항상 겔·패취는 임신 3삼분기에, 플라스타는 임신 6개월 이상이면 사용하지 않습니다. 출산 지연과 출혈, 태아 동맥관 조기 폐쇄, 신기능 저하로 인한 양수과소증 위험이 있습니다. 겔·패취는 1·2삼분기의 임부 연구가 없으므로 이 시기에도 사용 전 의사·약사와 상의합니다. 플라스타도 허가사항상 사용 전 상의합니다. 넓은 부위에 쓰거나 열을 가하면 흡수가 늘 수 있습니다. 먹는 약과 주사제는 허가사항상 임부에게 투여하지 않습니다.',
+    pregnancyNote: '소염진통 외용제·첩부제입니다. 허가사항상 겔·패취는 임신 3삼분기에, 플라스타는 임신 6개월 이상이면 사용하지 않습니다. 출산 지연과 출혈, 태아 동맥관 조기 폐쇄, 신기능 저하로 인한 양수과소증 위험이 있습니다. 겔·패취는 1·2삼분기의 임부 연구가 없으므로 이 시기에도 사용 전 의사·약사와 상의합니다. 플라스타도 허가사항상 사용 전 상의합니다. 넓은 부위에 사용하거나 열을 가하면 흡수가 증가할 수 있습니다. 경구제와 주사제는 허가사항상 임부에게 투여하지 않습니다.',
     brands: '트라스트패취, 트라스트겔, 로시덴겔 등',
   },
   {
@@ -2631,7 +2631,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '아세틸시스테인 (Acetylcysteine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '가래를 묽게 하는 약입니다. 태반을 통과하며 임부 연구가 부족해, 허가사항상 반드시 필요한 경우에만 투여합니다. 제한된 사례 보고에서는 임부나 태아의 부작용이 보고되지 않았으나, 자료가 부족해 태아 위험을 배제할 수 없습니다. 아세트아미노펜 중독의 해독에는 임신 중에도 사용할 수 있으며 정맥주사가 선호됩니다. 치료가 늦어지면 임부와 태아 모두 위험해질 수 있습니다. 캡슐은 가래약으로만 허가되어 있어 해독 목적으로 복용하지 않습니다.',
+    pregnancyNote: '가래를 묽게 하는 거담제입니다. 태반을 통과하며 임부 연구가 부족해, 허가사항상 반드시 필요한 경우에만 투여합니다. 제한된 사례 보고에서는 임부나 태아의 부작용이 보고되지 않았으나, 자료가 부족해 태아 위험을 배제할 수 없습니다. 아세트아미노펜 중독의 해독에는 임신 중에도 사용할 수 있으며 정맥주사가 선호됩니다. 치료가 늦어지면 임부와 태아 모두 위험해질 수 있습니다. 캡슐은 거담제로만 허가되어 있어 해독 목적으로 복용하지 않습니다.',
     brands: '뮤테란캡슐, 뮤코나액(흡입용), 세브론캡슐 등',
   },
   {
@@ -2641,7 +2641,7 @@ export const MEDICATIONS: Medication[] = [
     name: '벤지다민 (Benzydamine)',
     formulation: '가글·0.15% 스프레이·트로키',
     pregnancySafety: 'caution',
-    pregnancyNote: '입안과 목의 염증에 쓰는 소염제입니다. 단일 성분 제품은 DUR 임부금기 2등급이며 가글도 포함됩니다. 단일 성분 가글과 0.15% 스프레이의 허가사항에는 임부 관련 내용이 없고, 트로키와 복합 스프레이는 사용 전 상의하도록 합니다. 전신제제 기준으로는 임신 말기에 태아 동맥관이 일찍 닫힐 가능성이 있고, 동물실험에서 출산 지연과 태자 생존율 감소가 보고되었습니다. 꼭 필요한 경우에만 의사·약사와 상의해 사용하며, 0.3% 스프레이는 별도 카드를 확인하세요.',
+    pregnancyNote: '구강과 인후의 염증에 쓰는 소염제입니다. 단일 성분 제품은 DUR 임부금기 2등급이며 가글도 포함됩니다. 단일 성분 가글과 0.15% 스프레이의 허가사항에는 임부 관련 내용이 없고, 트로키와 복합 스프레이는 사용 전 상의하도록 합니다. 전신제제 기준으로는 임신 말기에 태아 동맥관이 조기에 폐쇄될 가능성이 있고, 동물실험에서 출산 지연과 태자 생존율 감소가 보고되었습니다. 꼭 필요한 경우에만 의사·약사와 상의해 사용하며, 0.3% 스프레이는 별도 카드를 확인합니다.',
     brands: '삼아탄툼액, 알보칠가글액, 트로앤텍트로키 등',
   },
   {
@@ -2651,7 +2651,7 @@ export const MEDICATIONS: Medication[] = [
     name: '벤지다민 (Benzydamine)',
     formulation: '0.3% 구강 스프레이',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 입안과 목의 염증에 뿌리는 소염제입니다. 0.3% 스프레이는 허가사항상 임부에게 사용하지 않습니다. DUR 임부금기 2등급이며, 동물생식실험에서 부작용이 관찰되었습니다.',
+    pregnancyNote: '❌ 구강과 인후의 염증에 쓰는 분무형 소염제입니다. 0.3% 스프레이는 허가사항상 임부에게 사용하지 않습니다. DUR 임부금기 2등급이며, 동물생식실험에서 부작용이 관찰되었습니다.',
     brands: '디프람스프레이0.3%',
   },
   {
@@ -2661,7 +2661,7 @@ export const MEDICATIONS: Medication[] = [
     name: '트라넥삼산 (Tranexamic acid)',
     indication: '기미',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 기미에 먹는 일반약 성분입니다. 태반을 통과하며, 기형·유산 위험을 평가할 만한 임부 자료가 없어 임신 중 사용이 권장되지 않습니다. 허가사항은 복용 전 의사·약사와 상의하도록 합니다. 기미 치료는 미룰 수 있으므로 임신 중에는 복용하지 않습니다. 출혈 때문에 처방받았다면 임의로 중단하지 말고 처방의와 상의합니다.',
+    pregnancyNote: '❌ 기미에 쓰는 경구 일반약 성분입니다. 태반을 통과하며, 기형·유산 위험을 평가할 만한 임부 자료가 없어 임신 중 사용이 권장되지 않습니다. 허가사항은 복용 전 의사·약사와 상의하도록 합니다. 기미 치료는 미룰 수 있으므로 임신 중에는 복용하지 않습니다. 출혈 때문에 처방받았다면 임의로 중단하지 말고 처방의와 상의합니다.',
     brands: '트란시노2정, 트랜미정, 더마화이트정',
   },
   {
@@ -2670,7 +2670,7 @@ export const MEDICATIONS: Medication[] = [
     category: '설사',
     name: '디옥타헤드랄스멕타이트 (Dioctahedral smectite)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 설사와 위·식도 통증에 쓰는 흡착제입니다. 허가사항상 임부나 임신 가능성이 있는 여성은 복용하지 않습니다. DUR 임부금기 2등급입니다. 몸에 흡수되지 않지만 제품에 납이 들어 있을 가능성이 있어 임신 중에는 사용하지 않습니다.',
+    pregnancyNote: '❌ 설사와 위·식도 통증에 쓰는 흡착제입니다. 허가사항상 임부나 임신 가능성이 있는 여성은 복용하지 않습니다. DUR 임부금기 2등급입니다. 체내에 흡수되지 않지만 제품에 납이 들어 있을 가능성이 있어 임신 중에는 사용하지 않습니다.',
     brands: '포타겔현탁액, 스타빅현탁액, 슈멕톤현탁액 등',
   },
   {
@@ -2688,7 +2688,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '암브록솔 (Ambroxol)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 가래약입니다. 허가사항상 임신 중 투여가 권장되지 않으며, 특히 임신 초기 3개월 이내에는 투여하지 않습니다. 태반을 통과합니다. 동물실험과 임신 28주 이후의 사용 경험에서 해로운 영향의 증거는 없었으나, 태아 위험을 판단할 자료가 부족합니다.',
+    pregnancyNote: '❌ 거담제입니다. 허가사항상 임신 중 투여가 권장되지 않으며, 특히 임신 초기 3개월 이내에는 투여하지 않습니다. 태반을 통과합니다. 동물실험과 임신 28주 이후의 사용 경험에서 해로운 영향의 증거는 없었으나, 태아 위험을 판단할 자료가 부족합니다.',
     brands: '뮤코펙트정, 록솔정, 뮤코테라트로키제 등',
   },
   {
@@ -2697,7 +2697,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '브롬헥신 (Bromhexine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 가래약입니다. 임부에게 투여한 자료가 제한적이어서 허가사항상 임신 중 투여가 권장되지 않으며, 특히 임신 초기 3개월 이내에는 투여하지 않습니다. 동물실험에서 생식독성은 관찰되지 않았습니다. 종합감기약에도 들어 있으며, 이런 복합제의 허가사항은 복용 전 의사·약사와 상의하도록 합니다. 함께 든 성분도 확인합니다.',
+    pregnancyNote: '❌ 거담제입니다. 임부에게 투여한 자료가 제한적이어서 허가사항상 임신 중 투여가 권장되지 않으며, 특히 임신 초기 3개월 이내에는 투여하지 않습니다. 동물실험에서 생식독성은 관찰되지 않았습니다. 종합감기약에도 들어 있으며, 이런 복합제의 허가사항은 복용 전 의사·약사와 상의하도록 합니다. 함께 든 성분도 확인합니다.',
     brands: '뮤코졸정, 신일브롬헥신염산염정',
   },
   {
@@ -2706,7 +2706,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '에르도스테인 (Erdosteine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 가래약입니다. 임신 중 안전성이 확립되지 않아, 허가사항상 임부나 임신 가능성이 있는 여성에게 투여하지 않는 것이 바람직합니다. 동물실험에서 수태나 태자 발육에 해로운 영향은 발견되지 않았습니다.',
+    pregnancyNote: '❌ 거담제입니다. 임신 중 안전성이 확립되지 않아, 허가사항상 임부나 임신 가능성이 있는 여성에게 투여하지 않는 것이 바람직합니다. 동물실험에서 수태나 태자 발육에 해로운 영향은 발견되지 않았습니다.',
     brands: '엘도스캡슐, 엘도랄정, 엘뮤코정 등',
   },
   {
@@ -2715,7 +2715,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '구아이페네신 (Guaifenesin)',
     pregnancySafety: 'caution',
-    pregnancyNote: '가래약입니다. 국내용 제품은 모두 다른 성분이 함께 든 복합제입니다. 임부는 복용 전 의사·약사와 상의하며, 덱스트로메토르판과의 복합제는 신중히 투여합니다. 기형 위험을 크게 높이지는 않을 것으로 보지만, 일부 연구에서 증가 가능성이 제기되었습니다(MotherToBaby, 2024). DUR 임부금기 2등급인 조합이 많으므로 제품별 표시와 함께 든 성분을 확인합니다.',
+    pregnancyNote: '거담제입니다. 국내용 제품은 모두 다른 성분이 함께 든 복합제입니다. 임부는 복용 전 의사·약사와 상의하며, 덱스트로메토르판과의 복합제는 신중히 투여합니다. 기형 위험을 크게 높이지는 않을 것으로 보지만, 일부 연구에서 증가 가능성이 제기되었습니다(MotherToBaby, 2024). DUR 임부금기 2등급인 조합이 많으므로 제품별 표시와 함께 든 성분을 확인합니다.',
     brands: '판콜에스내복액, 콜대원콜드시럽 등',
   },
   {
@@ -2724,7 +2724,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '메틸에페드린 (Methylephedrine)',
     pregnancySafety: 'caution',
-    pregnancyNote: '기침·가래·천식에 쓰는 성분입니다. 국내용 먹는 약은 모두 복합제입니다. 임부는 복용 전 의사·약사와 상의합니다. 임신 초기에 모르고 복용한 282명을 본 국내 연구(2010)에서는 임신 결과와 주요 기형에 차이가 없었습니다. 다만 복용 기간이 대부분 짧아(중앙값 3일) 오래 복용해도 된다는 근거는 아닙니다. DUR 임부금기 2등급인 조합이 많고, 허가사항에서 임부 복용을 금지한 제품도 있어 제품별로 확인합니다.',
+    pregnancyNote: '기침·가래·천식에 쓰는 성분입니다. 국내용 경구제는 모두 복합제입니다. 임부는 복용 전 의사·약사와 상의합니다. 임신인 줄 모르고 초기에 복용한 282명을 조사한 국내 연구(2010)에서는 임신 결과와 주요 기형에 차이가 없었습니다. 다만 복용 기간이 대부분 짧아(중앙값 3일) 장기간 복용해도 된다는 근거는 아닙니다. DUR 임부금기 2등급인 조합이 많고, 허가사항에서 임부 복용을 금지한 제품도 있어 제품별로 확인합니다.',
     brands: '판콜에스내복액, 판피린큐액 등',
   },
   {
@@ -2733,7 +2733,7 @@ export const MEDICATIONS: Medication[] = [
     category: '감기',
     name: '레보클로페라스틴 (Levocloperastine)',
     pregnancySafety: 'avoid',
-    pregnancyNote: '❌ 기침약입니다. 허가사항상 일반적으로 임신 중에는 사용하지 않습니다. 임신 첫 달에는 투여하지 않는 것이 권장되고, 임신 후기에는 의사의 지시로 필요할 때만 투여합니다. 최기형성과 태자독성을 확인한 동물실험이 없습니다. 종합감기약에 든 클로페라스틴염산염은 정보집에 따로 설명이 없어 이 등급을 그대로 적용하지 않으며, 해당 제품은 복용 전 의사·약사와 상의합니다.',
+    pregnancyNote: '❌ 진해제입니다. 허가사항상 일반적으로 임신 중에는 사용하지 않습니다. 임신 첫 달에는 투여하지 않는 것이 권장되고, 임신 후기에는 의사의 지시로 필요할 때만 투여합니다. 최기형성과 태자독성을 확인한 동물실험이 없습니다. 종합감기약에 든 클로페라스틴염산염은 정보집에 따로 설명이 없어 이 등급을 그대로 적용하지 않으며, 해당 제품은 복용 전 의사·약사와 상의합니다.',
     brands: '프리비투스현탁액',
   },
   {

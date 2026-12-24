@@ -5,6 +5,8 @@
  * 화면에는 나오지 않는다. 카드 name 에 없는 key 는 쓸모가 없으므로 테스트가 막는다.
  */
 export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  // --- 제형을 부르는 다른 말 ---
+  '비강 분무제': ['비강 스프레이', '코 스프레이'],
   // --- 공식 한글 표기가 카드 표기와 다른 성분 ---
   'Glibenclamide': ['글리벤클라미드'],
   'Metoclopramide': ['메토클로프라미드'],

@@ -14,8 +14,11 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                 </h2>
                 <p className="text-slate-500 text-xl font-medium max-w-2xl mx-auto leading-relaxed">
                   약국 상담에서 바로 찾아보는 임부·수유부 의약품 안전정보입니다.
-                  임부는 식약처 2025 전문가용 자료, 수유부는 식약처 자료와 LactMed를 바탕으로 정리했습니다.
                 </p>
+                <ul className="mt-5 inline-block list-disc pl-5 space-y-1 text-left text-sm font-medium text-slate-500 marker:text-slate-400">
+                  <li>임부: 식약처 2025 전문가용 자료</li>
+                  <li>수유부: 식약처 자료, LactMed</li>
+                </ul>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-5xl px-4">
