@@ -1,5 +1,6 @@
 import { Baby, Heart, Glasses, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import { Feedback } from './Feedback';
 export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lactation') => void }) {
   return (<motion.div
               key="landing"
@@ -58,6 +59,10 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                   <h3 className="text-2xl font-bold text-slate-500 mb-3">노인(Geriatric)</h3>
                   <p className="mt-auto pt-3 text-emerald-700 font-bold text-sm uppercase tracking-wider">Coming soon</p>
                 </div>
+              </div>
+
+              <div className="mt-16">
+                <Feedback />
               </div>
             </motion.div>);
 }

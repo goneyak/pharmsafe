@@ -110,6 +110,6 @@ npm run build
 
 ## Privacy and license
 
-PharmSafe is designed for reference lookup without requiring a patient profile or patient-record database. Vercel Analytics is used for traffic monitoring.
+PharmSafe is designed for reference lookup without requiring a patient profile or patient-record database. Vercel Analytics is used for traffic monitoring. Messages sent through the feedback form are delivered to the maintainer by email through [Web3Forms](https://web3forms.com); the form asks users not to include patient information.
 
 Application code is licensed under the [MIT License](LICENSE). Third-party clinical reference materials remain subject to their respective rights and terms.
