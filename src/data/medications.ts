@@ -18,7 +18,7 @@ export interface Medication {
   name: string;
   pregnancySafety: SafetyLevel;
   pregnancyNote: string;
-  /** 수유부 정보 자리. 현재 앱 범위 밖이라 비워 둔다. */
+  /** 쓰지 않는다. 수유부 정보는 lactation.ts 에 따로 둔다. */
   lactationSafety?: SafetyLevel;
   lactationNote?: string;
   /** 대표 상품명. 비강 스프레이·생물학적 제제 등 일부 레코드에는 없다. */

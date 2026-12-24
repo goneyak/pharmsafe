@@ -15,4 +15,4 @@ npm run build
 npx tsx scripts/validate-data.ts
 ```
 
-The validator reports source-page coverage and checks structural consistency, conflicting classifications and the lactation release boundary. Clinical evidence review is described in the [data model and quality controls](../docs/data-model.md).
+The validator reports source-page coverage and checks structural consistency, conflicting classifications, the lactation dataset and the lactation product table. Clinical evidence review is described in the [data model and quality controls](../docs/data-model.md).

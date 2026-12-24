@@ -13,8 +13,8 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                   누구를 위한 <br /><span className="text-blue-600">상담인가요?</span>
                 </h2>
                 <p className="text-slate-500 text-xl font-medium max-w-2xl mx-auto leading-relaxed">
-                  MFDS 2025 전문가용 자료를 약국 상담 흐름에 맞게 재구성한 quick-reference MVP입니다.
-                  현재는 임부 상담 범위를 우선 제공하며, 수유부 데이터는 별도 검증 후 확장 중입니다.
+                  약국 상담에서 바로 찾아보는 임부·수유부 의약품 안전정보입니다.
+                  임부는 식약처 2025 전문가용 자료, 수유부는 LactMed와 국내 허가사항을 바탕으로 정리했습니다.
                 </p>
               </div>
 
@@ -42,9 +42,6 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                   </div>
                   <h3 className="text-2xl font-bold text-slate-800 mb-3">수유부(Lactation)</h3>
                   <p className="text-slate-500 font-medium leading-relaxed">모유 이행성 및 <br />영아의 안전을 고려한 지침</p>
-                  <div className="mt-4 inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-pink-600">
-                    In Progress
-                  </div>
                   <div className="mt-6 flex items-center gap-1 text-pink-600 font-bold text-sm uppercase tracking-wider">
                     가이드 보기 <ChevronRight size={16} />
                   </div>

@@ -5,6 +5,8 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 ## Data sources in the application
 
 - [Pregnancy records and Medication interface](../src/data/medications.ts)
+- [Lactation records and LactationRecord interface](../src/data/lactation.ts), checked by a [separate validator](../src/domain/lactation-validation.ts)
+- [Lactation product table](../src/data/lactation-products.ts), which maps domestic non-prescription product names to lactation cards for [search](../src/domain/lactation-search.ts)
 - [Category taxonomy](../src/data/categories.ts)
 - [Category guidance](../src/data/clinical-guides.ts)
 - [Structural validator](../src/domain/medication-validation.ts) and [validation entry point](../scripts/validate-data.ts)
@@ -27,10 +29,10 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 | source.document | string | If source exists | Reference document name |
 | source.part | string | No | Section or entry locator; product names and check date for product labels |
 | source.page | number | No | Positive integer page locator |
-| lactationSafety | SafetyLevel | No | Reserved for lactation information |
-| lactationNote | string | No | Reserved for lactation information |
+| lactationSafety | SafetyLevel | No | Not used; lactation information has its own dataset |
+| lactationNote | string | No | Not used; lactation information has its own dataset |
 
-`SafetyLevel` is the union `safe`, `caution`, and `avoid`, displayed as 우선 고려, 신중 사용, and 회피 권고. These categories summarize information for lookup; they do not establish safety for an individual patient.
+`SafetyLevel` is the union `safe`, `caution`, and `avoid`, displayed as 우선 고려, 신중 사용, and 회피 권고. These categories summarize information for lookup; they do not establish safety for an individual patient. Lactation records add `ungraded`, displayed as 등급 없음, for ingredients that LactMed, the MFDS breastfeeding guide and the WHO recommendations (2002) do not cover; it means no information, not low or high risk.
 
 `PermitLabel` is shorthand for the inline union `contraindicated`, `cautious`, and `noRestriction`. Missing regulatory information does not mean that no restrictions apply.
 
@@ -62,7 +64,7 @@ The category guidance text is stored separately in `clinical-guides.ts` and rend
 
 ## Implemented validation
 
-Run `npm test` from the repository root to execute dataset validation and 38 unit tests.
+Run `npm test` from the repository root to execute dataset validation and 102 unit tests.
 
 | Control | Current behaviour |
 | --- | --- |
@@ -76,10 +78,12 @@ Run `npm test` from the repository root to execute dataset validation and 38 uni
 | Context differentiation | Warns if both records contain a differing indication, formulation or dose-context value; otherwise fails on the conflict |
 | Source metadata | Validates document name, optional section and positive integer page |
 | Citation coverage | Counts records with valid source-page metadata and warns when incomplete |
-| Lactation boundary | Rejects lactation fields in pregnancy records and scans source files for string references to the lactation draft |
+| Lactation boundary | Rejects lactation fields in pregnancy records and scans source files for string references to an old draft file |
+| Lactation records | Checks identifiers, names, safety and label values, product codes, sources (required for a graded record, not allowed for an ungraded one; the WHO source is allowed only without LactMed and the MFDS guide), dose ranges and that every map category has records |
+| Lactation product table | Checks that every linked card exists and rejects malformed lines, blank values and repeated ingredients, products or compositions |
 | Empty dataset | Fails on an empty dataset |
 
-These controls check software and record structure. They do not validate the clinical statements against their references, verify browser navigation, or establish that differing context fields explain different classifications. The lactation source scan is not a complete module-graph or bundle audit.
+These controls check software and record structure. They do not validate the clinical statements against their references, verify browser navigation, establish that differing context fields explain different classifications, or confirm that each product is linked to the right ingredients. The lactation source scan is not a complete module-graph or bundle audit.
 
 ## Clinical evidence quality
 

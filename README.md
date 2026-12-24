@@ -1,6 +1,6 @@
 # PharmSafe
 
-**A pharmacist-facing medication safety reference for pregnancy counselling.**
+**A pharmacist-facing medication safety reference for pregnancy and breastfeeding counselling.**
 
 [Live application](https://pharmsafe.vercel.app) · [Clinical references](references/README.md) · [CI workflow](.github/workflows/ci.yml)
 
@@ -14,14 +14,14 @@ Pregnancy counselling requires pharmacists to find relevant ingredients, interpr
 
 ## Product
 
-The current MVP focuses on pregnancy medication information.
+The application covers pregnancy and breastfeeding (lactation) medication information.
 
 - Keyword search by medication name or representative brand name.
 - Symptom- and condition-based navigation through a category map.
 - Structured medication cards with counselling summaries and simplified safety categories.
 - Source-page or product-label references where recorded, with an explicit warning for cards lacking any source attribution.
 
-Lactation information is outside the current application scope; the interface provides a coming-soon page.
+The lactation guide summarises LactMed® records in Korean and shows domestic (South Korean) product labelling next to each safety category. The categories follow LactMed and the MFDS breastfeeding guide; domestic labelling is displayed separately and does not change the category. Ingredients that neither source covers are graded from the WHO recommendations on breastfeeding and maternal medication (2002) when these list them, and are otherwise shown as ungraded (등급 없음) with their domestic labelling only.
 
 ![Medication lookup interface](docs/screenshot-main.png)
 
@@ -54,16 +54,20 @@ flowchart TD
 
 ## Dataset and engineering verification
 
-The primary reference is the Korean Ministry of Food and Drug Safety (MFDS), [*임부에 대한 의약품 적정사용 정보집 (전문가용)*](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673), 2025 (expert reference on appropriate medication use during pregnancy).
+The primary reference for pregnancy is the Korean Ministry of Food and Drug Safety (MFDS), [*임부에 대한 의약품 적정사용 정보집 (전문가용)*](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673), 2025 (expert reference on appropriate medication use during pregnancy).
+
+The lactation records draw on the [Drugs and Lactation Database (LactMed®)](https://www.ncbi.nlm.nih.gov/books/NBK501922/), courtesy of the U.S. National Library of Medicine, together with MFDS product labelling, the MFDS breastfeeding guide and, for four vitamins, [*Breastfeeding and maternal medication*](https://iris.who.int/handle/10665/62435) (WHO, 2002). They are Korean summaries and may not reflect the most current LactMed data. NLM and the authors and reviewers of LactMed assume no liability for errors in translation and do not endorse this application.
 
 | Engineering evidence | Current scope |
 | --- | --- |
-| Medication dataset | 284 information cards, rather than 284 unique ingredients |
-| Search tests | 20 unit tests |
-| Validation tests | 18 unit tests |
+| Pregnancy dataset | 284 information cards, rather than 284 unique ingredients |
+| Lactation dataset | 142 ingredient cards, nine of them ungraded; 7,373 domestic non-prescription product names mapped to them for search |
+| Search tests | 54 unit tests |
+| Validation tests | 43 unit tests |
+| Navigation tests | 5 unit tests |
 | Continuous integration | TypeScript checking, dataset validation, unit tests and production build |
 
-The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. It also checks the pregnancy dataset and scans application source for references to the lactation draft.
+The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. Pregnancy records, lactation records and the lactation product table are checked separately.
 
 Source-page attribution is recorded for 275 of 284 cards; six more cite domestic product labels without page numbers. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 
