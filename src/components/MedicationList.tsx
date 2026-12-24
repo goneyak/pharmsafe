@@ -1,16 +1,21 @@
 import { Info, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { Medication } from '../data/medications';
+import type { MedicationProduct } from '../domain/medication-products';
 import { CLINICAL_GUIDES } from '../data/clinical-guides';
 import { MedicationCard } from './MedicationCard';
+import { MedicationProducts } from './MedicationProducts';
 
 interface Props {
   filteredMedications: readonly Medication[];
+  /** 제품명으로 걸린 복합 일반약 */
+  products: readonly MedicationProduct[];
+  searchQuery: string;
   selectedCategory: string;
   onReset: () => void;
 }
 
-export function MedicationList({ filteredMedications, selectedCategory, onReset }: Props) {
+export function MedicationList({ filteredMedications, products, searchQuery, selectedCategory, onReset }: Props) {
   return (
 <section className="space-y-6">
                 <div className="flex items-center gap-3 px-2">
@@ -18,6 +23,9 @@ export function MedicationList({ filteredMedications, selectedCategory, onReset 
                   <span className="text-xs font-bold text-slate-500">검색 결과 {filteredMedications.length}건</span>
                   <div className="h-0.5 flex-grow bg-slate-200 rounded-full" />
                 </div>
+
+                {/* 검색어가 바뀌면 펼친 목록을 다시 접는다. */}
+                <MedicationProducts key={searchQuery} products={products} />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {selectedCategory !== '전체' && CLINICAL_GUIDES[selectedCategory] && (
@@ -54,8 +62,8 @@ export function MedicationList({ filteredMedications, selectedCategory, onReset 
                     <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
                       <Search className="text-slate-300" size={32} />
                     </div>
-                    <p className="text-xl font-black text-slate-800 tracking-tight">검색 결과가 없습니다.</p>
-                    <p className="text-slate-400 font-medium mt-1">다른 키워드나 메뉴를 이용해 보세요.</p>
+                    <p className="text-xl font-black text-slate-800 tracking-tight">{products.length > 0 ? (selectedCategory === '전체' ? '카드가 없는 제품입니다.' : '이 분류에는 해당 성분의 카드가 없습니다.') : '검색 결과가 없습니다.'}</p>
+                    {products.length === 0 && <p className="text-slate-400 font-medium mt-1">다른 키워드나 메뉴를 이용해 보세요.</p>}
                     <button 
                       onClick={onReset}
                       className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-full text-xs font-bold uppercase tracking-widest"

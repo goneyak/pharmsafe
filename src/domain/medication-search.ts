@@ -4,7 +4,7 @@ import { SEARCH_ALIASES } from '../data/search-aliases';
 
 // Canonical Unicode composition supports Korean input without discarding
 // punctuation or dose/formulation distinctions.
-function normalizeSearchText(value: string): string {
+export function normalizeSearchText(value: string): string {
   return value.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase();
 }
 
@@ -23,11 +23,11 @@ const ALIASES = Object.entries(SEARCH_ALIASES).map(([term, aliases]) => ({
 // Single characters would match too many aliases to be useful.
 const MIN_ALIAS_QUERY_LENGTH = 2;
 
-export function searchMedications(
-  medications: readonly Medication[],
+export function searchMedications<T extends Pick<Medication, 'name' | 'brands' | 'category'>>(
+  medications: readonly T[],
   query: string,
   category: string,
-): Medication[] {
+): T[] {
   const normalized = normalizeSearchText(query);
   const children = Object.prototype.hasOwnProperty.call(CATEGORY_PARENTS, category)
     ? CATEGORY_PARENTS[category]
