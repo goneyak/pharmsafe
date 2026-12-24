@@ -1,5 +1,7 @@
 import { ArrowLeft, Pill, Stethoscope } from 'lucide-react';
-export function Header({ mode, onBack }: { mode: 'landing' | 'pregnancy' | 'lactation'; onBack: () => void }) {
+import type { Mode } from '../domain/route';
+
+export function Header({ mode, onBack }: { mode: Mode; onBack: () => void }) {
   return (<header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">

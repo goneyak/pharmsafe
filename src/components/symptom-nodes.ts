@@ -6,6 +6,13 @@ export type NodeIcon = ComponentType<SVGProps<SVGSVGElement> & { size?: number |
 export interface MapNode { id: string; label: string; icon: NodeIcon; x: number; y: number }
 export interface MapSubNode { id: string; label: string; icon: NodeIcon }
 
+/** 세부 분류까지 포함해, 그 분류가 속한 펼칠 수 있는 상위 분류. 없으면 null. */
+export function findParent(subNodes: Readonly<Record<string, readonly MapSubNode[]>>, category: string): string | null {
+  const parent = Object.entries(subNodes)
+    .find(([id, subs]) => id === category || subs.some(sub => sub.id === category));
+  return parent ? parent[0] : null;
+}
+
 export const SYMPTOM_NODES: MapNode[] = [
   { id: '소화기', label: '소화기 질환', icon: CustomIcons.Stomach, x: 0, y: -180 },
   { id: '피부계', label: '피부 질환', icon: CustomIcons.Skin, x: 90, y: -156 },
