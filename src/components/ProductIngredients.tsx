@@ -15,7 +15,7 @@ export interface ProductRow {
 }
 
 /** 제품명으로 찾았을 때 그 제품의 성분을 보여준다. 카드가 없는 성분은 아래 카드 목록에 나오지 않으므로 따로 적는다. */
-export function ProductIngredients({ rows, tone, maxMissing = Infinity }: { rows: readonly ProductRow[]; tone: keyof typeof TONE; maxMissing?: number }) {
+export function ProductIngredients({ rows, tone, maxMissing = Infinity, note }: { rows: readonly ProductRow[]; tone: keyof typeof TONE; maxMissing?: number; note?: string }) {
   const [expanded, setExpanded] = useState(false);
   if (rows.length === 0) return null;
 
@@ -45,6 +45,7 @@ export function ProductIngredients({ rows, tone, maxMissing = Infinity }: { rows
           {rows.length - MAX_PRODUCTS}개 제품 더 보기
         </button>
       )}
+      {note && <p className="mt-2 text-xs font-medium text-slate-500 break-keep">{note}</p>}
     </div>
   );
 }
