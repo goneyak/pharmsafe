@@ -1,4 +1,3 @@
-import { searchMedications } from './domain/medication-search';
 import { sortBySafety } from './domain/safety-order';
 /**
  * @license
@@ -12,6 +11,7 @@ import { LandingPage } from './components/LandingPage';
 import { LactationPage } from './components/LactationPage';
 import { motion, AnimatePresence } from 'motion/react';
 import { MEDICATIONS } from './data/medications';
+import { COLD_INGREDIENT_CARDS, COLD_PRODUCT_LINES } from './data/medication-products';
 import { MedicationSearch } from './components/MedicationSearch';
 import { CategoryFilter } from './components/CategoryFilter';
 import { CounselingTip } from './components/CounselingTip';
@@ -20,10 +20,12 @@ import { SymptomMap } from './components/SymptomMap';
 import { findParent, SUB_NODES, SYMPTOM_NODES } from './components/symptom-nodes';
 import { useExpandedParent, useRoute } from './components/use-route';
 import { CATEGORY_LEAVES } from './data/categories';
+import { createMedicationSearch, parseMedicationProducts } from './domain/medication-products';
 import { ALL_CATEGORIES } from './domain/route';
 
 // 카드는 우선 고려 → 신중 사용 → 회피 권고 순서로 보인다.
 const SORTED_MEDICATIONS = sortBySafety(MEDICATIONS, medication => medication.pregnancySafety);
+const search = createMedicationSearch(SORTED_MEDICATIONS, parseMedicationProducts(COLD_PRODUCT_LINES), COLD_INGREDIENT_CARDS);
 
 const CATEGORIES = [...new Set([ALL_CATEGORIES, ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES])];
 
@@ -38,7 +40,7 @@ export default function App() {
   const selectedCategory = CATEGORIES.includes(route.category) ? route.category : ALL_CATEGORIES;
   const setSelectedCategory = (category: string) => navigate({ mode, category });
 
-  const filteredMedications = useMemo(() => searchMedications(SORTED_MEDICATIONS, searchQuery, selectedCategory), [searchQuery, selectedCategory]);
+  const found = useMemo(() => search(searchQuery, selectedCategory), [searchQuery, selectedCategory]);
   const searching = searchQuery.trim() !== '';
 
   function resetFilters() {
@@ -51,7 +53,7 @@ export default function App() {
   const symptomMap = <SymptomMap key="map" selectedCategory={selectedCategory} expandedParent={expandedParent} viewMode={viewMode} setSelectedCategory={setSelectedCategory} setExpandedParent={setExpandedParent} setViewMode={setViewMode} />;
   const tip = <CounselingTip key="tip" />;
   const filter = <CategoryFilter key="filter" selectedCategory={selectedCategory} categories={CATEGORIES} searching={searching} onCategoryChange={setSelectedCategory} />;
-  const results = <MedicationList key="results" filteredMedications={filteredMedications} selectedCategory={selectedCategory} onReset={resetFilters} />;
+  const results = <MedicationList key="results" filteredMedications={found.records} products={found.products} searchQuery={searchQuery} selectedCategory={selectedCategory} onReset={resetFilters} />;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 overflow-x-hidden">
