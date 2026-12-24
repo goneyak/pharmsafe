@@ -44,7 +44,7 @@ The search function normalizes Unicode to NFC, trims and collapses whitespace, a
 
 ## Current dataset and presentation
 
-The reviewed pregnancy dataset contains 282 records.
+The reviewed pregnancy dataset contains 284 records.
 
 | Optional field | Records containing the field |
 | --- | ---: |
@@ -85,7 +85,7 @@ These controls check software and record structure. They do not validate the cli
 
 The primary reference is the [MFDS 2025 expert guide on appropriate medication use during pregnancy](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673). Clinical summaries and domestic regulatory labels answer different questions and must be reviewed separately.
 
-The dataset validation output reports source-page metadata for 273 of 282 records (96.8%). Six of the remaining 9 records cite domestic product labels, which have no page numbers, and three have no source attribution. None of the 9 use the `safe` category. Source attribution is not independently confirmed by the structural checks.
+The dataset validation output reports source-page metadata for 275 of 284 records (96.8%). Six of the remaining 9 records cite domestic product labels, which have no page numbers, and three have no source attribution. None of the 9 use the `safe` category. Source attribution is not independently confirmed by the structural checks.
 
 The earlier clinical-data audit also identified:
 

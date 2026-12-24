@@ -42,10 +42,11 @@ test('validation reports broken lines', () => {
 });
 
 test('ingredients that only look alike are not linked to a card', () => {
-  for (const ingredient of ['에페드린', '메틸에페드린', '클로페라스틴', '덱스클로르페니라민', '페니라민', '브롬페니라민']) {
+  for (const ingredient of ['에페드린', '클로페라스틴', '덱스클로르페니라민', '페니라민', '브롬페니라민']) {
     assert.ok(COLD_PRODUCT_LINES.includes(ingredient), ingredient);
     assert.ok(!Object.hasOwn(COLD_INGREDIENT_CARDS, ingredient), ingredient);
   }
+  assert.notEqual(COLD_INGREDIENT_CARDS['메틸에페드린'], COLD_INGREDIENT_CARDS['슈도에페드린']);
 });
 
 test('every linked ingredient is named on its card', () => {

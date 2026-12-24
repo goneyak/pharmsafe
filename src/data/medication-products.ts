@@ -20,6 +20,8 @@ export const COLD_INGREDIENT_CARDS: Readonly<Record<string, string>> = {
   독시라민: '6-slp-1',
   피리독신: '5-1-1',
   생강: '5-1-1',
+  구아이페네신: '10-guaifenesin',
+  메틸에페드린: '10-methylephedrine',
 };
 
 /**
