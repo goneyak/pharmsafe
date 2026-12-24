@@ -31,7 +31,7 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                     <Baby size={54} className="text-blue-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-slate-800 mb-3">임부(Pregnancy)</h3>
-                  <p className="text-slate-500 font-medium leading-relaxed">태아의 발달 단계와 <br />산모의 건강을 고려한 지침</p>
+                  <p className="text-slate-500 font-medium leading-relaxed">태아의 발달 단계와 <br />임부의 건강을 고려한 지침</p>
                   <div className="mt-6 flex items-center gap-1 text-blue-600 font-bold text-sm uppercase tracking-wider">
                     가이드 보기 <ChevronRight size={16} />
                   </div>

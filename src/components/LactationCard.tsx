@@ -1,23 +1,25 @@
 import { forwardRef } from 'react';
 import { Info, Pill } from 'lucide-react';
 import { motion } from 'motion/react';
-import { GUIDE_SOURCE, PERMIT_CHECKED, WHO_SOURCE, type LactationPermit, type LactationRecord } from '../data/lactation';
+import { GUIDE_SOURCE, PERMIT_CHECKED, WHO_SOURCE, type LactationRecord, type LactationSafety } from '../data/lactation';
 import { SafetyBadge } from './SafetyBadge';
 
 /** 상대 영아 용량(RID)의 일반적 우려 기준(%). 막대의 오른쪽 끝이다. */
 const CONCERN_LEVEL = 10;
 
-const PERMIT_COLOR: Record<LactationPermit['level'], string> = {
-  prohibited: 'text-rose-600',
-  consult: 'text-slate-700',
-  allowed: 'text-emerald-700',
-  none: 'text-slate-500',
+/** 등급이 뜻하는 답. 허가사항 문구와 달라도 카드의 결론은 이 한 줄이다. */
+const ANSWER: Record<LactationSafety, { text: string; color: string }> = {
+  safe: { text: '수유하면서 사용할 수 있습니다.', color: 'text-emerald-700' },
+  caution: { text: '아래 주의점을 확인하고 결정합니다.', color: 'text-amber-700' },
+  avoid: { text: '수유 중에는 피하는 것을 권합니다.', color: 'text-rose-600' },
+  ungraded: { text: '판단할 자료가 없습니다.', color: 'text-slate-700' },
 };
 
 const linkClass = 'underline decoration-slate-300 underline-offset-2 hover:text-pink-600';
 
 // Forward the DOM ref for AnimatePresence popLayout.
 export const LactationCard = forwardRef<HTMLDivElement, { med: LactationRecord }>(function LactationCard({ med }, ref) {
+  const answer = ANSWER[med.safety];
   const [, koName, enName] = med.name.match(/^([^(]+?)\s*\(([^)]+)\)$/) ?? [null, med.name, ''];
 
   return (
@@ -55,21 +57,13 @@ export const LactationCard = forwardRef<HTMLDivElement, { med: LactationRecord }
         <div className="relative bg-slate-50/80 rounded-2xl p-4 border border-slate-100 flex gap-3 overflow-hidden">
           <div className="absolute top-0 left-0 w-1 h-full bg-pink-400/20" />
           <Info className="w-4 h-4 text-pink-500 shrink-0 mt-0.5" />
-          <p className="text-[13px] font-bold text-slate-600 leading-relaxed pr-1">{med.note}</p>
+          <div className="space-y-1 pr-1">
+            <p className={`text-[15px] font-black leading-snug ${answer.color}`}>{answer.text}</p>
+            <p className="text-[13px] font-bold text-slate-600 leading-relaxed">{med.note}</p>
+          </div>
         </div>
 
         <dl className="space-y-3 text-[12px] font-bold">
-          <div>
-            <dt className="text-[11px] text-slate-500 mb-1">국내 허가사항 (수유부)</dt>
-            {med.permits.length === 0 && <dd className="text-slate-500">해당 없음 (의약품이 아님)</dd>}
-            {med.permits.map(permit => (
-              <dd key={permit.product.itemSeq} className="flex items-baseline justify-between gap-3 leading-relaxed">
-                <span className="text-slate-500">{permit.scope}</span>
-                <span className={`shrink-0 max-w-[55%] text-right ${PERMIT_COLOR[permit.level]}`}>{permit.text}</span>
-              </dd>
-            ))}
-          </div>
-
           <div className="flex items-baseline justify-between gap-3">
             <dt className="text-[11px] text-slate-500 shrink-0">식약처 길잡이</dt>
             <dd className={`text-right ${!med.guide ? 'text-slate-500' : med.guide.verdict === '사용 가능' ? 'text-emerald-700' : 'text-amber-700'}`}>
@@ -99,6 +93,18 @@ export const LactationCard = forwardRef<HTMLDivElement, { med: LactationRecord }
               <dd className="text-slate-700 text-right">{med.alternatives}</dd>
             </div>
           )}
+
+          {/* 색은 등급에만 쓴다. 허가사항까지 빨간색이면 등급과 반대되는 답처럼 보인다. */}
+          <div className="border-t border-slate-100 pt-3">
+            <dt className="text-[11px] text-slate-500 mb-1">참고: 국내 허가사항 (등급에 반영 안 함)</dt>
+            {med.permits.length === 0 && <dd className="text-slate-500">해당 없음 (의약품이 아님)</dd>}
+            {med.permits.map(permit => (
+              <dd key={permit.product.itemSeq} className="flex items-baseline justify-between gap-3 leading-relaxed">
+                <span className="text-slate-500">{permit.scope}</span>
+                <span className="shrink-0 max-w-[55%] text-right text-slate-700">{permit.text}</span>
+              </dd>
+            ))}
+          </div>
         </dl>
 
         <p className="text-[10px] text-slate-500 font-bold tracking-tight leading-relaxed">
