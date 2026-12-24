@@ -21,7 +21,7 @@ The application covers pregnancy and breastfeeding (lactation) medication inform
 - Structured medication cards with counselling summaries and simplified safety categories.
 - Source-page or product-label references where recorded, with an explicit warning for cards lacking any source attribution.
 
-The lactation guide summarises LactMed® records in Korean and shows domestic (South Korean) product labelling next to each safety category. The categories follow LactMed and the MFDS breastfeeding guide; domestic labelling is displayed separately and does not change the category. Ingredients that neither source covers are graded from the WHO recommendations on breastfeeding and maternal medication (2002) when these list them, and are otherwise shown as ungraded (등급 없음) with their domestic labelling only.
+The lactation guide summarises LactMed® records in Korean and shows domestic (South Korean) product labelling next to each safety category. The categories follow two MFDS sources, the breastfeeding-caution list in its drug utilization review (DUR) data and the breastfeeding guide, together with LactMed; domestic labelling is displayed separately and does not change the category. Ingredients that none of these covers are graded from the WHO recommendations on breastfeeding and maternal medication (2002) when these list them, and are otherwise shown as ungraded (등급 없음) with their domestic labelling only.
 
 ![Medication lookup interface](docs/screenshot-main.png)
 
@@ -56,7 +56,7 @@ flowchart TD
 
 The primary reference for pregnancy is the Korean Ministry of Food and Drug Safety (MFDS), [*임부에 대한 의약품 적정사용 정보집 (전문가용)*](https://www.mfds.go.kr/brd/m_218/view.do?seq=33673), 2025 (expert reference on appropriate medication use during pregnancy).
 
-The lactation records draw on the [Drugs and Lactation Database (LactMed®)](https://www.ncbi.nlm.nih.gov/books/NBK501922/), courtesy of the U.S. National Library of Medicine, together with MFDS product labelling, the MFDS breastfeeding guide and, for four vitamins, [*Breastfeeding and maternal medication*](https://iris.who.int/handle/10665/62435) (WHO, 2002). They are Korean summaries and may not reflect the most current LactMed data. NLM and the authors and reviewers of LactMed assume no liability for errors in translation and do not endorse this application.
+The lactation records draw on the [Drugs and Lactation Database (LactMed®)](https://www.ncbi.nlm.nih.gov/books/NBK501922/), courtesy of the U.S. National Library of Medicine, together with MFDS product labelling, the MFDS [DUR breastfeeding-caution list](https://nedrug.mfds.go.kr/pbp/CCBAJ01), the MFDS breastfeeding guide and, for four vitamins, [*Breastfeeding and maternal medication*](https://iris.who.int/handle/10665/62435) (WHO, 2002). They are Korean summaries and may not reflect the most current LactMed data. NLM and the authors and reviewers of LactMed assume no liability for errors in translation and do not endorse this application.
 
 | Engineering evidence | Current scope |
 | --- | --- |

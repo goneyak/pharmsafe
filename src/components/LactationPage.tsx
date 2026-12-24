@@ -103,7 +103,7 @@ export default function LactationPage({ category, onCategoryChange }: { category
         <MedicationSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} tone="pink" />
         {/* 우선 고려 카드에도 허가사항은 금지로 나오는 경우가 많아, 둘의 기준이 다르다는 것을 먼저 알린다. */}
         <p className="px-6 text-sm font-medium text-slate-600 leading-relaxed">
-          <b className="font-bold text-slate-800">등급은 LactMed와 식약처 길잡이 기준입니다.</b> 둘 다 없는 성분만 WHO 자료(2002년)로 판단합니다. 국내 허가사항은 등급에 반영하지 않고 카드에 따로 표시합니다.
+          <b className="font-bold text-slate-800">등급은 식약처 자료(DUR 수유부주의, 길잡이)와 LactMed 기준입니다.</b> 모두 없는 성분만 WHO 자료(2002년)로 판단합니다. 국내 허가사항은 등급에 반영하지 않고 카드에 따로 표시합니다.
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export default function LactationPage({ category, onCategoryChange }: { category
           영어 원문을 한국어로 옮겨 요약한 것으로, 최신 원문과 다를 수 있습니다. 번역 오류에 대해 미국 국립의학도서관(NLM)과 LactMed 저자·검토자는 책임지지 않으며, 이 앱을 보증하지 않습니다. LactMed는 미국 보건복지부의 등록상표입니다.
         </p>
         <p>
-          그 밖의 자료: 식품의약품안전처 의약품 제품 허가정보 · 식품의약품안전처·한국의약품안전관리원 「수유부 의약품 안전사용 길잡이」 · WHO 「Breastfeeding and maternal medication」(2002) · 2025 한국인 영양소 섭취기준 · 우려 기준 10%:{' '}
+          그 밖의 자료: 식품의약품안전처 의약품 제품 허가정보 · 식품의약품안전처·한국의약품안전관리원 「수유부 의약품 안전사용 길잡이」 · 의약품안전나라 DUR 수유부주의 목록(2026-12-24 조회) · WHO 「Breastfeeding and maternal medication」(2002) · 2025 한국인 영양소 섭취기준 · 우려 기준 10%:{' '}
           <a className="underline underline-offset-2 hover:text-pink-600" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4657301/" target="_blank" rel="noreferrer">
             Aust Prescr 2015;38:156-159
           </a>

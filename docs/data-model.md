@@ -32,7 +32,7 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 | lactationSafety | SafetyLevel | No | Not used; lactation information has its own dataset |
 | lactationNote | string | No | Not used; lactation information has its own dataset |
 
-`SafetyLevel` is the union `safe`, `caution`, and `avoid`, displayed as 우선 고려, 신중 사용, and 회피 권고. These categories summarize information for lookup; they do not establish safety for an individual patient. Lactation records add `ungraded`, displayed as 등급 없음, for ingredients that LactMed, the MFDS breastfeeding guide and the WHO recommendations (2002) do not cover; it means no information, not low or high risk.
+`SafetyLevel` is the union `safe`, `caution`, and `avoid`, displayed as 우선 고려, 신중 사용, and 회피 권고. These categories summarize information for lookup; they do not establish safety for an individual patient. Lactation records add `ungraded`, displayed as 등급 없음, for ingredients that LactMed, the MFDS breastfeeding guide, the MFDS DUR breastfeeding-caution list and the WHO recommendations (2002) do not cover; it means no information, not low or high risk.
 
 `PermitLabel` is shorthand for the inline union `contraindicated`, `cautious`, and `noRestriction`. Missing regulatory information does not mean that no restrictions apply.
 
