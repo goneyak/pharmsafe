@@ -5,8 +5,18 @@ import { MEDICATIONS } from '../src/data/medications';
 import { COLD_INGREDIENT_CARDS, COLD_PRODUCT_LINES } from '../src/data/medication-products';
 import { parseMedicationProducts, validateMedicationProducts } from '../src/domain/medication-products';
 import { validateMedications } from '../src/domain/medication-validation';
+import { LACTATION_NODES, LACTATION_SUB_NODES } from '../src/components/lactation-nodes';
+import { LACTATION_RECORDS } from '../src/data/lactation';
+import { LACTATION_PRODUCT_LINES } from '../src/data/lactation-products';
+import { parseLactationProducts, validateLactationProducts } from '../src/domain/lactation-search';
+import { validateLactation } from '../src/domain/lactation-validation';
 
 const { errors, warnings, cited, total } = validateMedications(MEDICATIONS);
+const lactation = validateLactation(LACTATION_RECORDS, {
+  categories: LACTATION_NODES.map(node => node.id),
+  subCategories: Object.fromEntries(Object.entries(LACTATION_SUB_NODES).map(([id, subs]) => [id, subs.map(sub => sub.id)])),
+});
+errors.push(...lactation.errors, ...validateLactationProducts(LACTATION_PRODUCT_LINES, new Set(LACTATION_RECORDS.map(({ id }) => id))));
 
 errors.push(...validateMedicationProducts(COLD_PRODUCT_LINES, COLD_INGREDIENT_CARDS, new Set(MEDICATIONS.map(({ id }) => id))));
 
@@ -26,6 +36,7 @@ function scan(dir: string) {
 scan(fileURLToPath(new URL('../src/', import.meta.url)));
 console.log(`Records: ${total}; source pages: ${cited}/${total}`);
 console.log(`Cold products: ${parseMedicationProducts(COLD_PRODUCT_LINES).length}`);
+console.log(`Lactation records: ${lactation.total}; products: ${parseLactationProducts(LACTATION_PRODUCT_LINES).length}`);
 for (const warning of warnings) console.warn(`WARNING: ${warning}`);
 for (const error of errors) console.error(`ERROR: ${error}`);
 if (errors.length) process.exitCode = 1;

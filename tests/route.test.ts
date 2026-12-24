@@ -2,12 +2,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ALL_CATEGORIES, formatRoute, LANDING, nextSteps, parseRoute } from '../src/domain/route';
 import { CATEGORY_LEAVES } from '../src/data/categories';
+import { LACTATION_NODES, LACTATION_SUB_NODES } from '../src/components/lactation-nodes';
 import { findParent, SUB_NODES, SYMPTOM_NODES } from '../src/components/symptom-nodes';
 
+const subIds = (nodes: typeof SUB_NODES) => Object.values(nodes).flatMap(subs => subs.map(sub => sub.id));
+
 test('every category survives a round trip through the address', () => {
-  const subIds = Object.values(SUB_NODES).flatMap(subs => subs.map(sub => sub.id));
-  for (const category of [ALL_CATEGORIES, ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES, ...subIds]) {
-    assert.deepEqual(parseRoute(formatRoute({ mode: 'pregnancy', category })), { mode: 'pregnancy', category });
+  const categories = {
+    pregnancy: [ALL_CATEGORIES, ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES, ...subIds(SUB_NODES)],
+    lactation: [ALL_CATEGORIES, ...LACTATION_NODES.map(node => node.id), ...subIds(LACTATION_SUB_NODES)],
+  } as const;
+  for (const mode of ['pregnancy', 'lactation'] as const) {
+    for (const category of categories[mode]) {
+      assert.deepEqual(parseRoute(formatRoute({ mode, category })), { mode, category });
+    }
   }
 });
 
@@ -27,8 +35,9 @@ test('steps count from the landing page, and stay unknown when it was never visi
   assert.equal(nextSteps('pregnancy', undefined), undefined);
 });
 
-test('the parent of a sub category is found', () => {
+test('the parent of a sub category is found on both maps', () => {
   assert.equal(findParent(SUB_NODES, '입덧'), '소화기');
   assert.equal(findParent(SUB_NODES, '소화기'), '소화기');
   assert.equal(findParent(SUB_NODES, '면역/염증'), null);
+  assert.equal(findParent(LACTATION_SUB_NODES, '코막힘'), '감기');
 });

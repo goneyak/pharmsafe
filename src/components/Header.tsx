@@ -17,7 +17,7 @@ export function Header({ mode, onBack }: { mode: Mode; onBack: () => void }) {
               <Pill className="text-white w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold tracking-tight text-slate-800">
-              PharmSafe <span className="text-blue-600 font-medium text-sm">
+              PharmSafe <span className={`${mode === 'lactation' ? 'text-pink-600' : 'text-blue-600'} font-medium text-sm`}>
                 {mode === 'pregnancy' ? '임부 가이드' : mode === 'lactation' ? '수유부 가이드' : ''}
               </span>
             </h1>
