@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const MAX_PRODUCTS = 3;
-const TONE = { blue: 'text-blue-700', pink: 'text-pink-700' };
+const TONE = { blue: 'text-blue-700', pink: 'text-pink-700', green: 'text-emerald-700' };
 
 export interface ProductRow {
   key: string;

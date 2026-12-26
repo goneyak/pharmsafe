@@ -22,8 +22,9 @@ import { CATEGORY_LEAVES } from './data/categories';
 import { createMedicationSearch, parseMedicationProducts } from './domain/medication-products';
 import { ALL_CATEGORIES } from './domain/route';
 
-// 수유부 화면은 들어갈 때 불러온다. 임부만 보는 사용자는 수유부 자료를 받지 않는다.
+// 수유부·노인 화면은 들어갈 때 불러온다. 임부만 보는 사용자는 그 자료를 받지 않는다.
 const LactationPage = lazy(() => import('./components/LactationPage'));
+const SeniorPage = lazy(() => import('./components/SeniorPage'));
 
 // 카드는 우선 고려 → 신중 사용 → 회피 권고 순서로 보인다.
 const SORTED_MEDICATIONS = sortBySafety(MEDICATIONS, medication => medication.pregnancySafety);
@@ -88,6 +89,8 @@ export default function App() {
             <LandingPage key="landing" onSelect={next => { setSearchQuery(''); setExpandedParent(null); navigate({ mode: next, category: ALL_CATEGORIES }); }} />
           ) : mode === 'lactation' ? (
             <Suspense key="lactation" fallback={null}><LactationPage category={route.category} onCategoryChange={setSelectedCategory} /></Suspense>
+          ) : mode === 'geriatric' ? (
+            <Suspense key="geriatric" fallback={null}><SeniorPage category={route.category} onCategoryChange={setSelectedCategory} /></Suspense>
           ) : (
             <motion.div
               key="guide"

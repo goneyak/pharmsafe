@@ -1,6 +1,14 @@
 import { ArrowLeft, Pill, Stethoscope } from 'lucide-react';
 import type { Mode } from '../domain/route';
 
+/** 화면 이름과 색. 첫 화면에는 이름을 붙이지 않는다. */
+const GUIDE: Record<Mode, { label: string; color: string }> = {
+  landing: { label: '', color: '' },
+  pregnancy: { label: '임부 가이드', color: 'text-blue-600' },
+  lactation: { label: '수유부 가이드', color: 'text-pink-600' },
+  geriatric: { label: '노인 가이드', color: 'text-emerald-700' },
+};
+
 export function Header({ mode, onBack }: { mode: Mode; onBack: () => void }) {
   return (<header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -17,8 +25,8 @@ export function Header({ mode, onBack }: { mode: Mode; onBack: () => void }) {
               <Pill className="text-white w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold tracking-tight text-slate-800">
-              PharmSafe <span className={`${mode === 'lactation' ? 'text-pink-600' : 'text-blue-600'} font-medium text-sm`}>
-                {mode === 'pregnancy' ? '임부 가이드' : mode === 'lactation' ? '수유부 가이드' : ''}
+              PharmSafe <span className={`${GUIDE[mode].color} font-medium text-sm`}>
+                {GUIDE[mode].label}
               </span>
             </h1>
           </div>

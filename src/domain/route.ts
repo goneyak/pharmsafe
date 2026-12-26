@@ -1,4 +1,4 @@
-export type Mode = 'landing' | 'pregnancy' | 'lactation';
+export type Mode = 'landing' | 'pregnancy' | 'lactation' | 'geriatric';
 
 export interface Route {
   mode: Mode;
@@ -11,7 +11,7 @@ export const LANDING: Route = { mode: 'landing', category: ALL_CATEGORIES };
 /** 주소 뒤쪽(#pregnancy/감기)을 화면으로 읽는다. 모르는 주소는 첫 화면으로 본다. */
 export function parseRoute(hash: string): Route {
   const [mode, category = ''] = hash.replace(/^#/, '').split('/');
-  if (mode !== 'pregnancy' && mode !== 'lactation') return LANDING;
+  if (mode !== 'pregnancy' && mode !== 'lactation' && mode !== 'geriatric') return LANDING;
   try {
     return { mode, category: decodeURIComponent(category) || ALL_CATEGORIES };
   } catch {

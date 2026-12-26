@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ALL_CATEGORIES, formatRoute, LANDING, nextSteps, parseRoute } from '../src/domain/route';
 import { CATEGORY_LEAVES } from '../src/data/categories';
 import { LACTATION_NODES, LACTATION_SUB_NODES } from '../src/components/lactation-nodes';
+import { SENIOR_NODES } from '../src/components/senior-nodes';
 import { findParent, SUB_NODES, SYMPTOM_NODES } from '../src/components/symptom-nodes';
 
 const subIds = (nodes: typeof SUB_NODES) => Object.values(nodes).flatMap(subs => subs.map(sub => sub.id));
@@ -11,8 +12,9 @@ test('every category survives a round trip through the address', () => {
   const categories = {
     pregnancy: [ALL_CATEGORIES, ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES, ...subIds(SUB_NODES)],
     lactation: [ALL_CATEGORIES, ...LACTATION_NODES.map(node => node.id), ...subIds(LACTATION_SUB_NODES)],
+    geriatric: [ALL_CATEGORIES, ...SENIOR_NODES.map(node => node.id)],
   } as const;
-  for (const mode of ['pregnancy', 'lactation'] as const) {
+  for (const mode of ['pregnancy', 'lactation', 'geriatric'] as const) {
     for (const category of categories[mode]) {
       assert.deepEqual(parseRoute(formatRoute({ mode, category })), { mode, category });
     }

@@ -5,6 +5,7 @@ import { ChevronDown, X } from 'lucide-react';
 const FILTER_TONE = {
   blue: { toggle: 'hover:border-blue-200 hover:text-blue-600', chip: 'bg-blue-600', selected: 'bg-blue-600 shadow-blue-500/30', idle: 'hover:border-blue-100 hover:text-blue-500' },
   pink: { toggle: 'hover:border-pink-200 hover:text-pink-600', chip: 'bg-pink-600', selected: 'bg-pink-600 shadow-pink-500/30', idle: 'hover:border-pink-100 hover:text-pink-500' },
+  green: { toggle: 'hover:border-emerald-200 hover:text-emerald-700', chip: 'bg-emerald-700', selected: 'bg-emerald-700 shadow-emerald-500/30', idle: 'hover:border-emerald-100 hover:text-emerald-700' },
 };
 
 interface Props {

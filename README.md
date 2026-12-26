@@ -1,6 +1,6 @@
 # PharmSafe
 
-**A pharmacist-facing medication safety reference for pregnancy and breastfeeding counselling.**
+**A pharmacist-facing medication safety reference for pregnancy, breastfeeding and geriatric counselling.**
 
 [Live application](https://pharmsafe.vercel.app) · [Clinical references](references/README.md) · [CI workflow](.github/workflows/ci.yml)
 
@@ -14,7 +14,7 @@ Pregnancy counselling requires pharmacists to find relevant ingredients, interpr
 
 ## Product
 
-The application covers pregnancy and breastfeeding (lactation) medication information.
+The application covers pregnancy, breastfeeding (lactation) and geriatric medication information.
 
 - Keyword search by medication name or representative brand name.
 - Symptom- and condition-based navigation through a category map.
@@ -22,6 +22,8 @@ The application covers pregnancy and breastfeeding (lactation) medication inform
 - Source-page or product-label references where recorded, with an explicit warning for cards lacking any source attribution.
 
 The lactation guide summarises LactMed® records in Korean and shows domestic (South Korean) product labelling next to each safety category. The categories follow two MFDS sources, the breastfeeding-caution list in its drug utilization review (DUR) data and the breastfeeding guide, together with LactMed; domestic labelling is displayed separately and does not change the category. Ingredients that none of these covers are graded from the WHO recommendations on breastfeeding and maternal medication (2002) when these list them, and are otherwise shown as ungraded (등급 없음) with their domestic labelling only.
+
+The geriatric guide has one card per ingredient, grouped into six drug classes. Each card shows the dose for older adults and the contraindicated conditions stated in domestic product labelling, conditions that raise the risk further, and alternatives. A pharmacist assigned the categories on the basis of the MFDS DUR list for older adults and the Korean list of potentially inappropriate medications (2018). Only these six classes are covered so far, and the page states that a missing drug is not a safe drug.
 
 ![Medication lookup interface](docs/screenshot-main.png)
 
@@ -58,16 +60,19 @@ The primary reference for pregnancy is the Korean Ministry of Food and Drug Safe
 
 The lactation records draw on the [Drugs and Lactation Database (LactMed®)](https://www.ncbi.nlm.nih.gov/books/NBK501922/), courtesy of the U.S. National Library of Medicine, together with MFDS product labelling, the MFDS [DUR breastfeeding-caution list](https://nedrug.mfds.go.kr/pbp/CCBAJ01), the MFDS breastfeeding guide and, for four vitamins, [*Breastfeeding and maternal medication*](https://iris.who.int/handle/10665/62435) (WHO, 2002). They are Korean summaries and may not reflect the most current LactMed data. NLM and the authors and reviewers of LactMed assume no liability for errors in translation and do not endorse this application.
 
+The geriatric records draw on MFDS product labelling, the MFDS [DUR notice for older adults (No. 2026-551)](https://www.mfds.go.kr/brd/m_76/view.do?seq=16410), the [Korean list of potentially inappropriate medications](https://pmc.ncbi.nlm.nih.gov/articles/PMC7387587/) (2018) and the [Korean Anticholinergic Burden Scale](https://pmc.ncbi.nlm.nih.gov/articles/PMC7391507/) (2020). Alternatives also refer to the [American Geriatrics Society list of alternatives](https://doi.org/10.1111/jgs.19500) (2025).
+
 | Engineering evidence | Current scope |
 | --- | --- |
 | Pregnancy dataset | 284 information cards, rather than 284 unique ingredients |
 | Lactation dataset | 142 ingredient cards, nine of them ungraded; 7,373 domestic non-prescription product names mapped to them for search |
-| Search tests | 54 unit tests |
-| Validation tests | 43 unit tests |
+| Geriatric dataset | 75 ingredient cards in six drug classes; 2,107 domestic prescription and non-prescription product names mapped to them for search |
+| Search tests | 69 unit tests |
+| Validation tests | 59 unit tests |
 | Navigation tests | 5 unit tests |
 | Continuous integration | TypeScript checking, dataset validation, unit tests and production build |
 
-The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. Pregnancy records, lactation records and the lactation product table are checked separately.
+The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. Pregnancy, lactation and geriatric records and the two product tables are checked separately.
 
 Source-page attribution is recorded for 275 of 284 cards; six more cite domestic product labels without page numbers. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 

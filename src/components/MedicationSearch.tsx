@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 const SEARCH_TONE = {
   blue: { icon: 'group-focus-within:text-blue-500', input: 'focus:ring-blue-500/10 focus:border-blue-500' },
   pink: { icon: 'group-focus-within:text-pink-500', input: 'focus:ring-pink-500/10 focus:border-pink-500' },
+  green: { icon: 'group-focus-within:text-emerald-600', input: 'focus:ring-emerald-500/10 focus:border-emerald-500' },
 };
 
 interface Props {

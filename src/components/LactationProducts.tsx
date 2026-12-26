@@ -1,10 +1,10 @@
 import { LACTATION_RECORDS } from '../data/lactation';
-import type { LactationProduct } from '../domain/lactation-search';
+import type { LinkedProduct } from '../domain/product-lines';
 import { ProductIngredients } from './ProductIngredients';
 
 const CARDS = LACTATION_RECORDS.map(({ id, name }) => ({ id, label: name.replace(/ \(.*$/u, '') }));
 
-export function LactationProducts({ products }: { products: readonly LactationProduct[] }) {
+export function LactationProducts({ products }: { products: readonly LinkedProduct[] }) {
   // 성분이 하나이고 카드도 있으면 카드만으로 충분하다.
   const rows = products.filter(({ cards, missing }) => missing.length > 0 || cards.length > 1)
     .map(({ name, cards, missing }) => ({

@@ -7,6 +7,8 @@ PharmSafe uses static TypeScript medication records and a category taxonomy to s
 - [Pregnancy records and Medication interface](../src/data/medications.ts)
 - [Lactation records and LactationRecord interface](../src/data/lactation.ts), checked by a [separate validator](../src/domain/lactation-validation.ts)
 - [Lactation product table](../src/data/lactation-products.ts), which maps domestic non-prescription product names to lactation cards for [search](../src/domain/lactation-search.ts)
+- [Geriatric records and SeniorDrug interface](../src/data/senior-drugs.ts), checked by a [separate validator](../src/domain/senior-validation.ts)
+- [Geriatric product table](../src/data/senior-products.ts), which maps domestic prescription and non-prescription product names to geriatric cards for [search](../src/domain/senior-search.ts)
 - [Category taxonomy](../src/data/categories.ts)
 - [Category guidance](../src/data/clinical-guides.ts)
 - [Structural validator](../src/domain/medication-validation.ts) and [validation entry point](../scripts/validate-data.ts)
@@ -81,6 +83,8 @@ Run `npm test` from the repository root to execute dataset validation and 102 un
 | Lactation boundary | Rejects lactation fields in pregnancy records and scans source files for string references to an old draft file |
 | Lactation records | Checks identifiers, names, safety and label values, product codes, sources (required for a graded record, not allowed for an ungraded one; the WHO source is allowed only without LactMed and the MFDS guide), dose ranges and that every map category has records |
 | Lactation product table | Checks that every linked card exists and rejects malformed lines, blank values and repeated ingredients, products or compositions |
+| Geriatric records | Checks identifiers, names, drug class, safety values, conditions (none may be both contraindicated and cautioned), product codes and that every class has records |
+| Geriatric product table | Same checks as the lactation product table |
 | Empty dataset | Fails on an empty dataset |
 
 These controls check software and record structure. They do not validate the clinical statements against their references, verify browser navigation, establish that differing context fields explain different classifications, or confirm that each product is linked to the right ingredients. The lactation source scan is not a complete module-graph or bundle audit.

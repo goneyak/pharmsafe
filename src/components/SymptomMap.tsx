@@ -2,7 +2,7 @@ import { Baby, Menu, Network } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SYMPTOM_NODES, SUB_NODES, type MapNode, type MapSubNode, type NodeIcon } from './symptom-nodes';
 
-/** 지도의 강조색. 랜딩 화면의 임부(파랑)·수유부(분홍) 아이콘 색과 맞춘다. */
+/** 지도의 강조색. 랜딩 화면의 임부(파랑)·수유부(분홍)·노인(초록) 아이콘 색과 맞춘다. */
 const MAP_TONE = {
   blue: {
     circle: 'bg-blue-600 shadow-blue-500/40', ping: 'border-blue-400/50', ring: 'border-blue-200/30', badge: 'text-blue-600 border-blue-100', line: 'from-blue-200',
@@ -15,6 +15,12 @@ const MAP_TONE = {
     node: 'bg-pink-600 border-pink-400', nodeIdle: 'hover:border-pink-200', nodeLabel: 'bg-pink-900',
     sub: 'bg-pink-500 border-pink-300', subIdle: 'border-pink-100 text-pink-600 hover:bg-pink-50', subLabel: 'bg-pink-700', subLabelIdle: 'text-pink-500 border-pink-50',
     row: 'bg-pink-50 border-pink-200', rowIdle: 'hover:border-pink-100', rowIcon: 'bg-pink-500', subRow: 'bg-pink-100/50 text-pink-700', subRowIcon: 'text-pink-500',
+  },
+  green: {
+    circle: 'bg-emerald-700 shadow-emerald-500/40', ping: 'border-emerald-400/50', ring: 'border-emerald-200/30', badge: 'text-emerald-700 border-emerald-100', line: 'from-emerald-200',
+    node: 'bg-emerald-700 border-emerald-400', nodeIdle: 'hover:border-emerald-200', nodeLabel: 'bg-emerald-900',
+    sub: 'bg-emerald-600 border-emerald-300', subIdle: 'border-emerald-100 text-emerald-700 hover:bg-emerald-50', subLabel: 'bg-emerald-800', subLabelIdle: 'text-emerald-600 border-emerald-50',
+    row: 'bg-emerald-50 border-emerald-200', rowIdle: 'hover:border-emerald-100', rowIcon: 'bg-emerald-500', subRow: 'bg-emerald-100/50 text-emerald-700', subRowIcon: 'text-emerald-600',
   },
 };
 
