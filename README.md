@@ -60,7 +60,7 @@ The lactation records draw on the [Drugs and Lactation Database (LactMed®)](htt
 
 | Engineering evidence | Current scope |
 | --- | --- |
-| Pregnancy dataset | 284 information cards, rather than 284 unique ingredients |
+| Pregnancy dataset | 289 information cards, rather than 289 unique ingredients |
 | Lactation dataset | 142 ingredient cards, nine of them ungraded; 7,373 domestic non-prescription product names mapped to them for search |
 | Search tests | 54 unit tests |
 | Validation tests | 43 unit tests |
@@ -69,7 +69,7 @@ The lactation records draw on the [Drugs and Lactation Database (LactMed®)](htt
 
 The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. Pregnancy records, lactation records and the lactation product table are checked separately.
 
-Source-page attribution is recorded for 275 of 284 cards; six more cite domestic product labels without page numbers. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
+Source-page attribution is recorded for 275 of 289 cards; eleven more cite domestic product labels without page numbers. Clinical evidence review and reconciliation of regulatory-label differences remain separate from structural validation. See the [data model and quality controls](docs/data-model.md) for validation boundaries and clinical review priorities.
 
 ## Local development
 
