@@ -20,7 +20,7 @@ import { findParent, SUB_NODES, SYMPTOM_NODES } from './components/symptom-nodes
 import { useExpandedParent, useRoute } from './components/use-route';
 import { CATEGORY_LEAVES } from './data/categories';
 import { createMedicationSearch, parseMedicationProducts } from './domain/medication-products';
-import { ALL_CATEGORIES } from './domain/route';
+import { ALL_CATEGORIES, type Route } from './domain/route';
 
 // 수유부 화면은 들어갈 때 불러온다. 임부만 보는 사용자는 수유부 자료를 받지 않는다.
 const LactationPage = lazy(() => import('./components/LactationPage'));
@@ -31,8 +31,9 @@ const search = createMedicationSearch(SORTED_MEDICATIONS, parseMedicationProduct
 
 const CATEGORIES = [...new Set([ALL_CATEGORIES, ...SYMPTOM_NODES.map(node => node.id), ...CATEGORY_LEAVES])];
 
-export default function App() {
-  const { route, navigate, goHome } = useRoute();
+/** initialRoute 는 빌드할 때 화면을 미리 그리는 scripts/prerender.tsx 만 넘긴다. */
+export default function App({ initialRoute }: { initialRoute?: Route }) {
+  const { route, navigate, goHome } = useRoute(initialRoute);
   const { mode } = route;
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedParent, setExpandedParent] = useExpandedParent('pregnancy', category => findParent(SUB_NODES, category));
@@ -83,7 +84,8 @@ export default function App() {
           </div>
         </section>
 
-        <AnimatePresence mode="wait">
+        {/* 처음 연 화면은 이미 그려져 있으므로 나타나는 효과 없이 바로 보인다. */}
+        <AnimatePresence mode="wait" initial={false}>
           {mode === 'landing' ? (
             <LandingPage key="landing" onSelect={next => { setSearchQuery(''); setExpandedParent(null); navigate({ mode: next, category: ALL_CATEGORIES }); }} />
           ) : mode === 'lactation' ? (

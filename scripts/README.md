@@ -9,6 +9,8 @@ npm test
 npm run build
 ```
 
+[`prerender.tsx`](prerender.tsx) runs at the end of `npm run build`. It writes the landing page and both guides to `dist/` as complete HTML with their own title, description and canonical address, and stops the build if any card is missing. It also writes `sitemap.xml` and `robots.txt`. A new screen needs an entry in `src/domain/page-meta.ts`. The canonical address comes from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets to the production domain.
+
 `npm test` runs structural dataset validation followed by the search and validation unit tests. To run only the dataset checks:
 
 ```bash

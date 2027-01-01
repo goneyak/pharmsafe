@@ -1,7 +1,20 @@
+import type { MouseEvent } from 'react';
 import { Baby, Heart, Glasses, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import { ALL_CATEGORIES, formatRoute } from '../domain/route';
 import { Feedback } from './Feedback';
 export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lactation') => void }) {
+  /** 검색엔진이 따라갈 수 있게 실제 주소를 둔다. 그냥 누르면 새로 불러오지 않고 화면만 바꾼다. */
+  const guideLink = (mode: 'pregnancy' | 'lactation') => ({
+    href: formatRoute({ mode, category: ALL_CATEGORIES }),
+    onClick: (event: MouseEvent) => {
+      // 새 탭으로 열기(⌘·Ctrl·Shift 클릭)는 브라우저에 맡긴다.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      onSelect(mode);
+    },
+  });
+
   return (<motion.div
               key="landing"
               initial={{ opacity: 0, y: 20 }}
@@ -23,8 +36,8 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full max-w-5xl px-4">
-                <button
-                  onClick={() => onSelect('pregnancy')}
+                <a
+                  {...guideLink('pregnancy')}
                   className="group relative bg-white p-10 md:px-5 lg:px-8 rounded-[3rem] border-2 border-transparent hover:border-blue-500 shadow-2xl shadow-blue-500/10 transition-all hover:-translate-y-2 active:scale-95 text-center flex flex-col items-center"
                 >
                   <div className="w-28 h-28 bg-blue-50 rounded-full flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-blue-100 transition-all duration-500">
@@ -35,10 +48,10 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                   <div className="mt-6 flex items-center gap-1 text-blue-600 font-bold text-sm uppercase tracking-wider">
                     가이드 보기 <ChevronRight size={16} />
                   </div>
-                </button>
+                </a>
 
-                <button
-                  onClick={() => onSelect('lactation')}
+                <a
+                  {...guideLink('lactation')}
                   className="group relative bg-white p-10 md:px-5 lg:px-8 rounded-[3rem] border-2 border-transparent hover:border-pink-500 shadow-2xl shadow-pink-500/10 transition-all hover:-translate-y-2 active:scale-95 text-center flex flex-col items-center"
                 >
                   <div className="w-28 h-28 bg-pink-50 rounded-full flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-pink-100 transition-all duration-500">
@@ -49,7 +62,7 @@ export function LandingPage({ onSelect }: { onSelect: (mode: 'pregnancy' | 'lact
                   <div className="mt-6 flex items-center gap-1 text-pink-600 font-bold text-sm uppercase tracking-wider">
                     가이드 보기 <ChevronRight size={16} />
                   </div>
-                </button>
+                </a>
 
                 {/* 아직 만들지 않은 안내. 누를 수 없으므로 버튼으로 두지 않는다. */}
                 <div className="bg-white/60 p-10 md:px-5 lg:px-8 rounded-[3rem] border-2 border-dashed border-emerald-200 text-center flex flex-col items-center">
