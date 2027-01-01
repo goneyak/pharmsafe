@@ -1,5 +1,6 @@
+import { useContext } from 'react';
 import { Info, Search } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, PresenceContext } from 'motion/react';
 import type { Medication } from '../data/medications';
 import type { MedicationProduct } from '../domain/medication-products';
 import { CLINICAL_GUIDES } from '../data/clinical-guides';
@@ -16,6 +17,8 @@ interface Props {
 }
 
 export function MedicationList({ filteredMedications, products, searchQuery, selectedCategory, onReset }: Props) {
+  // 처음 연 화면의 카드는 이미 그려져 있으므로 나타나는 효과를 건너뛴다.
+  const animateFirstCards = useContext(PresenceContext)?.initial !== false;
   return (
 <section className="space-y-6">
                 <div className="flex items-center gap-3 px-2">
@@ -48,7 +51,7 @@ export function MedicationList({ filteredMedications, products, searchQuery, sel
                       </div>
                     </motion.div>
                   )}
-                  <AnimatePresence mode="popLayout">
+                  <AnimatePresence mode="popLayout" initial={animateFirstCards}>
                     {filteredMedications.map(med => <MedicationCard key={med.id} med={med} />)}
                   </AnimatePresence>
                 </div>

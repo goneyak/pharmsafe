@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { Heart } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, PresenceContext } from 'motion/react';
 import { LACTATION_RECORDS } from '../data/lactation';
 import { LACTATION_PRODUCT_LINES } from '../data/lactation-products';
 import { ALL_CATEGORIES } from '../domain/route';
@@ -23,6 +23,8 @@ export default function LactationPage({ category, onCategoryChange }: { category
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedParent, setExpandedParent] = useExpandedParent('lactation', parentOf);
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
+  // 처음 연 화면의 카드는 이미 그려져 있으므로 나타나는 효과를 건너뛴다.
+  const animateFirstCards = useContext(PresenceContext)?.initial !== false;
   // 주소에 없는 분류가 적혀 있으면 전체를 보여준다.
   const isKnown = LACTATION_NODES.some(({ id }) => id === category) || parentOf(category) !== null;
   const selectedCategory = isKnown ? category : ALL_CATEGORIES;
@@ -73,7 +75,7 @@ export default function LactationPage({ category, onCategoryChange }: { category
       <LactationProducts key={searchQuery} products={found.products} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="popLayout" initial={animateFirstCards}>
           {results.map(med => <LactationCard key={med.id} med={med} />)}
         </AnimatePresence>
       </div>

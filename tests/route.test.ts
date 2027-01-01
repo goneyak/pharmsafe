@@ -1,10 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ALL_CATEGORIES, formatRoute, LANDING, nextSteps, parseRoute } from '../src/domain/route';
+import { PAGE_META } from '../src/domain/page-meta';
 import { CATEGORY_LEAVES } from '../src/data/categories';
 import { LACTATION_NODES, LACTATION_SUB_NODES } from '../src/components/lactation-nodes';
 import { findParent, SUB_NODES, SYMPTOM_NODES } from '../src/components/symptom-nodes';
 
+/** 주소창에 적힌 주소를 읽는다. */
+const open = (address: string) => parseRoute(new URL(address, 'https://example.com'));
 const subIds = (nodes: typeof SUB_NODES) => Object.values(nodes).flatMap(subs => subs.map(sub => sub.id));
 
 test('every category survives a round trip through the address', () => {
@@ -14,19 +17,31 @@ test('every category survives a round trip through the address', () => {
   } as const;
   for (const mode of ['pregnancy', 'lactation'] as const) {
     for (const category of categories[mode]) {
-      assert.deepEqual(parseRoute(formatRoute({ mode, category })), { mode, category });
+      assert.deepEqual(open(formatRoute({ mode, category })), { mode, category });
     }
   }
 });
 
 test('landing keeps the plain address, and unknown addresses open the landing page', () => {
-  assert.equal(formatRoute(LANDING), '');
-  for (const hash of ['', '#', '#unknown', '#landing', '#Pregnancy']) assert.deepEqual(parseRoute(hash), LANDING);
+  assert.equal(formatRoute(LANDING), '/');
+  for (const address of ['/', '/#', '/#unknown', '/#landing', '/#Pregnancy', '/unknown', '/Pregnancy']) assert.deepEqual(open(address), LANDING);
 });
 
 test('a broken category falls back to all categories instead of throwing', () => {
-  assert.deepEqual(parseRoute('#pregnancy/%E0%A4%A'), { mode: 'pregnancy', category: ALL_CATEGORIES });
-  assert.deepEqual(parseRoute('#lactation/'), { mode: 'lactation', category: ALL_CATEGORIES });
+  assert.deepEqual(open('/pregnancy#%E0%A4%A'), { mode: 'pregnancy', category: ALL_CATEGORIES });
+  assert.deepEqual(open('/lactation#'), { mode: 'lactation', category: ALL_CATEGORIES });
+});
+
+test('links saved before each guide had its own address still open the same screen', () => {
+  assert.deepEqual(open('/#pregnancy'), { mode: 'pregnancy', category: ALL_CATEGORIES });
+  assert.deepEqual(open('/#lactation/'), { mode: 'lactation', category: ALL_CATEGORIES });
+  assert.deepEqual(open(`/#pregnancy/${encodeURIComponent('결핵/바이러스')}`), { mode: 'pregnancy', category: '결핵/바이러스' });
+  assert.deepEqual(open('/#pregnancy/%E0%A4%A'), { mode: 'pregnancy', category: ALL_CATEGORIES });
+});
+
+test('each screen has its own title and description', () => {
+  const pages = Object.values(PAGE_META);
+  for (const key of ['title', 'description'] as const) assert.equal(new Set(pages.map(page => page[key])).size, pages.length);
 });
 
 test('steps count from the landing page, and stay unknown when it was never visited', () => {

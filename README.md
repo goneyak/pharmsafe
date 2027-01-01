@@ -33,6 +33,8 @@ The lactation guide summarises LactMed® records in Korean and shows domestic (S
 
 **Context-aware data model.** The schema separates counselling summaries from regulatory-label fields and supports indication, formulation and dose context. These optional fields are not comprehensively populated; the current cards do not display regulatory labels or dedicated dose-context fields.
 
+**Prerendered pages.** The landing page and both guides have their own addresses, and the build writes each one to HTML from the same React components users see. Search engines can read the content without running JavaScript, and the browser takes over the existing markup.
+
 **Data quality controls.** Search and record validation are implemented as domain functions, separate from the React interface. Automated checks cover record structure, category membership, conflicting classifications and source metadata.
 
 ## Architecture
@@ -64,7 +66,7 @@ The lactation records draw on the [Drugs and Lactation Database (LactMed®)](htt
 | Lactation dataset | 142 ingredient cards, nine of them ungraded; 7,373 domestic non-prescription product names mapped to them for search |
 | Search tests | 54 unit tests |
 | Validation tests | 43 unit tests |
-| Navigation tests | 5 unit tests |
+| Navigation tests | 7 unit tests |
 | Continuous integration | TypeScript checking, dataset validation, unit tests and production build |
 
 The structural validator checks required fields, identifiers, category membership, allowed safety and regulatory-label values, source metadata and conflicting classifications. Pregnancy records, lactation records and the lactation product table are checked separately.
